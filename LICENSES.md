@@ -8,7 +8,7 @@ Tug Community uses Apache License 2.0 for project-owned code. It includes a cont
 | --- | --- | --- |
 | npm | 329 package-lock entries, including tooling and optional platform packages | 328 have a license in the lock. The installed khroma 2.1.0 archive includes an MIT license. |
 | Cargo | 625 packages in locked Cargo metadata across targets, including Tug itself | All declare a license. Five declare MPL-2.0. |
-| Vendored and optional | llama-cpp-2 wrapper, bundled tokenizer fixture, KaTeX fonts, optional MLX runtime | Keep upstream terms. Model weights and MLX wheels are downloaded separately. |
+| Vendored and optional | llama-cpp-2 wrapper, Tauri 2.11.6, bundled tokenizer fixture, KaTeX fonts, optional MLX runtime | Keep upstream terms. Model weights and MLX wheels are downloaded separately. |
 
 npm primarily uses MIT, ISC, and Apache-2.0 or MIT, with BSD, MIT-0 and Unlicense entries. DOMPurify offers Apache-2.0 as an option. The build-tool data dependency caniuse-lite uses CC-BY-4.0. Retain its attribution if distributing that data.
 

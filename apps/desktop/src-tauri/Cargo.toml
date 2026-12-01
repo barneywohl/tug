@@ -1,6 +1,6 @@
 [package]
 name = "hugging-bay-desktop"
-version = "0.2.121"
+version = "0.2.122"
 description = "The Hugging Bay desktop app"
 authors = ["The Hugging Bay"]
 edition = "2021"
@@ -112,3 +112,5 @@ strip = true
 
 [patch.crates-io]
 llama-cpp-2 = { path = "../../../vendor/llama-cpp-2" }
+# WebView2 also runs this initialization script in subframes without a Tauri bridge.
+tauri = { path = "../../../vendor/tauri-2.11.6" }
