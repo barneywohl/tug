@@ -1,0 +1,522 @@
+/*
+ * Settings, Labs (Advanced), sharing, palette, and dialog spacing.
+ * Loaded last; uses the 4/8 px scale from hb-tokens.
+ */
+
+.main .rows {
+  padding: var(--hb-space-2, 8px);
+}
+
+.main .rows,
+.main .a11y-panel,
+.main .card-plain,
+.main .privacy-card,
+.main .inventory,
+.main .teach-card.settings-card {
+  border: 1px solid var(--hb-border);
+  border-radius: var(--hb-radius-lg, 10px);
+  box-shadow: none;
+  background: var(--hb-bg-surface);
+  overflow: hidden;
+  margin: var(--hb-space-4, 16px) 0;
+}
+
+.main .rows .row,
+.main .rows > label.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hb-space-3, 12px);
+  min-height: var(--hb-control-lg, 44px);
+  padding: var(--hb-space-2, 8px) var(--hb-space-4, 16px);
+  border-top: 1px solid var(--hb-hairline);
+  margin: 0;
+}
+
+.main .rows .row:first-child,
+.main .rows > label.row:first-child {
+  border-top: 0;
+}
+
+.main .row .val {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--hb-space-2, 8px);
+  min-height: var(--hb-control-sm, 32px);
+  text-align: right;
+}
+
+.main .row .val .chev {
+  margin-left: 0;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.main .palette-toggle-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.main .settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-4, 16px);
+}
+
+.main .settings-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--hb-space-2, 8px);
+  margin-top: var(--hb-space-2, 8px);
+  padding: var(--hb-space-2, 8px) 0;
+}
+
+.main .settings-actions .qbtn,
+.main .page > .qbtn,
+.cluster-page .cluster-actions .qbtn,
+.cluster-page .settings-toolbar .qbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hb-control-lg, 44px);
+  padding: var(--hb-space-2, 8px) var(--hb-space-3, 12px);
+  margin: 0;
+  border-radius: var(--hb-radius-control, 8px);
+}
+
+.main .settings-labs {
+  margin-top: var(--hb-space-4, 16px);
+}
+
+.main .settings-labs .quiet {
+  margin: var(--hb-space-2, 8px) 0 0;
+  padding-left: 0;
+}
+
+.main .rowerr {
+  padding: var(--hb-space-3, 12px) var(--hb-space-4, 16px);
+  margin: 0;
+  border-top: 1px solid var(--hb-hairline);
+}
+
+.main .a11y-panel {
+  padding: var(--hb-space-2, 8px) var(--hb-space-4, 16px) var(--hb-space-4, 16px);
+}
+
+.main .a11y-row {
+  padding: var(--hb-space-4, 16px) 0;
+}
+
+.main .a11y-choices .chip {
+  min-height: var(--hb-control-lg, 44px);
+  padding: var(--hb-space-2, 8px) var(--hb-space-4, 16px);
+}
+
+.app-dialog.command-palette {
+  padding: var(--hb-space-4, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-3, 12px);
+}
+
+.command-palette-input.searchbox {
+  margin: 0;
+  min-height: var(--hb-control-lg, 44px);
+  padding: var(--hb-space-2, 8px) var(--hb-space-3, 12px) var(--hb-space-2, 8px) 36px;
+}
+
+.command-palette-list {
+  gap: var(--hb-space-2, 8px);
+  padding: var(--hb-space-2, 8px) 0;
+}
+
+.command-palette-row {
+  min-height: var(--hb-control-lg, 44px);
+  padding: var(--hb-space-2, 8px) var(--hb-space-4, 16px);
+  gap: var(--hb-space-3, 12px);
+}
+
+.command-palette-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.command-palette-group {
+  flex-shrink: 0;
+  font-size: var(--hb-type-xs, 12px);
+}
+
+.cluster-page .rows.cluster-peer-rows {
+  margin-top: var(--hb-space-4, 16px);
+}
+
+.cluster-page .settings-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hb-space-3, 12px);
+  flex-wrap: wrap;
+  margin: var(--hb-space-5, 24px) 0 var(--hb-space-3, 12px);
+  padding: var(--hb-space-2, 8px) 0;
+}
+
+.cluster-page .settings-toolbar h2 {
+  margin: 0;
+}
+
+.cluster-page .cluster-toggle-row {
+  margin: var(--hb-space-4, 16px) 0;
+}
+
+.cluster-page .cluster-pair {
+  padding: var(--hb-space-5, 24px);
+  margin: var(--hb-space-4, 16px) 0;
+}
+
+.cluster-page .cluster-actions {
+  gap: var(--hb-space-3, 12px);
+  margin-top: var(--hb-space-4, 16px);
+}
+
+.cluster-page .cluster-mac {
+  padding: var(--hb-space-4, 16px);
+}
+
+.cluster-page .cluster-model {
+  gap: var(--hb-space-2, 8px);
+  margin-top: var(--hb-space-5, 24px);
+}
+
+.cluster-page .cluster-model select {
+  min-height: var(--hb-control-lg, 44px);
+  padding: var(--hb-space-2, 8px) var(--hb-space-3, 12px);
+  border-radius: var(--hb-radius-control, 8px);
+}
+
+.cluster-indicator {
+  gap: var(--hb-space-3, 12px);
+  padding: var(--hb-space-2, 8px) var(--hb-space-4, 16px);
+}
+
+.cluster-indicator .inline-link {
+  min-height: var(--hb-control-sm, 32px);
+  display: inline-flex;
+  align-items: center;
+  padding: var(--hb-space-1, 4px) var(--hb-space-2, 8px);
+}
+
+.main .teach-card.settings-card {
+  padding: var(--hb-space-4, 16px);
+  margin: var(--hb-space-4, 16px) 0;
+}
+
+.main .teach-card.settings-card .teach-actions {
+  margin: var(--hb-space-3, 12px) 0 0;
+  gap: var(--hb-space-2, 8px);
+}
+
+.main .page .back {
+  margin-bottom: var(--hb-space-4, 16px);
+  min-height: var(--hb-control-sm, 32px);
+  display: inline-flex;
+  align-items: center;
+  padding: var(--hb-space-1, 4px) 0;
+}
+
+/* ---- UI sweep 2026-10-19: alignment + spacing (loaded last on purpose) ---- */
+
+/* UI sweep: a text button that starts its line keeps its hit height but not a
+   leading indent, so its label lines up with the text column above it (Mac plain
+   buttons). Centered layouts are left alone. */
+.main :is(.qbtn, .inline-link, .link):first-child:not(:is(.receipt, .col, .cluster-empty, .sheet-row) *),
+.main .page > :is(.qbtn, .link),
+.sheet :is(.qbtn, .inline-link, .link):first-child {
+  padding-inline-start: 0;
+}
+.qbtn:last-child { margin-right: 0; }
+
+/* A card's first heading starts at the card's padding, not padding + h2 margin. */
+:is(.card, .card-plain, .pcard, .matchcard, .row-card, .privacy-card, .receipt-card, .state-card, .pa-card, .panel, .teach-card, .inventory) > :is(h1, h2, h3, h4):first-child {
+  margin-top: 0;
+}
+
+/* The detail page exists to name the model: wrap the full name, never clip it. */
+.page.detail > h1.hb-truncate,
+.page.detail > .model-identity.hb-truncate {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Centered empty states: every line centered, not just the button. */
+.receipt .body,
+.receipt .hero-line {
+  text-align: center;
+}
+.cluster-empty h2 {
+  justify-content: center;
+}
+/* The install command stays left-aligned (it wraps) but sits centered in the column. */
+.window .cli-install {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+/* Chat at the 900×600 minimum: the files panel scrolls inside itself instead of
+   squeezing the conversation down to a sliver. */
+@media (max-height: 760px) {
+  .file-panel {
+    max-height: 26vh;
+  }
+}
+
+/* A long running-model name wraps as a left-aligned label, not a centered block. */
+.chat-threads-header .chip {
+  text-align: left;
+}
+
+/* Card titles that are buttons get a full desktop hit height. */
+.pcard .nm > button {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+/* "File details" disclosure: 32px target like other controls. */
+.pcard details.expert > summary,
+.page.detail details.expert > summary {
+  min-height: 32px;
+  align-content: center;
+}
+
+/* Sharing page: the peer rows sit on the page column (no card around them). */
+.cluster-page > .row {
+  padding-inline: 0;
+}
+
+/* A page-level button never butts against the text that follows it. */
+.main .page > .btn + *,
+.main .page .btn + .quiet,
+.main .page .btn + .sub {
+  margin-top: var(--hb-space-3, 12px);
+}
+/* First-run: a pill and a text button side by side keep a gap. */
+.window .col > .btn + .btn-quiet,
+.window .col > .btn-quiet + .btn {
+  margin-left: var(--hb-space-3, 12px);
+}
+.quiet-row > button:first-child:not(.btn-quiet) {
+  padding-inline-start: 0;
+}
+.main .row-card .actions > :is(button.link, .link):first-child {
+  padding-inline-start: 0;
+}
+
+/* Discover search: the Search button sits beside the field, not stranded under it. */
+.discover-shelf > form {
+  display: flex;
+  align-items: center;
+  gap: var(--hb-space-2, 8px);
+  margin: 0 0 var(--hb-space-2, 8px);
+}
+.discover-shelf > form > .searchbox {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+.discover-shelf > form > .btn {
+  flex: 0 0 auto;
+  margin: 0;
+}
+.discover-shelf > form > .btn.sm {
+  align-self: stretch;
+  height: auto;
+}
+
+/* A text button on its own line (right after a block) lines up with the text
+   column and does not sit on the descenders above it. */
+.main :is(p, div, ul, ol, section, details, h2, h3) + :is(.qbtn, .link),
+.privacy-card > :is(.inline-link, .link) {
+  padding-inline-start: 0;
+}
+.main p + :is(.btn-quiet, .qbtn, .link) {
+  margin-top: var(--hb-space-1, 4px);
+}
+/* A pill right under a line of text keeps 8px clear. */
+.main :is(p, .q) + :is(.btn, .btn-sm) {
+  margin-top: var(--hb-space-2, 8px);
+}
+/* Inline action after a sentence in the context banner: a real gap, not a space. */
+.context-row span + .link,
+.context-row .link:not(:first-child) {
+  margin-left: var(--hb-space-2, 8px);
+}
+
+/* ---- Local server (Hugging Bay Runtime): controls + Address card spacing ---- */
+
+/* Secondary button: one outlined control used for every action on this screen. */
+.runtime-server .rs-btn,
+.runtime-guide .rs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-height: var(--hb-control-sm, 36px);
+  margin: 0;
+  padding: var(--hb-space-1, 4px) var(--hb-space-3, 12px);
+  border: 1px solid var(--hb-border-strong, var(--hb-border));
+  border-radius: var(--hb-radius-control, 8px);
+  background: var(--hb-bg-surface);
+  color: var(--hb-text-1);
+  font: inherit;
+  font-size: var(--hb-type-sm, 13px);
+  font-weight: var(--hb-weight-medium, 500);
+  cursor: pointer;
+}
+.runtime-server .rs-btn:hover:not(:disabled),
+.runtime-guide .rs-btn:hover:not(:disabled) {
+  background: var(--hb-hover);
+}
+.runtime-server .rs-btn:focus-visible,
+.runtime-server .rs-select:focus-visible,
+.runtime-server .rs-input:focus-visible,
+.runtime-guide .rs-btn:focus-visible {
+  outline: 2px solid var(--hb-focus);
+  outline-offset: 2px;
+}
+.runtime-server .rs-btn:disabled {
+  color: var(--hb-text-3);
+  border-color: var(--hb-border);
+  cursor: default;
+}
+.runtime-server .rs-btn-danger {
+  background: var(--hb-danger);
+  border-color: var(--hb-danger);
+  color: var(--hb-text-inverse);
+}
+
+/* Model dropdown and port box share one field style. */
+.runtime-server .rs-select,
+.runtime-server .rs-input {
+  box-sizing: border-box;
+  min-height: var(--hb-control-sm, 36px);
+  padding: var(--hb-space-1, 4px) var(--hb-space-3, 12px);
+  border: 1px solid var(--hb-border-strong, var(--hb-border));
+  border-radius: var(--hb-radius-control, 8px);
+  background-color: var(--hb-bg-surface);
+  color: var(--hb-text-1);
+  font: inherit;
+  font-size: var(--hb-type-sm, 13px);
+}
+.runtime-server .rs-select {
+  max-width: 100%;
+  cursor: pointer;
+}
+.runtime-server .rs-input {
+  width: 96px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+.runtime-server .rs-input::-webkit-outer-spin-button,
+.runtime-server .rs-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* The row that holds a switch is one big button: label left, state right. */
+.runtime-server .rows > button.row[role="switch"] {
+  width: 100%;
+  box-sizing: border-box;
+  background: none;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.runtime-server .rows > button.row[role="switch"]:disabled { cursor: default; }
+.runtime-server .rows > button.row[role="switch"]:focus-visible {
+  outline: 2px solid var(--hb-focus);
+  outline-offset: -2px;
+}
+.runtime-server .rows > button.row[role="switch"] .val {
+  font-weight: var(--hb-weight-medium, 500);
+}
+
+/* Address card: every field is heading + one line, same rhythm top to bottom. */
+.runtime-server .rs-field + .rs-field {
+  margin-top: var(--hb-space-4, 16px);
+}
+.runtime-server .rs-field h3 {
+  margin: 0 0 var(--hb-space-2, 8px);
+  font-size: var(--hb-type-sm, 13px);
+  line-height: var(--hb-leading-tight, 1.25);
+  color: var(--hb-text-2);
+}
+.runtime-server .rs-line {
+  display: flex;
+  align-items: center;
+  gap: var(--hb-space-2, 8px);
+  min-width: 0;
+}
+.runtime-server .rs-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  background: none;
+  font-size: var(--hb-type-sm, 13px);
+  line-height: var(--hb-leading-base, 1.5);
+  overflow-wrap: anywhere;
+}
+.runtime-server .rs-value[data-masked="true"] {
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.runtime-server .rs-python {
+  margin: var(--hb-space-4, 16px) 0 0;
+  overflow-wrap: anywhere;
+}
+.runtime-server .teach-card.settings-card > p.body,
+.runtime-server .teach-card.settings-card > p[role="status"] {
+  margin: var(--hb-space-3, 12px) 0 0;
+}
+.runtime-server .teach-card.settings-card .teach-actions { margin-top: var(--hb-space-4, 16px); }
+
+/* New-key row: the button (or its confirmation) starts at the row's left edge. */
+.runtime-server .rows .rs-newkey {
+  justify-content: flex-start;
+}
+.runtime-server .rs-newkey .inline-confirm {
+  flex: 1 1 auto;
+  margin: var(--hb-space-2, 8px) 0;
+}
+.runtime-server .rs-newkey .inline-confirm .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--hb-space-2, 8px);
+  margin: 0;
+}
+.runtime-server .settings-actions .rs-btn {
+  min-height: var(--hb-control-lg, 44px);
+}
+.runtime-guide .rs-btn { margin-top: 0; }
+.runtime-server .rs-newkey .inline-confirm { padding: var(--hb-space-2, 8px) 0; background: none; border-radius: 0; }
+.runtime-server .rs-newkey .inline-confirm .t { color: var(--hb-danger); }
+.runtime-server .rs-select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-inline-end: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+}
+.runtime-server .rows .rs-newkey { background: none; }

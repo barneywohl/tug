@@ -1,0 +1,84 @@
+.cluster-page { max-width: 980px; }
+.cluster-toggle input,
+.cluster-toggle-row input[role="switch"] {
+  width: 42px;
+  height: 24px;
+  accent-color: var(--hb-text-1, #202020);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.cluster-heading, .cluster-actions, .cluster-speed { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.cluster-heading { margin-top: 30px; }
+.cluster-heading .qbtn, .cluster-indicator .inline-link, .cluster-model .qbtn { border: 1px solid currentColor; border-radius: 8px; padding: 10px 16px; margin: 0; font-weight: 600; }
+.cluster-worker .cluster-heading .qbtn, .cluster-model .qbtn:not(:disabled) { background: var(--hb-text-1, #202020); color: var(--hb-text-inverse, #fff); }
+.cluster-model .qbtn:disabled { opacity: .5; cursor: default; }
+.cluster-empty { text-align: center; padding: 52px 16px; color: var(--muted); line-height: 1.7; }
+.cluster-empty > div { font-size: 42px; letter-spacing: 8px; }
+.cluster-empty h2 { color: var(--hb-text-1, #202020); }
+.cluster-pair { border: 2px solid currentColor; border-radius: 16px; padding: 28px; margin: 24px 0; }
+.cluster-eyebrow { font: 11px 'JetBrains Mono', monospace; letter-spacing: .12em; }
+.cluster-code { font: 48px 'JetBrains Mono', monospace; letter-spacing: .15em; margin: 24px 0; }
+.cluster-actions { justify-content: flex-start; margin-top: 24px; }
+.cluster-topology { display: grid; grid-template-columns: 1fr 130px 1fr; align-items: center; margin: 24px 0; }
+.cluster-mac { border: 1px solid var(--line, #d4d1c9); border-radius: 14px; padding: 24px; min-width: 0; overflow-wrap: anywhere; }
+.cluster-mac h3 { font-size: 18px; margin: 10px 0; }
+.cluster-mac p, .cluster-link p { font-size: 12px; line-height: 1.6; }
+.cluster-mac-icon { font-size: 40px; line-height: 1; }
+.cluster-mac strong { font: 36px 'Outfit', sans-serif; }
+.cluster-mac span { font-size: 12px; }
+.cluster-mac meter { width: 100%; display: block; height: 8px; margin: 12px 0 0; }
+.cluster-link { text-align: center; padding: 10px; }
+.cluster-link > span:first-child { font-size: 30px; }
+.cluster-link .cluster-muted { font-size: 10px; }
+.cluster-muted { color: var(--muted); font-size: 12px; line-height: 1.6; }
+.cluster-speed { border-top: 1px solid var(--line, #d4d1c9); padding-top: 18px; margin-top: 26px; font-size: 14px; }
+.cluster-manual { margin: 18px 0; }
+.cluster-label { display: block; font-size: 13px; margin-bottom: 8px; }
+.cluster-input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line, #d4d1c9); border-radius: 8px; font: inherit; }
+.cluster-message, .cluster-sharing { border-left: 3px solid currentColor; padding: 10px 16px; line-height: 1.5; }
+.cluster-model { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.cluster-model label { flex-basis: 100%; font-size: 14px; }
+.cluster-model select { background: transparent; color: inherit; font: inherit; padding: 10px; border: 1px solid currentColor; border-radius: 6px; max-width: 100%; }
+.cluster-forget { margin-top: 24px; margin-right: 16px; }
+.cluster-indicator { display:flex; align-items:center; justify-content:center; gap:20px; padding:10px 20px; font-size:12px; background:var(--hb-bg-raised, #eeeae0); color:var(--hb-text-1, #202020); border-bottom:1px solid var(--line, #d4d1c9); }
+@media(max-width:850px) { .cluster-topology { grid-template-columns:1fr; } .cluster-link { padding:4px; } .cluster-link > span:first-child { display:none; } .cluster-heading { align-items:flex-start; } }
+
+.cluster-review-note { padding: 10px 24px; margin: 0; font-size: 12px; border-bottom: 1px solid var(--line, #d4d1c9); }
+
+.cluster-setup { flex-basis: 100%; border: 1px solid var(--line, #d4d1c9); background: var(--hb-bg-raised, #eeeae0); border-radius: 12px; padding: 18px 22px; margin-top: 20px; line-height: 1.5; }
+.cluster-setup h3 { margin: 0 0 10px; font-size: 17px; }
+.cluster-setup p { margin: 8px 0 0; font-size: 13px; }
+.cluster-setup progress { width: 100%; height: 10px; accent-color: var(--hb-text-1, #202020); }
+.cluster-link-reading { font-weight: 600; }
+.cluster-cable-tip { font-weight: 500; }
+
+.cluster-actions .qbtn { border: 1px solid currentColor; border-radius: 8px; padding: 10px 16px; margin: 0; font-weight: 600; background: var(--hb-text-1, #202020); color: var(--hb-text-inverse, #fff); }
+.cluster-actions .qbtn:disabled { opacity: .5; }
+
+.cluster-topology-many { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; align-items: start; }
+.cluster-topology-many > div { min-width: 0; }
+.cluster-node-link { text-align: center; }
+.cluster-setup-peer + .cluster-setup-peer { border-top: 1px solid var(--line, #d4d1c9); margin-top: 16px; padding-top: 16px; }
+.team-machines { margin-top: 32px; }
+.team-machine-list { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 10px; }
+.team-machine { border: 1px solid var(--line, #d4d1c9); border-radius: 12px; padding: 14px 16px; display: grid; gap: 6px; overflow-wrap: anywhere; }
+.team-machine[data-online="false"] { opacity: .6; }
+.team-machine-status { font-weight: 600; }
+.team-machine-toggle { font-size: 13px; display: flex; gap: 8px; align-items: center; }
+.team-consent { border: 2px solid currentColor; border-radius: 14px; padding: 20px; margin: 16px 0; }
+.team-run { font-size: 13px; }
+/* Your computers (flag yourComputers): extra lines on the Team cards, then a short summary. */
+.your-computers { margin-top: 24px; }
+.team-machine[data-state="offline"] { opacity: .6; }
+.team-machine .your-computer-pause { justify-self: start; }
+.your-computers-spread { font-weight: 600; }
+.your-computers-slow { font-style: italic; }
+.cluster-slow-lane { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; border: 1px solid var(--line, #d4d1c9); border-radius: 10px; padding: 12px 14px; margin-top: 14px; font-size: 14px; }
+.cluster-slow-lane p { margin: 0; grid-column: 1; }
+.cluster-slow-lane .qbtn { grid-column: 2; grid-row: 1 / span 2; }
+
+.team-machines[data-sleek] .team-machine { display: grid; gap: 8px; padding: 16px; }
+.team-machines[data-sleek] .team-machine-status { font-size: 14px; line-height: 1.4; }
+.team-machines[data-sleek] .team-machine-options { font-size: 13px; }
+.team-machines[data-sleek] .team-machine-options summary { cursor: pointer; }
+.team-machines[data-sleek] .team-machine-options[open] { display: grid; gap: 12px; }

@@ -1,0 +1,35 @@
+/* Desktop discovery and first-run geometry. The web theme owns all colors. */
+.page.discover-shelf { max-width: none; width: 100%; padding: 32px clamp(20px, 3vw, 48px) 48px; }
+.discover-shelf > h2 { margin: 28px 0 12px; }
+.discover-shelf > form { max-width: 900px; }
+.discover-shelf .chips { gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+.discover-picks { margin-top: 24px; }
+.discover-picks > .quiet { margin: 6px 0 16px; max-width: 90ch; }
+.model-picks-grid, .discover-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+.model-pick, .first-chat-model, .discover-results > .pcard { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px; border: 1px solid var(--border); border-radius: var(--hb-radius-lg); background: var(--surface); box-shadow: none; margin: 0; }
+.model-pick-default { background: var(--raised); border-color: var(--border-strong); }
+.model-pick h2, .model-pick p { margin: 0; }
+.model-pick h2 { font-family: var(--f-display); font-size: 21px; line-height: 1.25; }
+.model-pick > button, .discover-results .model-actions { margin-top: auto; }
+.pick-label { color: var(--text-2); font-size: 12px; font-weight: 600; }
+.discover-results { margin-top: 16px; }
+.discover-results .model-identity { overflow-wrap: anywhere; font-size: 17px; }
+.discover-results .model-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.discover-shelf [data-testid="ra-search-status"]:not(:empty) { padding: 14px 16px; background: var(--raised); border: 1px solid var(--border); border-radius: var(--hb-radius-md); }
+.first-chat-choosing .first-chat-wrap { width: 100%; max-width: 1440px; }
+.first-chat-choosing { padding: 48px clamp(20px, 4vw, 64px) 32px; }
+.first-chat-escape { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.first-chat .first-chat-form { width: 100%; margin-top: auto; }
+.sidebar-toggle { display: none; }
+@media (max-width: 900px) {
+  .shell { flex-direction: column; }
+  .shell > .sidebar { width: 100%; min-width: 0; flex: 0 0 auto; max-height: 50vh; border-right: 0; border-bottom: 1px solid var(--border); padding: 10px 20px; gap: 8px; }
+  .sidebar .brand { display: none; }
+  .sidebar-toggle { display: block; text-align: left; align-self: flex-start; }
+  .sidebar .nav { display: none; }
+  .sidebar[data-expanded="true"] .nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  html.hb-mac .shell > .sidebar { padding-top: 40px; }
+  .page.discover-shelf { padding: 24px 20px 40px; }
+}
+
+.first-chat-choosing .first-chat-model-title strong { font: 700 21px/1.25 var(--f-display); }

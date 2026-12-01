@@ -1,0 +1,16 @@
+{
+  "manifest": {
+    "schemaVersion": "hugging-bay.model-manifest.v1",
+    "artifactId": "Org/Model",
+    "revision": "rev1",
+    "files": [
+      {
+        "relativePath": "model.gguf",
+        "sha256": "61c1b462200281b42b6b32dcba5fd36d75dc54ddbfcfd6780852af9f43513530",
+        "sizeBytes": 19
+      }
+    ],
+    "runtimeId": "llama.cpp"
+  },
+  "digest": "4fc0e4650edc1261619117bc35cc70d2b07bc41c2c188f6ae87a1f6315899981"
+}

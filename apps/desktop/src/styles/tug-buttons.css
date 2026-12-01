@@ -1,0 +1,102 @@
+/* One button system for the whole app (tug-ui-visual-pass, 19 Nov).
+   Earlier layers (brand, desktop-layout, tug-finish, team-surface, tasks)
+   each set their own button font, size and radius, so buttons on one screen
+   mixed 13/14/15px, 500/600 weight and 6 to 12px corners. This file loads last
+   and only settles type, shape, colour tokens and label centring; heights,
+   padding and layout stay with the layers that own them.
+   Specificity: ":root:root" keeps these above the two-class layer rules
+   without !important. */
+:root {
+  --tug-btn-font: var(--f-body);
+  --tug-btn-size: 14px;
+  --tug-btn-size-sm: 13px;
+  --tug-btn-weight: 600;
+  --tug-btn-weight-quiet: 500;
+  --tug-btn-line: 1.25;
+  --tug-btn-radius: 10px;
+  --tug-btn-radius-sm: 8px;
+  --tug-btn-bg: var(--ink);
+  --tug-btn-fg: var(--bg);
+  --tug-btn-bg-hover: var(--ink-2);
+  --tug-btn-quiet-fg: var(--ink);
+  --tug-btn-disabled-bg: var(--bg-sunk);
+  --tug-btn-disabled-fg: var(--ink-3);
+  /* Used as a hover wash by several menus; it was never defined, so they fell
+     back to a flat grey (#8882) that read as an odd colour in light mode. */
+  --hover: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+/* Every labelled button: same family, line height and centred label. */
+:root:root :is(.btn, .btn-sm, .btn-quiet, .qbtn, .tasks-new, .team-button, .team-text-button, .chip, .tasks-tab, .ja-instruction-chip):not(.chrome-icon-button, .attachment-plus) {
+  font-family: var(--tug-btn-font);
+  line-height: var(--tug-btn-line);
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  -webkit-text-fill-color: currentColor;
+}
+/* Left-aligned launchers keep their leading label. */
+:root:root .sidebar .command-launcher { justify-content: flex-start; text-align: start; }
+
+/* Primary: ink fill, one size, one corner. */
+:root:root :is(.btn, .btn-sm, .btn.sm, .tasks-new, .team-button:not(.is-secondary)) {
+  font-size: var(--tug-btn-size);
+  font-weight: var(--tug-btn-weight);
+  border-radius: var(--tug-btn-radius);
+}
+:root:root :is(.btn.sm, .btn-sm) { font-size: var(--tug-btn-size-sm); }
+:root:root .tasks-new { background: var(--tug-btn-bg); color: var(--tug-btn-fg); }
+:root:root :is(.btn, .btn-sm, .tasks-new, .team-button:not(.is-secondary)):disabled {
+  background: var(--tug-btn-disabled-bg);
+  color: var(--tug-btn-disabled-fg);
+  border-color: var(--line);
+  cursor: default;
+}
+
+/* Secondary: same type size, a lighter weight, the same corner. */
+:root:root :is(.btn-quiet, .qbtn, .team-button.is-secondary, .team-text-button):not(.chrome-icon-button, .attachment-plus, .command-launcher) {
+  font-size: var(--tug-btn-size);
+  font-weight: var(--tug-btn-weight-quiet);
+  border-radius: var(--tug-btn-radius);
+}
+:root:root .tug-tabbar > .btn-quiet { font-size: 12px; border-radius: var(--tug-btn-radius-sm); }
+:root:root :is(.btn-quiet, .qbtn):disabled { color: var(--tug-btn-disabled-fg); cursor: default; }
+
+/* Filters and segmented tabs: one quieter size, no weight jump when pressed. */
+:root:root .chip { font-size: var(--tug-btn-size-sm); font-weight: var(--tug-btn-weight-quiet); }
+:root:root .tasks-tab { font-size: var(--tug-btn-size-sm); border-radius: var(--tug-btn-radius-sm); }
+:root:root .ja-instruction-chip { font-size: var(--tug-btn-size-sm); border-radius: var(--tug-btn-radius); min-height: 34px; }
+
+/* Flush-left text buttons (desktop-settings-polish) dropped only their leading
+   padding, which pushed the label 6px off the centre of its own box (visible
+   on hover and in the focus ring). Drop the trailing padding too and keep the
+   same outer spacing with a margin, so nothing after the link moves. */
+.main :is(.qbtn, .inline-link, .link):first-child:not(:is(.receipt, .col, .cluster-empty, .sheet-row) *),
+.main .page > :is(.qbtn, .link),
+.sheet :is(.qbtn, .inline-link, .link):first-child,
+.quiet-row > button:first-child:not(.btn-quiet),
+.main .row-card .actions > :is(button.link, .link):first-child,
+.main :is(p, div, ul, ol, section, details, h2, h3) + :is(.qbtn, .link),
+.privacy-card > :is(.inline-link, .link) {
+  padding-inline-end: 0;
+}
+/* Keep the old trailing room for whatever follows, without a stray margin at the end of a row. */
+.main :is(.qbtn, .inline-link, .link):first-child:not(:is(.receipt, .col, .cluster-empty, .sheet-row) *):not(:last-child),
+.main .page > :is(.qbtn, .link):not(:last-child),
+.sheet :is(.qbtn, .inline-link, .link):first-child:not(:last-child),
+.quiet-row > button:first-child:not(.btn-quiet):not(:last-child),
+.main .row-card .actions > :is(button.link, .link):first-child:not(:last-child),
+.main :is(p, div, ul, ol, section, details, h2, h3) + :is(.qbtn, .link):not(:last-child),
+.privacy-card > :is(.inline-link, .link):not(:last-child) {
+  margin-inline-end: var(--hb-space-3, 12px);
+}
+/* Outlined cluster actions are boxes, not text links: keep both sides padded. */
+:root:root :is(.cluster-heading .qbtn, .cluster-model .qbtn, .cluster-actions .qbtn, .cluster-indicator .inline-link) {
+  padding-inline: 16px;
+  margin-inline-end: 0;
+}
+
+/* Hard-coded hover/button colours elsewhere, routed through tokens. */
+:root:root .workspace-transfer button.btn { background: var(--tug-btn-bg); color: var(--tug-btn-fg); border-color: var(--tug-btn-bg); }
+:root:root .workspace-transfer summary { color: var(--ink); }
+:root:root :is(.cluster-worker .cluster-heading .qbtn, .cluster-model .qbtn:not(:disabled), .cluster-actions .qbtn) { background: var(--tug-btn-bg); color: var(--tug-btn-fg); border-radius: var(--tug-btn-radius); }

@@ -1,0 +1,11 @@
+{
+  "runtimeId": "llama.cpp",
+  "bindingVersion": "llama-cpp-2-0.1.157",
+  "chatArchitectures": [
+    "llama",
+    "qwen2",
+    "qwen3",
+    "qwen35",
+    "gemma4"
+  ]
+}

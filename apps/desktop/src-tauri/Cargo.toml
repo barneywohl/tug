@@ -1,0 +1,114 @@
+[package]
+name = "hugging-bay-desktop"
+version = "0.2.121"
+description = "The Hugging Bay desktop app"
+authors = ["The Hugging Bay"]
+edition = "2021"
+license = "Apache-2.0"
+autobins = false
+rust-version = "1.77"
+default-run = "hugging-bay-desktop"
+
+[[bin]]
+name = "hugging-bay-desktop"
+path = "src/main.rs"
+
+
+# The library carries all app logic so it is unit-testable and reusable on mobile.
+[lib]
+name = "hugging_bay_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+rusqlite = { version = "0.32", features = ["bundled"] }
+flate2 = "1"
+tar = "0.4.46"
+libc = "0.2"
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-opener = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-global-shortcut = "=2.2.1"
+# The signed in-app updater (minisign-verified .app.tar.gz). Registered, but
+# NOT granted to the webview (capabilities/default.json has no updater:*):
+# it runs only through the journaled `update_install` command, and only when
+# src/release-flags.json `signedUpdater` is true.
+tauri-plugin-updater = "~2.12.0"
+# Only armed local updater qualification uses an extra, process-local CA. Match
+# the updater's client version without adding a TLS bypass or changing trust.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = "0.33"
+# W2/W5 native core: the journaled network layer, the streaming download, the
+# SHA-256 byte-check, and the atomic copy-verify-delete move.
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "rustls-tls-native-roots", "stream", "json"] }
+# Use reqwest's own proxy matcher for credential-free routing diagnostics.
+hyper-util = { version = "0.1", features = ["client-proxy"] }
+tokio = { version = "1", features = ["fs", "io-util", "sync", "time", "macros", "rt-multi-thread", "net", "process"] }
+hyper = { version = "1", features = ["server", "http1"] }
+http-body-util = "0.1"
+bytes = "1"
+getrandom = "0.2"
+futures-util = "0.3"
+sha2 = "0.10"
+hex = "0.4"
+httpdate = "1"
+regex = "1"
+base64 = "0.22"
+minisign-verify = "0.2.5"
+semver = "1"
+tempfile = "3"
+lopdf = { version = "0.45", default-features = false }
+quick-xml = "0.38"
+zip = { version = "4", default-features = false, features = ["deflate"] }
+fs2 = "0.4"
+# W3 engine (F8): llama.cpp via llama-cpp-2. On macOS/arm64 the sys crate turns
+# Metal on itself. Feature-gated so a build without it ships the honest
+# NotWiredEngine instead of a fake one.
+llama-cpp-2 = { version = "=0.1.157", optional = true }
+
+# Native review-only LAN cluster. No Node runtime or shell commands on peers.
+llama-cpp-sys-2 = { version = "=0.1.157", optional = true }
+# Query GPU memory without initializing a model or compiling backend pipelines.
+ash = { version = "0.38", default-features = false, features = ["loaded", "std"], optional = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+llama-cpp-sys-2 = { version = "=0.1.157", features = ["metal"], optional = true }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.61.3", features = ["Win32_Graphics_Dxgi", "Win32_System_SystemInformation"] }
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_System_Threading", "Win32_System_JobObjects", "Win32_System_Memory", "Win32_System_IO", "Win32_System_Ioctl", "Win32_System_Com", "Win32_Storage_FileSystem", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock", "Win32_UI_Shell", "Win32_UI_Shell_Common"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+glib = "0.18"
+# Same crate wry already links: watch the web process for a startup EGL crash.
+webkit2gtk = { version = "2.0", features = ["v2_20"] }
+
+[target.'cfg(any(target_os = "linux", target_os = "windows"))'.dependencies]
+tauri-plugin-single-instance = "2"
+
+[dev-dependencies]
+plist = "1"
+
+[features]
+# FX7: explicit opt-in; never part of the default feature set.
+tug-folder = []
+default = ["llama-engine"]
+# Separate task consent and aggregation. Off in production until server acceptance.
+llama-engine = ["dep:llama-cpp-2"]
+llama-vulkan = ["llama-engine", "dep:ash", "llama-cpp-2/vulkan", "llama-cpp-sys-2/vulkan"]
+# Reserved for a future llama.cpp DirectML backend; probing and selection are wired today.
+llama-directml = ["llama-engine"]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+
+[patch.crates-io]
+llama-cpp-2 = { path = "../../../vendor/llama-cpp-2" }

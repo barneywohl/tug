@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "targets": [
+      "appimage",
+      "deb",
+      "rpm"
+    ],
+    "linux": {
+      "appimage": {
+        "bundleMediaFramework": false
+      },
+      "deb": {
+        "depends": [
+          "libgomp1",
+          "libvulkan1",
+          "libegl1"
+        ]
+      },
+      "rpm": {
+        "depends": [
+          "libgomp",
+          "vulkan-loader"
+        ]
+      }
+    }
+  }
+}

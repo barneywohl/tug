@@ -1,0 +1,133 @@
+/* Tug visuals engine. Colors come from the card's --tve-* variables (set per theme in VisualCard). */
+
+.tve-card {
+  position: relative; box-sizing: border-box; margin: 14px 0; padding: 16px 18px 12px 20px;
+  border: 1px solid var(--tve-grid); border-radius: 16px; background: var(--tve-bg); color: var(--tve-ink);
+  font-family: var(--tve-font); font-size: 13px; line-height: 1.45; overflow: hidden;
+  box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 8px 24px rgb(0 0 0 / .05);
+}
+.tve-card[data-theme-name="dark"] { box-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 10px 30px rgb(0 0 0 / .25); }
+/* 3 px kind spine (the immersive DIRECTION's result card). */
+.tve-spine { position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 0 3px 3px 0; background: var(--tve-accent); }
+
+.tve-head { display: flex; align-items: flex-start; gap: 12px; justify-content: space-between; }
+.tve-titles { min-width: 0; }
+.tve-kicker { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .02em; color: var(--tve-muted); }
+.tve-kicker svg { width: 14px; height: 14px; color: var(--tve-accent); }
+.tve-badge { margin-left: 4px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600; color: var(--tve-ink2); background: var(--tve-surface); border: 1px solid var(--tve-grid); }
+.tve-title { margin: 4px 0 0; font-family: var(--tve-display); font-size: 17px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; color: var(--tve-ink); text-wrap: balance; }
+.tve-sub { margin: 3px 0 0; font-size: 13px; color: var(--tve-ink2); max-width: 64ch; }
+
+.tve-tools { display: flex; align-items: center; gap: 2px; flex-shrink: 0; color: var(--tve-muted); }
+.tve-tools .tv-ico { color: var(--tve-muted); }
+.tve-tools .tv-ico:hover { color: var(--tve-ink); }
+.tve-note { font-size: 11.5px; color: var(--tve-muted); margin-right: 6px; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.tve-legend { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 10px 0 2px; }
+.tve-key { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 7px; border: 1px solid transparent; border-radius: 999px; background: none; color: var(--tve-ink2); font: inherit; font-size: 12px; cursor: pointer; transition: opacity 160ms var(--tug-ease, ease), background-color 160ms var(--tug-ease, ease); }
+.tve-key:hover { background: var(--tve-surface); }
+.tve-key[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+.tve-key:focus-visible, .tve-svg:focus-visible, .tve-table button:focus-visible, .tve-btn:focus-visible { outline: 2px solid var(--tve-accent); outline-offset: 2px; }
+.tve-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; display: inline-block; }
+.tve-swatch.blank { background: none; }
+
+.tve-plot { margin-top: 10px; }
+.tve-body { position: relative; width: 100%; min-width: 0; }
+.tve-svg { display: block; width: 100%; height: auto; overflow: visible; outline: none; border-radius: 8px; }
+.tve-hit rect { cursor: crosshair; }
+
+/* Hover card: glass-quiet, tabular numbers, never wider than it needs to be. */
+.tve-tip {
+  position: absolute; z-index: 3; pointer-events: none; min-width: 140px; max-width: 260px;
+  padding: 8px 10px; border-radius: 10px; border: 1px solid var(--tve-grid);
+  background: color-mix(in srgb, var(--tve-bg) 92%, transparent); backdrop-filter: blur(8px);
+  box-shadow: 0 6px 22px rgb(0 0 0 / .14); font-size: 12px; font-variant-numeric: tabular-nums;
+  animation: tve-tip-in 120ms var(--tug-ease, ease) both;
+}
+.tve-tip-title { font-weight: 600; color: var(--tve-ink); margin-bottom: 4px; }
+.tve-tip-row { display: grid; grid-template-columns: 10px 1fr auto; align-items: center; gap: 8px; color: var(--tve-ink2); line-height: 1.6; }
+.tve-tip-row.strong { border-top: 1px solid var(--tve-grid); margin-top: 3px; padding-top: 3px; color: var(--tve-ink); font-weight: 600; }
+.tve-tip-value { color: var(--tve-ink); font-weight: 600; text-align: right; }
+.tve-tip-note { margin-top: 4px; color: var(--tve-muted); }
+@keyframes tve-tip-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Table */
+.tve-table-wrap { overflow-x: auto; margin-top: 6px; border-radius: 10px; border: 1px solid var(--tve-grid); }
+.tve-table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.tve-table th, .tve-table td { padding: 7px 12px; text-align: left; border-bottom: 1px solid var(--tve-grid); color: var(--tve-ink2); white-space: nowrap; }
+.tve-table tbody tr:last-child > * { border-bottom: 0; }
+.tve-table thead th { background: var(--tve-surface); color: var(--tve-muted); font-weight: 600; font-size: 11.5px; padding: 0; }
+.tve-table thead th button { all: unset; box-sizing: border-box; display: flex; gap: 4px; width: 100%; padding: 7px 12px; cursor: pointer; }
+.tve-table thead th.num button { justify-content: flex-end; }
+.tve-table tbody th { font-weight: 600; color: var(--tve-ink); }
+.tve-table .num { text-align: right; position: relative; }
+.tve-table tbody tr:hover > * { background: var(--tve-surface); }
+.tve-databar { position: absolute; right: 6px; top: 50%; height: 18px; transform: translateY(-50%); border-radius: 4px; opacity: .14; max-width: calc(100% - 12px); }
+.tve-cell { position: relative; }
+.tve-sort { min-width: 8px; }
+.tve-nodata { color: var(--tve-muted); font-style: italic; }
+
+/* Key numbers */
+.tve-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.tve-kpi { position: relative; padding: 12px 14px; border-radius: 12px; background: var(--tve-surface); min-width: 0; }
+.tve-kpi-label { font-size: 12px; color: var(--tve-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tve-kpi-value { margin-top: 2px; font-size: 28px; font-weight: 600; letter-spacing: -.02em; color: var(--tve-ink); font-variant-numeric: tabular-nums; line-height: 1.15; white-space: nowrap; }
+.tve-kpi-foot { display: flex; align-items: center; gap: 6px; margin-top: 6px; min-height: 18px; font-size: 11.5px; color: var(--tve-muted); }
+.tve-chip { display: inline-flex; align-items: center; gap: 3px; padding: 1px 6px; border-radius: 999px; font-weight: 600; font-variant-numeric: tabular-nums; background: var(--tve-bg); color: var(--tve-ink2); }
+.tve-chip span[aria-hidden] { font-size: 8px; }
+.tve-chip[data-good="yes"] { color: var(--tve-good); }
+.tve-chip[data-good="no"] { color: var(--tve-bad); }
+.tve-spark { display: block; margin-top: 8px; width: 100%; max-width: 160px; height: 28px; }
+
+/* Footer, data and code views */
+.tve-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--tve-grid); font-size: 11.5px; color: var(--tve-muted); }
+.tve-fixes summary { cursor: pointer; }
+.tve-fixes ul, .tve-reasons { margin: 6px 0 0; padding-left: 18px; }
+.tve-data { margin-top: 10px; display: grid; gap: 8px; justify-items: start; }
+.tve-data .tve-table-wrap { width: 100%; max-height: 320px; overflow: auto; }
+.tve-code { margin: 10px 0 0; padding: 12px; border-radius: 10px; background: var(--tve-surface); color: var(--tve-ink2); font-size: 12px; max-height: 320px; overflow: auto; white-space: pre-wrap; word-break: break-word; }
+.tve-btn { font: inherit; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--tve-grid); background: var(--tve-bg); color: var(--tve-ink); cursor: pointer; }
+.tve-btn:hover { background: var(--tve-surface); }
+.tve-failed { padding-left: 18px; }
+.tve-reason { margin: 8px 0; color: var(--tve-ink2); display: flex; align-items: center; gap: 8px; }
+.tve-src { margin-top: 8px; color: var(--tve-muted); font-size: 12px; }
+.tve-src pre { margin: 6px 0 0; padding: 10px; border-radius: 8px; background: var(--tve-surface); max-height: 220px; overflow: auto; white-space: pre-wrap; }
+.tve-modal .tv-modal-panel { background: var(--tve-bg); color: var(--tve-ink); }
+.tve-large { min-height: 0; }
+.tve-card .sr-only, .tve-tip .sr-only, .tve-kpis .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 520px) {
+  .tve-card { padding: 14px 12px 10px 14px; }
+  .tve-head { flex-direction: column; gap: 6px; }
+  .tve-tools { align-self: flex-end; margin-top: -4px; }
+  .tve-kpi-value { font-size: 24px; }
+}
+
+/* The one entrance. Motion answers "a chart arrived"; nothing loops. */
+.tve-animate .tve-bar { transform-box: fill-box; transform-origin: 50% 100%; animation: tve-grow-y 600ms cubic-bezier(.16, 1, .3, 1) both; }
+.tve-animate .tve-bar.tve-neg { transform-origin: 50% 0%; }
+.tve-animate .tve-barx { transform-box: fill-box; transform-origin: 0% 50%; animation: tve-grow-x 600ms cubic-bezier(.16, 1, .3, 1) both; }
+.tve-animate .tve-barx.tve-neg { transform-origin: 100% 50%; }
+.tve-animate .tve-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tve-draw 900ms cubic-bezier(.4, 0, .2, 1) forwards; }
+.tve-animate .tve-fade { animation: tve-fade 420ms ease-out both; }
+.tve-animate .tve-pop { transform-box: fill-box; transform-origin: 50% 50%; animation: tve-pop 360ms cubic-bezier(.16, 1, .3, 1) both; }
+.tve-animate .tve-rise, .tve-animate .tve-row { animation: tve-rise 420ms cubic-bezier(.16, 1, .3, 1) both; }
+.tve-animate .tve-spin { animation: tve-spin 720ms cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes tve-grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes tve-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes tve-draw { to { stroke-dashoffset: 0; } }
+@keyframes tve-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tve-pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
+@keyframes tve-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes tve-spin { from { opacity: 0; transform: rotate(-24deg) scale(.96); } to { opacity: 1; transform: none; } }
+.tve-card.tve-enter { animation: tve-card-in 220ms var(--tug-ease, ease) both; }
+.tve-scroll { overflow-x: auto; }
+@keyframes tve-card-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tve-card, .tve-tip, .tve-animate * { animation: none !important; transition: none !important; }
+  .tve-animate .tve-draw { stroke-dashoffset: 0; }
+}
+
+.tve-link { all: unset; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.tve-link:focus-visible { outline: 2px solid var(--tve-accent); outline-offset: 2px; }

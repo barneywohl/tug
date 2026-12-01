@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+egress-acceptance/runs/
+release-out/
+cross-out/
+.ui-stability-out/
+src-tauri/binaries/
+.a11y-results/
+playwright-report/

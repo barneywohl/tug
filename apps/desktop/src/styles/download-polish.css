@@ -1,0 +1,196 @@
+/*
+ * Download manager, rail, storage, and error surfaces.
+ * Spacing uses the 4/8 px scale from hb-tokens; controls keep min 8 px inset.
+ */
+
+.main .page h1,
+.main .page h2 {
+  margin-bottom: var(--hb-space-4);
+}
+
+.main .back {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hb-control-sm);
+  margin: 0 0 var(--hb-space-4);
+  padding: var(--hb-space-2) var(--hb-space-2) var(--hb-space-2) 0;
+}
+
+.main .row-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-2);
+  padding: var(--hb-space-4);
+  margin-bottom: var(--hb-space-3);
+}
+
+.main .row-card .t,
+.main .row-card .m,
+.main .row-card .b,
+.main .row-card .snippet,
+.main .row-card .label-line {
+  margin: 0;
+}
+
+.main .row-card .labels-group,
+.main .row-card .license-chip {
+  margin: 0;
+}
+
+.main .row-card .t .link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--hb-space-1);
+  max-width: 100%;
+  min-height: var(--hb-control-sm);
+  padding: var(--hb-space-2) 0;
+  text-align: left;
+}
+
+.main .download-name {
+  overflow-wrap: anywhere;
+  white-space: normal;
+  min-width: 0;
+}
+
+.main .row-card .rail {
+  margin: 0;
+  padding: var(--hb-space-1) 0;
+}
+
+.main .row-card .progress {
+  height: 8px;
+  border-radius: var(--hb-radius-pill);
+  margin: 0;
+}
+
+.main .row-card .actions {
+  margin: 0;
+  padding-top: var(--hb-space-2);
+  gap: var(--hb-space-3);
+  align-items: center;
+}
+
+.main .row-card .actions .link,
+.main .row-card .actions button.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hb-control-sm);
+  padding: var(--hb-space-2) var(--hb-space-3);
+  margin: 0;
+  border-radius: var(--hb-radius-md);
+}
+
+.main .row-card .actions .btn-sm {
+  min-height: var(--hb-control-sm);
+  padding: var(--hb-space-2) var(--hb-space-4);
+}
+
+.main .page > .rail {
+  gap: var(--hb-space-3);
+  margin: var(--hb-space-3) 0 var(--hb-space-4);
+  padding-bottom: var(--hb-space-2);
+  flex-wrap: wrap;
+  row-gap: var(--hb-space-2);
+}
+
+.main .page > .rail .phase {
+  padding-bottom: var(--hb-space-2);
+}
+
+.main .page .nm.download-title {
+  margin: 0 0 var(--hb-space-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: var(--hb-leading-tight);
+}
+
+.main .page .meta.download-meta {
+  margin: 0 0 var(--hb-space-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.main .page .hero-line {
+  margin: var(--hb-space-3) 0 var(--hb-space-2);
+}
+
+.main .page .sub,
+.main .page .quiet {
+  margin: 0 0 var(--hb-space-2);
+}
+
+.main .page .bar {
+  margin: var(--hb-space-3) 0;
+}
+
+.main .page .actions {
+  margin-top: var(--hb-space-4);
+  gap: var(--hb-space-3);
+  align-items: center;
+}
+
+.main .page .actions .btn,
+.main .page .actions .btn-quiet,
+.main .page .actions .btn-sm {
+  margin-top: 0;
+}
+
+.main .page .actions .btn-quiet,
+.main .page > .btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hb-control-sm);
+  margin-top: 0;
+  padding: var(--hb-space-2) var(--hb-space-3);
+  border-radius: var(--hb-radius-md);
+}
+
+.main .page > .btn:not(.back) {
+  margin-top: var(--hb-space-2);
+}
+
+.main .page > div:has(> .btn) + .btn-quiet {
+  margin-top: var(--hb-space-2);
+}
+
+.main .panel {
+  padding: var(--hb-space-4);
+  margin: var(--hb-space-4) 0;
+}
+
+.main .panel .ph {
+  margin: 0 0 var(--hb-space-2);
+}
+
+.main .panel .actions {
+  margin-top: var(--hb-space-3);
+  gap: var(--hb-space-3);
+}
+
+.main .panel .actions .btn-quiet {
+  margin-top: 0;
+  min-height: var(--hb-control-sm);
+  padding: var(--hb-space-2) var(--hb-space-3);
+}
+
+.main .card-plain {
+  padding: var(--hb-space-4) var(--hb-space-5);
+  margin: var(--hb-space-4) 0;
+}
+
+.main .card-plain h3 {
+  margin: 0 0 var(--hb-space-2);
+}
+
+.main .page .body {
+  margin: 0 0 var(--hb-space-4);
+}
+
+.main .page .confirm {
+  margin: var(--hb-space-3) 0;
+}

@@ -1,0 +1,12 @@
+{
+  "signedUpdater": false,
+  "releaseFeedLive": false,
+  "runAnythingCapability": true,
+  "expertStreaming": false,
+  "sharedImmutableStore": false,
+  "deviceGuard": false,
+  "askBest": false,
+  "yourComputers": false,
+  "automode": false,
+  "tugSplit": false
+}

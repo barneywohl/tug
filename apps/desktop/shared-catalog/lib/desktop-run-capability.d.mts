@@ -1,0 +1,12 @@
+import type { DesktopChatRunResult } from './desktop-run-plan.mjs';
+export const DESKTOP_ENGINE_CONTEXT_TOKENS: number;
+export const PINNED_LLAMA_CPP_BUILD_LABEL: string;
+export type InstalledRuntime = { id: string; version: string; available: boolean; chatArchitectures: string[] };
+export function browserPreviewRuntime(options?: { available?: boolean }): InstalledRuntime;
+export function projectDownloadPlanDocument(raw: unknown): Record<string, unknown> | null;
+export function mapNativeInstalledRuntime(native: unknown): InstalledRuntime | null;
+export function fitClassForPlanner(value: unknown): string;
+export function previewFitForSize(sizeBytes: number, machineBytes: number): Record<string, unknown>;
+export function fitRowsForDownloadPlan(plan: unknown, options?: Record<string, unknown>): Record<string, unknown>[];
+export function planDesktopChatConfirmation(options?: Record<string, unknown>): DesktopChatRunResult;
+export function desktopRunConfirmationLine(result: unknown): string;

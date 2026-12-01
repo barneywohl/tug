@@ -1,0 +1,98 @@
+.file-panel { max-width: 760px; width: 100%; margin: 0 auto 12px; border: 1px solid var(--hb-border); border-radius: 12px; padding: 14px 16px; color: var(--hb-text-1); background: var(--hb-bg-surface); font-size: 13px; line-height: 1.5; box-sizing: border-box; max-height: 38vh; overflow: auto; }
+.file-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.file-panel-heading strong { font-size: 14px; }
+.file-local { color: var(--hb-text-2); font-size: 11px; border: 1px solid var(--hb-border); padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+.file-setup p { margin: 0 0 10px; max-width: 66ch; }
+.file-add { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.file-add > span { flex: 1 1 240px; }
+.file-add-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.file-panel button { min-height: 32px; }
+.file-panel .file-privacy { margin: 8px 0 0; font-size: 12px; color: var(--hb-text-2); }
+.file-limits { margin-top: 8px; font-size: 12px; color: var(--hb-text-2); }
+.file-limits summary { cursor: pointer; width: fit-content; min-height: 32px; display: list-item; align-content: center; }
+.file-limits p { margin: 6px 0; }
+.file-list { margin: 0 0 10px; padding: 0; list-style: none; }
+.file-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--hb-border); }
+.file-list li > span { min-width: 0; }
+.file-list small, .file-progress-name { display: block; font-size: 12px; color: var(--hb-text-2); }
+.file-name, .file-progress-name { overflow-wrap: anywhere; }
+.file-progress { display: flex; align-items: center; gap: 20px; justify-content: space-between; }
+.file-progress > div { flex: 1; min-width: 0; }
+.file-progress progress { width: 100%; height: 8px; accent-color: var(--hb-text-1); display: block; margin: 10px 0 5px; }
+.file-count { font-variant-numeric: tabular-nums; font-size: 12px; }
+.file-error, .file-notice { margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--hb-border); border-radius: 6px; overflow-wrap: anywhere; }
+.file-error { color: var(--hb-text-1); }
+.chat .citation-link { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 32px; box-sizing: border-box; vertical-align: baseline; color: var(--hb-text-1); background: var(--hb-bg-surface); border: 1px solid var(--hb-border); border-radius: 5px; font: inherit; font-size: 12px; font-weight: 600; line-height: 1.4; padding: 3px 6px; margin: 0 4px; cursor: pointer; }
+.file-sources { margin: 12px 0; padding: 0; list-style: none; display: flex; gap: 8px; flex-wrap: wrap; }
+.file-sources button { text-align: left; border: 1px solid var(--hb-border); background: var(--hb-bg-surface); color: var(--hb-text-1); border-radius: 8px; padding: 8px 10px; cursor: pointer; font-size: 12px; max-width: 100%; overflow-wrap: anywhere; }
+.file-sources small { display: block; margin-top: 2px; color: var(--hb-text-2); }
+.file-citation-note { font-size: 12px; color: var(--hb-text-2); margin: 8px 0; }
+.source-reader { width: min(760px, calc(100vw - 64px)); max-height: calc(100vh - 80px); padding: 24px; border: 1px solid var(--hb-border); border-radius: 14px; background: var(--hb-bg-surface); color: var(--hb-text-1); box-shadow: 0 12px 60px #0004; }
+.source-reader::backdrop { background: #0006; }
+.source-reader header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.source-reader h2 { font-size: 20px; margin: 0 0 4px; overflow-wrap: anywhere; }
+.source-reader header p, .source-note { color: var(--hb-text-2); font-size: 13px; margin: 0 0 14px; }
+.source-page { border: 1px solid var(--hb-border); border-radius: 8px; padding: 24px; max-height: 55vh; overflow: auto; }
+.source-page pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 15px/1.8 var(--hb-font-body, sans-serif); margin: 0; }
+.source-page mark { color: var(--hb-text-1); background: var(--hb-bg-accent, #e9c96d55); padding: 2px 0; text-decoration: underline; text-decoration-thickness: 2px; }
+.file-setting { margin: 20px 0 30px; padding-bottom: 20px; border-bottom: 1px solid var(--hb-border); }
+.file-setting > p { font-size: 14px; line-height: 1.6; }
+.file-setting .rows { margin: 16px 0; }
+.chat--file-drop { outline: 2px dashed var(--hb-text-1); outline-offset: -6px; }
+
+.file-send-error { width: 100%; max-width: 760px; box-sizing: border-box; margin: 0 auto 12px; font-size: 13px; line-height: 1.5; }
+
+.file-setting button.row .lab { color: var(--hb-text-1); }
+
+/* Keep adding, cancellation and limits above the bounded file list. */
+.file-panel { display: flex; flex-direction: column; }
+.file-panel > :not(.file-list) { flex-shrink: 0; }
+.file-panel .file-list { min-height: 0; max-height: 128px; overflow: auto; flex: 0 1 auto; margin: 10px 0 0; }
+
+/* Attachment and keyboard controls stay within the chat palette. */
+.chat .file-panel { padding: 10px 12px; margin-bottom: 8px; max-height: none; overflow: visible; }
+.chat .attachment-toolbar { display: flex; align-items: center; gap: 8px; }
+.chat .attachment-toolbar .file-local { margin-left: auto; }
+.chat .attachment-add { position: relative; }
+.chat .attachment-plus { min-width: 34px; font-size: 21px; line-height: 1; }
+.chat .attachment-drop-hint { color: var(--hb-text-2); font-size: 12px; }
+.chat .attachment-menu { position: absolute; bottom: calc(100% + 6px); left: 0; z-index: 6; min-width: 160px; border: 1px solid var(--hb-border); border-radius: 10px; padding: 4px; background: var(--hb-bg-surface); box-shadow: 0 4px 16px #0002; }
+.chat .attachment-menu button, .chat .composer-suggestions button { width: 100%; text-align: left; background: transparent; color: var(--hb-text-1); border: 0; padding: 8px 10px; border-radius: 6px; font: inherit; cursor: pointer; }
+.chat .attachment-menu button:hover, .chat .composer-suggestions button:hover, .chat .composer-suggestions button[aria-selected="true"] { background: var(--hb-bg-subtle, var(--hb-bg)); outline: 1px solid var(--hb-border); }
+.chat .attachment-chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 10px 0 0; padding: 0; max-height: 120px; overflow: auto; }
+.chat .attachment-chips li { display: flex; align-items: center; max-width: 100%; border: 1px solid var(--hb-border); border-radius: 8px; }
+.chat .attachment-reference { text-align: left; border: none; background: transparent; color: var(--hb-text-1); padding: 6px 8px; min-width: 0; cursor: pointer; }
+.chat .attachment-reference:disabled { opacity: 1; cursor: default; }
+.chat .attachment-reference .file-name { display: block; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chat .attachment-reference small { display: block; font-size: 10px; color: var(--hb-text-2); }
+.chat .attachment-remove { border: none; background: transparent; color: var(--hb-text-2); font-size: 18px; width: 30px; cursor: pointer; }
+.chat .file-limits { margin-top: 4px; }
+.chat .file-limits summary { min-height: 24px; }
+.chat .file-limits[open] { max-height: 110px; overflow: auto; }
+.chat .attachment-budget { max-width: 760px; margin: 8px auto 0; color: var(--hb-text-2); font-size: 11px; line-height: 1.6; }
+.chat .attachment-budget > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.chat .attachment-budget strong { font-weight: 500; color: var(--hb-text-1); }
+.chat .attachment-budget summary { cursor: pointer; min-height: 24px; align-content: center; }
+.chat .attachment-budget meter { width: 100%; height: 6px; display: block; margin: 4px 0; accent-color: var(--hb-text-1); }
+.chat .attachment-budget > span { display: block; }
+.chat .composer-keyboard-help { max-width: 760px; margin: 6px auto; color: var(--hb-text-2); font-size: 11px; }
+.chat .composer-action-notice, .chat .attachment-vision-notice, .chat .composer-system-editor { max-width: 760px; box-sizing: border-box; margin: 0 auto 8px; padding: 10px 12px; border: 1px solid var(--hb-border); border-radius: 8px; color: var(--hb-text-1); background: var(--hb-bg-surface); font-size: 12px; line-height: 1.5; }
+.chat .composer-action-notice, .chat .attachment-vision-notice { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.chat .composer-action-notice .link { margin-left: auto; }
+.chat .composer-system-editor label { display: block; }
+.chat .composer-system-editor textarea { display: block; box-sizing: border-box; width: 100%; margin: 6px 0; padding: 8px; font: inherit; border: 1px solid var(--hb-border); border-radius: 6px; background: var(--hb-bg-surface); color: var(--hb-text-1); }
+.chat .composer-system-editor > button { margin-right: 12px; }
+.chat .composer-suggestions { max-width: 760px; margin: 0 auto 8px; padding: 4px; border: 1px solid var(--hb-border); border-radius: 8px; color: var(--hb-text-1); background: var(--hb-bg-surface); font-size: 13px; }
+.chat .chat-code-block { border: 1px solid var(--hb-border); border-radius: 8px; overflow: hidden; margin: 12px 0; }
+.chat .chat-code-tools { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; color: var(--hb-text-2); font-size: 11px; border-bottom: 1px solid var(--hb-border); }
+.chat .chat-code-tools button { color: var(--hb-text-1); border: 0; background: transparent; cursor: pointer; font: inherit; }
+.chat .chat-code-block pre { margin: 0; padding: 12px; overflow: auto; }
+.chat .chat-thread-model { display: block; color: var(--hb-text-2); font-weight: 400; font-size: 10px; margin-top: 4px; }
+.chat .local-model-refresh { font-size: 12px; margin: 8px 0; }
+@media (max-width: 620px) { .chat .attachment-drop-hint { display: none; } }
+
+.chat .file-context-destination{margin:0;font-size:12px;color:var(--hb-text-1)}
+.chat .file-context-status{margin:0;padding:4px 8px;font-size:11px;line-height:1.4;color:var(--hb-text-2)}
+.chat .attachment-chips:has(.file-context-status){max-height:180px}
+.chat .attachment-chips li:has(.file-context-status){flex-direction:column;align-items:stretch}
+.chat .file-panel .attachment-reference .file-name{color:var(--ink)}

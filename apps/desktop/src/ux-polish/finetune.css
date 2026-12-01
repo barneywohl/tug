@@ -1,0 +1,69 @@
+/*
+ * tug-ux-finetune-op14 (19 Nov 2026): small layout fixes from the 0.2.109 native walks.
+ * Every rule is scoped to html[data-ux-polish="1118"], which main.tsx sets only when the build has
+ * VITE_HB_TUG_UX_POLISH_1118=1. With the flag off this file changes nothing (ux-finetune.test.tsx checks the scope).
+ */
+
+/* Home: "Continue last chat" and its title sit on one centred line; a long title ends in an ellipsis. */
+html[data-ux-polish="1118"] .ja-continue { display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 0; }
+html[data-ux-polish="1118"] .ja-continue > .quiet { min-width: 0; max-width: 32ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Tasks: the "Use your checked local model for Team" card lines up with the composer column instead of the page edge. */
+html[data-ux-polish="1118"] section.team-panel[aria-label="Set up a local team"] { box-sizing: border-box; width: min(100%, 784px); margin: 24px auto 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+html[data-ux-polish="1118"] section.team-panel[aria-label="Set up a local team"] > p { margin: 0; flex: 1 1 320px; }
+
+/* Builder card: the model check inside "I need a free coding model" reads left to right like the card around it. */
+html[data-ux-polish="1118"] .builder-download .chat-handoff { align-items: flex-start; text-align: left; gap: 8px; }
+html[data-ux-polish="1118"] .builder-download .chat-handoff > :is(.btn, .btn-quiet, .model-chip) { align-self: flex-start; }
+html[data-ux-polish="1118"] .builder-download .chat-handoff > h1 { font-size: 15px; line-height: 20px; }
+
+/* Activity pill: "Qwen 3 0.6B ready" fits without an ellipsis. */
+html[data-ux-polish="1118"] .tug-island-label { max-width: 260px; }
+
+/* Library and Discover: "Missing a model? Request it" sat after a shrunk page box, on top of the Saved models row
+   (its Chat, Rename and Delete). It now sits above the page at the top right, as tug-finish.css intended. */
+html[data-ux-polish="1118"] .shell .main > .model-requests { order: -1; }
+
+/* tug-windows-ux-polish (19 Nov): on Windows the standard scrollbar properties still draw the classic arrow buttons.
+   With the flag, Windows gets a slim rounded thumb with no arrows. High contrast keeps the system scrollbar. */
+@media not (forced-colors: active) {
+  html[data-ux-polish="1118"].hb-win * { scrollbar-width: auto; scrollbar-color: auto; }
+  html[data-ux-polish="1118"].hb-win ::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+  html[data-ux-polish="1118"].hb-win ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+  html[data-ux-polish="1118"].hb-win ::-webkit-scrollbar-track,
+  html[data-ux-polish="1118"].hb-win ::-webkit-scrollbar-corner { background: transparent; }
+  html[data-ux-polish="1118"].hb-win ::-webkit-scrollbar-thumb { background: var(--line-strong); border: 3px solid transparent; border-radius: 8px; background-clip: padding-box; }
+  html[data-ux-polish="1118"].hb-win ::-webkit-scrollbar-thumb:hover { background-color: var(--muted, var(--line-strong)); }
+}
+/* The collapsed activity pill never scrolls; a stray scrollbar showed beside "Qwen 3 0.6B 23%". */
+html[data-ux-polish="1118"] .tug-island:not(.is-expanded) { overflow: hidden; }
+
+/* tug-windows-ux-r2 (19 Nov): one page width. Discover and Library ran edge to edge, Tasks at 800px, Settings at 760px. */
+html[data-ux-polish="1118"] .shell .main .page:is(.discover-shelf, .redesign-library, .tasks-page) { width: 100%; max-width: 1040px; margin-inline: auto; padding-inline: 32px; }
+html[data-ux-polish="1118"] .hbs .hbs-body { max-width: 1040px; }
+html[data-ux-polish="1118"] :is(.hbs-page, .hbs-results, .hbs-note, .hbs-empty) { max-width: 976px; }
+html[data-ux-polish="1118"] .hbs-head { padding-inline: max(24px, calc((100% - 976px) / 2)); }
+/* Discover and Library scroll under the docked composer: fade the last lines instead of cutting cards in half. */
+html[data-ux-polish="1118"] .shell-unified:is([data-surface="discover"], [data-surface="library"], [data-surface="my-models"]) .main { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 40px), transparent); }
+html[data-ux-polish="1118"] .shell-unified:is([data-surface="discover"], [data-surface="library"], [data-surface="my-models"]) .main::after { height: 48px; }
+/* Library rows: the licence reads as a quiet label, not a monospace text field. */
+html[data-ux-polish="1118"] .main .row-card .license-chip { font: 500 12px/1.4 var(--f-body); background: none; border: 0; padding: 0; min-height: 0; color: var(--ink-3); }
+/* Native selects match the app: rounded field, one chevron, app colours; the open list follows light and dark. */
+html[data-ux-polish="1118"] select:not(.hbs-select select) { appearance: none; -webkit-appearance: none; min-height: 34px; padding: 0 30px 0 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5' fill='none' stroke='%238a8a8a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center; color: var(--ink); font: 500 14px/1.2 var(--f-body); cursor: pointer; }
+html[data-ux-polish="1118"] select:not(.hbs-select select):hover { border-color: var(--ink-3); }
+html[data-ux-polish="1118"] select:disabled { cursor: default; opacity: .6; }
+html[data-ux-polish="1118"] .just-ask .task-composer-controls .tug-model-chip select { border-color: transparent; background-color: transparent; }
+html[data-ux-polish="1118"] select { color-scheme: light; }
+html[data-ux-polish="1118"][data-theme="dark"] select { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { html[data-ux-polish="1118"]:not([data-theme="light"]) select { color-scheme: dark; } }
+html[data-ux-polish="1118"] select option { background: var(--bg); color: var(--ink); }
+
+/* 0.2.117 (external review #30): checkboxes, radio buttons and file pickers in Settings follow the app theme.
+   :where() keeps these at the lowest weight, so every scoped rule for a control still wins (review r6). */
+html[data-ux-polish="1118"] :where(input[type="checkbox"], input[type="radio"]) { accent-color: var(--brand-link); width: 16px; height: 16px; vertical-align: -3px; cursor: pointer; }
+html[data-ux-polish="1118"] :where(input[type="checkbox"], input[type="radio"], input[type="file"]) { color-scheme: light; }
+html[data-ux-polish="1118"][data-theme="dark"] :where(input[type="checkbox"], input[type="radio"], input[type="file"]) { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { html[data-ux-polish="1118"]:not([data-theme="light"]) :where(input[type="checkbox"], input[type="radio"], input[type="file"]) { color-scheme: dark; } }
+html[data-ux-polish="1118"] :where(input[type="file"]) { font: inherit; color: var(--muted); max-width: 100%; }
+html[data-ux-polish="1118"] :where(input[type="file"])::file-selector-button { font: inherit; margin-right: 10px; padding: 5px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--raised); color: var(--ink); cursor: pointer; }
+html[data-ux-polish="1118"] :where(.hbs-detail) :where(select) { max-width: 100%; text-overflow: ellipsis; }

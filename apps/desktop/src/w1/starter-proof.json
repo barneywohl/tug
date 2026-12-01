@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "hugging-bay.starter-proof.v1",
+  "status": "complete",
+  "artifactId": "hf-model-lmstudio-community-qwen3-0-6b-gguf",
+  "repo": "lmstudio-community/Qwen3-0.6B-GGUF",
+  "file": "Qwen3-0.6B-Q4_K_M.gguf",
+  "sha256": "cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548",
+  "sizeBytes": 484219808,
+  "templateSha256": "3aac5ae38213274995d5397b312902a368fe2c240b223d3573f076ad64d96ad7",
+  "systemPrompt": "/no_think",
+  "completedCases": 20,
+  "hashesVerified": true,
+  "modelFilesDeleted": true,
+  "nativeSmokePassed": true,
+  "evaluationReceiptSha256": "63928b5188e6ccdeb8be8a22eb011d2dd5aed6cc14849e7bc7fb2795bed19e02",
+  "nativeReceiptSha256": "a68868ebcaceb9785e4695774d2b76362c3e0a5921d2eeb7997103d7ae9d2047"
+}

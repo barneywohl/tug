@@ -1,0 +1,29 @@
+.storage-models { margin-block: 20px 28px; }
+.storage-path { overflow-wrap: anywhere; color: var(--hb-text-2); font-size: 13px; }
+.storage-models .row .lab { min-width: 0; overflow-wrap: anywhere; }
+.storage-models .row button { flex-shrink: 0; }
+.prompt-presets { width: 100%; max-height: 46vh; overflow: auto; }
+.prompt-presets .chat-threads-system-body { display: flex; flex-direction: column; gap: 8px; }
+.prompt-presets select, .prompt-presets input, .prompt-presets textarea {
+  width: 100%; box-sizing: border-box; min-height: 36px; border: 1px solid var(--hb-border);
+  border-radius: 6px; background: var(--hb-bg-surface); color: var(--hb-text-1); padding: 8px 10px; font: inherit;
+}
+.prompt-presets label { font-weight: 600; font-size: 13px; }
+.prompt-presets details { padding-block: 6px; }
+.prompt-presets details > * { margin-block: 8px; }
+.prompt-presets summary { cursor: pointer; min-height: 24px; }
+.prompt-presets .actions { flex-wrap: wrap; gap: 8px; }
+.preset-import { padding: 12px; border: 1px solid var(--hb-border); border-radius: 8px; }
+.preset-import textarea { font-family: monospace; resize: vertical; }
+
+.prompt-presets .actions > button { margin: 0; height: 36px; box-sizing: border-box; align-self: center; }
+.preset-import { display: flex; flex-direction: column; gap: 12px; }
+.preset-import > * { margin: 0; }
+.preset-import > button { align-self: flex-start; }
+
+.hf-verified-files { margin: 20px 0; padding: 16px; border: 1px solid var(--hb-border); border-radius: 10px; }
+.hf-verified-files h2 { margin: 0 0 8px; font-size: 18px; }
+.hf-file { border-top: 1px solid var(--hb-border); padding-block: 10px; }
+.hf-file summary { cursor: pointer; overflow-wrap: anywhere; display: flex; gap: 12px; justify-content: space-between; min-height: 28px; align-items: center; }
+.hf-file summary span:last-child { white-space: nowrap; color: var(--hb-text-2); }
+.hf-file .mono { margin-top: 12px; }

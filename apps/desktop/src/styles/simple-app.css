@@ -1,0 +1,14 @@
+/* HB_SIMPLE_APP only: classes below are rendered solely by the simple shell. */
+.status-line { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; margin: 6px 0 8px; font-size: 14px; line-height: 1.4; }
+.status-line .status-word { font-weight: 600; color: var(--hb-text-1); }
+.status-line .status-detail { color: var(--hb-text-2); overflow-wrap: anywhere; min-width: 0; }
+.status-line.status-ok .status-word { color: var(--hb-success); }
+.status-line.status-bad .status-word { color: var(--hb-danger); }
+.status-line.status-ask .status-word { color: var(--hb-warning); }
+.status-line.status-busy .status-word, .status-line.status-wait .status-word { color: var(--hb-text-1); }
+/* The shared status word replaces the Getting > Checking > Ready headline. */
+.job-simple > p.b, .job-simple > div[role="status"] > p.b { display: none; }
+.simple-section { margin-top: 20px; }
+.simple-section > h2 { margin: 0 0 8px; }
+.home-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 4px; }
+.home-needs .row-card { margin-bottom: 8px; }

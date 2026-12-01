@@ -1,0 +1,118 @@
+/* Desktop-only craft pass. The semantic colours and page structure are retained. */
+.shell .main { scrollbar-gutter: stable; }
+.shell .main :is(button, a, summary, input, textarea, select) { scroll-margin-block: 20px; }
+.shell .main h1 { font-size: 1.5rem; line-height: 1.25; }
+.shell .main h2 { line-height: 1.3; }
+.shell .page > :is(.lede, .body) { max-width: 66ch; }
+.shell .page > .lede { font-size: 16px; line-height: 1.55; }
+.shell .page .quiet { line-height: 1.55; }
+.shell .detail :is(.model-identity, .detail-stats span, .fit-caption, .purp, .sec, .meta, summary, .pf-ticks, .sub),
+.shell .page .row-card .m, .shell .page .rail span:not(.active):not(.done), .shell .redesign-settings .row .subl,
+.shell .chat .empty .quiet, .redesign-onboard summary { color: var(--ink-2); }
+.shell .detail .not-fact { --hb-text-3: var(--ink-2); }
+.shell .discovery-catalog .model-meta,
+.shell .teach-page :is(.teach-step, .teach-template-meta) { color: var(--ink-2); }
+.shell .sidebar .nav-icon { display: grid; place-items: center; flex: 0 0 20px; }
+.shell .sidebar .nav-icon svg { width: 19px; height: 19px; }
+.shell .sidebar .nav button:focus-visible { outline: 2px solid var(--hb-focus); outline-offset: 2px; }
+.redesign-onboard .onboard-pick[aria-pressed=true] { background: var(--bg-soft); }
+.redesign-onboard .onboard-pick:focus-visible { outline: 2px solid var(--hb-focus); outline-offset: 4px; }
+
+/* A card has one identity, one description and a quiet metadata/action edge. */
+.shell .discover-results .pcard { padding: 20px; gap: 12px; min-width: 0; }
+.shell .model-card-heading, .shell .model-card-top { gap: 12px; align-items: flex-start; }
+.shell .model-card-heading .nm, .shell .model-card-top h2 { font-size: 17px; line-height: 1.35; }
+.shell .model-card-heading .nm button { line-height: inherit; }
+.shell .discover-results .pcard :is(.purp, .model-description) { font-size: 14px; line-height: 1.55; margin: 0; }
+.shell .model-card-status { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); gap: 8px; }
+.shell .model-card-status .badge { font-size: 12px; }
+.shell .model-identity-heading { display: flex; align-items: center; gap: 14px; min-width: 0; margin-block: 16px; }
+.shell .model-identity-heading > div { min-width: 0; }
+.shell .model-identity-heading h1 { margin: 0; }
+.shell .model-identity-heading p { margin: 4px 0 0; }
+.shell .saved-model-identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.shell .saved-model-identity > div { min-width: 0; }
+
+/* Empty states are a small invitation with a visible next step, not a full-window void. */
+.shell .page .empty { padding: 32px 24px; margin-block: 20px; border-style: solid; }
+.shell .page .empty :is(h2, h3) { margin: 0 0 8px; }
+.shell .page .empty p { max-width: 48ch; margin: 8px auto 16px; color: var(--ink-2); }
+.shell .page .empty :is(.btn, .btn-quiet) { margin: 4px; }
+.shell .page[aria-busy=true] .skeleton { max-width: 720px; height: 64px; border-radius: 12px; margin-top: 12px; background: var(--bg-soft); border: 1px solid var(--line); }
+.shell .redesign-library > .quiet { margin-block: 6px; }
+.shell .redesign-library .library-tabs { margin-top: 20px; }
+.shell .redesign-library .library-model-row { gap: 8px 20px; padding: 18px 20px; }
+.shell .redesign-library .library-grid:has(.library-model-row) { display: flex; flex-direction: column; gap: 12px; }
+.shell .redesign-library .library-model-row { grid-template-columns: minmax(0, 1fr) auto; }
+.shell .redesign-library .library-model-row > .actions { grid-column: 2; grid-row: 1 / span 2; }
+.shell .redesign-library .library-model-row > .status-line { grid-column: 1; grid-row: auto; }
+.shell .redesign-library .library-model-row > :is(.t, .m) { min-width: 0; }
+.shell .redesign-settings .settings-grid { gap: 16px; margin-block: 24px; }
+.shell .redesign-settings .settings-card { padding: 20px; }
+.shell .redesign-settings .settings-card .btn-quiet { align-self: flex-start; padding: 8px 14px; }
+.shell .redesign-settings .row { min-height: 68px; padding-block: 16px; }
+.shell .redesign-settings .row .subl { line-height: 1.5; }
+
+/* Team is a workbench: the heading leads, compact facts support, the action stays distinct. */
+.shell .team-surface .team-intro { font-size: 16px; max-width: 64ch; margin-bottom: 20px; }
+.shell .team-surface .team-subnav { gap: 4px 24px; margin-bottom: 20px; padding-bottom: 4px; }
+.shell .team-surface .team-panel { padding: 20px; }
+.shell .team-surface .team-grid { gap: 20px; }
+.shell .team-surface .team-panel > h2 { margin-bottom: 16px; }
+.shell .team-surface .team-steps li { padding-block: 4px 12px; }
+.shell .team-surface .team-facts > div { padding-block: 10px; }
+.shell .team-surface .team-facts dt { font-size: 12px; }
+.shell .team-surface .team-facts dd { line-height: 1.5; }
+.shell .team-surface .team-hint { font-size: 13px; line-height: 1.55; }
+.shell .team-surface .team-task-row { padding-block: 14px; gap: 16px; }
+.shell .team-surface .team-task-row p { margin-top: 4px; }
+.shell .team-surface .team-work-rows .is-child { margin-left: 12px; padding-left: 12px; }
+.shell .team-surface .team-preserved { line-height: 1.7; max-width: 76ch; }
+.shell .team-surface .team-route { padding: 16px; border-color: var(--line); border-radius: 12px; }
+.shell .team-surface .team-route-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.shell .team-surface .team-route-heading > div { min-width: 0; }
+.shell .team-surface .team-route-heading p { font-size: 14px; margin: 0; }
+.shell .team-surface .team-route-heading .team-hint { font-size: 12px; margin-top: 2px; }
+.shell .team-surface .team-route > .team-route-model { font: 12px/1.65 var(--f-mono); background: var(--bg-soft); border-radius: 6px; padding: 8px 10px; margin: 0 0 12px; }
+.shell .team-surface .team-route-actions { gap: 4px 16px; border-bottom: 1px solid var(--line); }
+.shell .team-surface .team-route-actions summary { padding-block: 10px; }
+.shell .team-surface .team-route .team-route-memory { padding-top: 12px; }
+.shell .team-surface .team-route .team-route-memory > p { margin: 0; font-size: 12px; }
+.shell .team-surface .team-route .team-route-memory > .team-text-button { font-size: 13px; }
+.shell .team-surface .team-route-option { padding: 12px; border-radius: 10px; background: var(--bg); }
+.shell .team-surface .team-route-option[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 3px 0 var(--accent); }
+.shell .team-surface .team-route-option:disabled { opacity: 1; color: var(--ink-2); background: var(--bg-soft); border-style: dashed; }
+.shell .team-surface .team-route-option > span { font-size: 13px; }
+.shell .team-surface .team-route-empty { padding: 12px; margin: 12px 0 0; background: var(--bg-soft); border-radius: 8px; font-size: 14px; }
+.shell .team-surface .team-notice.is-warning { border-width: 1px; border-left-width: 3px; }
+.shell .team-surface .team-fixture-banner { margin-bottom: 20px; }
+.shell .team-surface .team-supervision .team-actions { gap: 8px; }
+
+/* Only light, short feedback on controls. No movement is needed to read the app. */
+/* Keep approval beside its boundary on wide layouts; stacked plans remain a single reading flow. */
+@media (min-width: 1181px) {
+  .shell .team-panel[aria-labelledby="team-plan-title"] > .team-actions { position: sticky; bottom: 12px; z-index: 2; padding: 12px; margin-inline: -4px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); box-shadow: var(--shadow-brand); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell :is(.btn, .btn-quiet, .chip, .pcard, .team-button, .team-route-option, .nav button),
+  .redesign-onboard .onboard-pick { transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease; }
+  .shell .pcard:focus-within { border-color: var(--accent); }
+}
+@media (hover: hover) {
+  .shell .discover-results .pcard:hover { border-color: var(--line-strong); box-shadow: 0 2px 8px #00000008; }
+  .shell .team-route-option:not(:disabled):hover { border-color: var(--accent); }
+}
+@media (max-width: 1000px) {
+  .shell .redesign-library .library-model-row { grid-template-columns: minmax(0, 1fr); }
+  .shell .redesign-library .library-model-row > .actions { grid-column: 1; grid-row: auto; justify-content: flex-start; }
+  .shell .team-surface .team-panel { padding: 18px; }
+  .shell .team-surface .team-grid { gap: 16px; }
+}
+@media (max-width: 900px) {
+  .shell .page.team-surface { padding: 24px; }
+  .shell .team-surface .team-heading > .team-character { width: 40px; flex-basis: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shell *, .shell *::before, .shell *::after,
+  .redesign-onboard *, .redesign-onboard *::before, .redesign-onboard *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

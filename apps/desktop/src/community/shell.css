@@ -1,0 +1,16 @@
+.tug-community {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+}
+
+.tug-community nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 2rem 1.25rem 0.75rem;
+}
+
+.tug-community main {
+  overflow: auto;
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "hugging-bay.mlx-bundle-pin.v1",
+  "archiveBytes": 111546127,
+  "archiveSha256": "8b735cab395d585647d8ca56b5fc6914f8966cd81d85016e19e4dc47874a0395",
+  "manifestSha256": "2126dfe7339a7d5578494e7b5dfdd30a4cb8c19dfed07311f199a2638d7152d1",
+  "python": "3.11.17",
+  "packages": {
+    "mlx": "0.32.2",
+    "mlx-metal": "0.32.2",
+    "mlx-lm": "0.32.0",
+    "transformers": "5.20.1"
+  }
+}

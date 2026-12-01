@@ -1,0 +1,17 @@
+export type DownloadFile = { path?: string | null; filePath?: string; name?: string; sizeBytes?: number | null; storageSizeBytes?: number | null; bytes?: number; downloadUrl?: string | null; dtype?: string; precision?: string; externalDataRequired?: boolean; onnxDataRequired?: boolean };
+export type DownloadSelection<T> = { primary: T; files: T[]; sizeBytes: number; fileCount: number; format: string };
+export const MIN_WEIGHT_BYTES: number;
+export const WEIGHTS_NOT_HOSTED: string;
+export const NOT_SINGLE_FILE: string;
+export function downloadPath(file?: DownloadFile): string;
+export function downloadBytes(file?: DownloadFile): number;
+export function isSideFile(path?: string): boolean;
+export function isModelWeightPath(path?: string | null): boolean;
+export function isModelWeight(file?: DownloadFile): boolean;
+export function isShardedWeightPath(path?: string): boolean;
+export function hasShardedWeights(files?: DownloadFile[]): boolean;
+export function weightDownloadGroups<T extends DownloadFile>(files?: T[]): DownloadSelection<T>[];
+export function selectDefaultDownload<T extends DownloadFile>(files?: T[], options?: { selectedPath?: string; inventory?: DownloadFile[] }): DownloadSelection<T> | null;
+export function defaultDownloadSize(bytes: number): string;
+export function defaultDownloadLabel(sizeLabel: string | null | undefined, fileCount?: number): string;
+export function markDefaultDownloadFiles<T extends DownloadFile>(files?: T[]): { selection: DownloadSelection<T> | null; files: (T & { role: string; default: boolean; recommended: boolean })[] };

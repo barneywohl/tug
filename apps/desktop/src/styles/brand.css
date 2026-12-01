@@ -1,0 +1,55 @@
+/* Desktop components follow the prototype v2 buttons, chips, and record cards. */
+body, button, input, textarea, select { font-family: var(--f-body); }
+h1, h2, h3, h4, .card .t, .row-card .t { font-family: var(--f-display); font-weight: 700; letter-spacing: -.025em; }
+h1, .page h1 { font-weight: 800; }
+.mono, code, .model-identity, .filename, .opened-hash { font-family: var(--f-mono); }
+.brand span { font-family: var(--f-mark); font-size: 19px; }
+.brand-mark, .about-mark, .welcome-mark { filter: var(--logo-filter); object-fit: contain; }
+.btn, .btn-sm, .btn.sm, .window .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--ink); color: var(--on-ink); border: 1px solid var(--ink);
+  border-radius: var(--r-pill); box-shadow: none; font-family: var(--f-display);
+  font-weight: 700; min-height: 44px; height: auto; line-height: 1.2; padding: 12px 20px;
+}
+.btn.sm, .btn-sm { min-height: 36px; padding: 8px 14px; }
+.btn:hover, .btn-sm:hover { background: var(--text-2); color: var(--on-ink); }
+.btn:disabled, .btn-sm:disabled, .btn.skeleton { background: transparent; color: var(--muted); border-color: var(--border); cursor: default; }
+.btn-quiet, .qbtn, .inline-link, .link, .back {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--hb-control-sm); box-sizing: border-box;
+  gap: var(--hb-space-2); padding: var(--hb-space-2) var(--hb-space-3);
+  border-radius: var(--hb-radius-md); color: var(--ink);
+}
+.card, .card-plain, .pcard, .matchcard, .row-card, .opened-file-card, .privacy-card, .receipt-card, .prep-status, .inventory, .pa-card, .state-card {
+  background: var(--hb-bg-surface); border: 1px solid var(--hb-border); border-radius: var(--hb-radius-lg); box-shadow: none;
+}
+.card:hover { border-color: var(--ink); background: var(--raised); box-shadow: var(--shadow-brand); }
+.pcard { padding: 20px; margin: var(--hb-space-2) 0 18px; }
+.model-chip { font-family: var(--f-body); border-radius: var(--r-chip); border: 1px solid var(--border); color: var(--ink); }
+.model-chip.ready { color: var(--accent); background: var(--accent-bg); border-color: transparent; }
+.model-chip.unknown, .model-chip.blocked { color: var(--text-2); background: var(--raised); }
+.license-chip { font-family: var(--f-mono); font-weight: 500; }
+.license-unknown { background: repeating-linear-gradient(-45deg, var(--hatch-bg) 0 5px, var(--hatch-fg) 5px 6px); border-color: var(--border-strong); }
+.chip { border-radius: var(--r-pill); }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--hb-focus); outline-offset: 3px; }
+/* The pill reset above (box-shadow: none) out-ranks the shared focus ring for
+   .btn.sm and .window .btn; keep the ring, and the pill shape, on every pill. */
+.btn:focus-visible, .btn-sm:focus-visible, .btn.sm:focus-visible, .window .btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hb-focus) 45%, transparent);
+  border-radius: var(--r-pill);
+}
+.cli-install { white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; }
+
+.app-dialog { width: min(720px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--ink); border-radius: var(--r-card); box-shadow: var(--shadow-brand); padding: 24px; }
+.app-dialog::backdrop { background: var(--hb-bg-overlay); }
+.choice-model { font-size: 13px; overflow-wrap: anywhere; margin: 8px 0; }
+.card:disabled { color: var(--muted); cursor: default; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.pcard h2.nm, .row-card h2.t, .row-card h3.t { display: block; margin: 0 0 6px; }
+
+.pcard .nm button { font-family: var(--f-display); font-weight: 700; }
+input { accent-color: var(--ink); }
+.matchcard h2.model-identity { font-size: 14px; font-weight: 500; letter-spacing: 0; }

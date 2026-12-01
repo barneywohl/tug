@@ -1,0 +1,568 @@
+{
+ "schemaVersion": "hugging-bay.artifact-download-plan.v1",
+ "proofLab": null,
+ "testedRunPlan": null,
+ "receiptCard": {
+  "schemaVersion": "hugging-bay.agent-receipt-card.v1",
+  "outcome": {
+   "status": "unavailable",
+   "artifactId": "hf-model-lmstudio-community-qwen3-0-6b-gguf"
+  },
+  "proof": null
+ },
+ "runTested": false,
+ "runCommands": {
+  "tested": false,
+  "status": "not-tested-yet",
+  "file": null,
+  "sha256": null,
+  "commands": []
+ },
+ "summary": "No fresh signed Proof Lab run plan for this file.",
+ "recommendedFile": {
+  "path": "Qwen3-0.6B-Q4_K_M.gguf",
+  "role": "weight",
+  "sizeBytes": 484219808,
+  "declaredSizeBytes": 484219808,
+  "storageSizeBytes": 484219808,
+  "sha256": "cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548",
+  "format": "gguf",
+  "dtype": null,
+  "risk": "low",
+  "sourceKind": "mirrored-upstream",
+  "license": "apache-2.0",
+  "licenseState": "clear",
+  "individuallyHashed": true,
+  "fileOnly": true,
+  "downloadReady": true,
+  "reasonCodes": [],
+  "reason": "Hosted on Hugging Bay and byte-verified \u2014 download is available now.",
+  "bundleImplication": "none",
+  "peerFallbacks": [],
+  "downloadUrlResponse": {
+   "status": 302,
+   "followRedirects": true
+  },
+  "downloadUrl": "https://huggingbay.xyz/api/downloads/hf-model-lmstudio-community-qwen3-0-6b-gguf/Qwen3-0.6B-Q4_K_M.gguf",
+  "verifiedDownloadUrl": "https://huggingbay.xyz/api/downloads/hf-model-lmstudio-community-qwen3-0-6b-gguf/Qwen3-0.6B-Q4_K_M.gguf/verified?receipt=rcpt_e3fc0eb7648df2c6a93a2b8a50645502",
+  "verifyStatusUrl": "https://huggingbay.xyz/api/downloads/hf-model-lmstudio-community-qwen3-0-6b-gguf/Qwen3-0.6B-Q4_K_M.gguf/verify-status?receipt=rcpt_e3fc0eb7648df2c6a93a2b8a50645502",
+  "completionAttestationUrl": "https://huggingbay.xyz/api/download-completions/hf-model-lmstudio-community-qwen3-0-6b-gguf/Qwen3-0.6B-Q4_K_M.gguf",
+  "completionAttestationMethod": "POST",
+  "landingUrl": "https://huggingbay.xyz/downloads/hf-model-lmstudio-community-qwen3-0-6b-gguf/Qwen3-0.6B-Q4_K_M.gguf",
+  "manifestUrl": "https://huggingbay.xyz/api/manifests/hf-model-lmstudio-community-qwen3-0-6b-gguf",
+  "run": {
+   "commandsAvailable": false,
+   "commands": [
+    {
+     "tool": "lm-studio",
+     "label": "LM Studio (no terminal)",
+     "kind": "gui-walkthrough",
+     "guiProven": false,
+     "command": "Open LM Studio, then drag the downloaded 'Qwen3-0.6B-Q4_K_M.gguf' into My Models to load it.",
+     "note": "A walk-through for your machine, not a checked run path \u2014 these steps are guidance, never a promise it will run. LM Studio's own UI takes it from there.",
+     "prefilledFrom": {
+      "file": "Qwen3-0.6B-Q4_K_M.gguf",
+      "templateSha256": "3aac5ae38213274995d5397b312902a368fe2c240b223d3573f076ad64d96ad7",
+      "sha256": "cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548"
+     },
+     "guideCheckedAt": "2026-09-22",
+     "guideCheckedBy": "hugging-bay-docs",
+     "guideVersion": 5,
+     "tested": false
+    },
+    {
+     "tool": "ollama",
+     "label": "Ollama",
+     "note": "Builds a local Ollama model named \"qwen3-0.6b-q4_k_m\" from the file (Ollama imports the file's embedded chat template) and starts a chat.",
+     "prefilledFrom": {
+      "file": "Qwen3-0.6B-Q4_K_M.gguf",
+      "templateSha256": "3aac5ae38213274995d5397b312902a368fe2c240b223d3573f076ad64d96ad7",
+      "sha256": "cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548"
+     },
+     "guideCheckedAt": "2026-09-22",
+     "guideCheckedBy": "hugging-bay-docs",
+     "guideVersion": 5,
+     "tested": false
+    },
+    {
+     "tool": "llama.cpp",
+     "label": "llama.cpp (terminal)",
+     "kind": "terminal",
+     "proven": false,
+     "note": "Not a tested run: Hugging Bay has no tested run plan for this model, so this command is guidance only.",
+     "runner": {
+      "name": "llama.cpp",
+      "testedBuild": "b10964-b29c606e2",
+      "singleTurnFlag": "-st",
+      "fileRunTested": false
+     },
+     "prefilledFrom": {
+      "file": "Qwen3-0.6B-Q4_K_M.gguf",
+      "templateSha256": "3aac5ae38213274995d5397b312902a368fe2c240b223d3573f076ad64d96ad7",
+      "sha256": "cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548"
+     },
+     "guideCheckedAt": "2026-09-22",
+     "guideCheckedBy": "hugging-bay-docs",
+     "guideVersion": 5,
+     "tested": false
+    },
+    {
+     "tool": "python",
+     "label": "Python (llama-cpp-python)",
+     "command": "pip install llama-cpp-python && python -c 'from llama_cpp import Llama; llm = Llama(\"./Qwen3-0.6B-Q4_K_M.gguf\", n_ctx=8192); print(llm.create_chat_completion(messages=[{'\\''role'\\'': '\\''user'\\'', '\\''content'\\'': '\\''Hello!'\\''}])['\\''choices'\\''][0]['\\''message'\\'']['\\''content'\\''])'",
+     "note": "For scripting the model from Python; create_chat_completion applies the embedded chat template.",
+     "prefilledFrom": {
+      "file": "Qwen3-0.6B-Q4_K_M.gguf",
+      "templateSha256": "3aac5ae38213274995d5397b312902a368fe2c240b223d3573f076ad64d96ad7",
+      "sha256": "cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548"
+     },
+     "guideCheckedAt": "2026-09-22",
+     "guideCheckedBy": "hugging-bay-docs",
+     "guideVersion": 5,
+     "tested": false
+    }
+   ],
+   "reason": "no-tested-run-plan",
+   "sharded": false,
+   "runBlockKind": "hosted-file-recipe",
+   "guiProven": false,
+   "certifiedRunKit": false,
+   "chatContract": {
+    "available": true,
+    "source": "gguf-metadata:tokenizer.chat_template",
+    "sourceFileSha256": "cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548",
+    "templateSha256": "3aac5ae38213274995d5397b312902a368fe2c240b223d3573f076ad64d96ad7",
+    "templateText": "{# LM Studio chat template override #}\n{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {{- messages[0].content + '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0].content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n\n{%- for message in messages[::-1] %}\n    {%- set index = (messages|length - 1) - loop.index0 %}\n    {%- if ns.multi_step_tool and message.role == \"user\" and message.content is string and not(message.content.startswith('<tool_response>') and message.content.endswith('</tool_response>')) %}\n        {%- set ns.multi_step_tool = false %}\n        {%- set ns.last_query_index = index %}\n    {%- endif %}\n{%- endfor %}\n\n{%- for message in messages %}\n    {%- if message.content is string %}\n        {%- set content = message.content %}\n    {%- else %}\n        {%- set content = '' %}\n    {%- endif %}\n    \n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) %}\n        {{- '<|im_start|>' + message.role + '\\n' + content + '<|im_end|>' + '\\n' }}\n    \n    {%- elif message.role == \"assistant\" %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is string %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in content %}\n                {%- set reasoning_content = content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n                {%- set content = content.split('</think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        \n        {%- if loop.index0 > ns.last_query_index %}\n            {%- if loop.last or (not loop.last and reasoning_content) %}\n                {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content.strip('\\n') + '\\n</think>\\n\\n' + content.lstrip('\\n') }}\n            {%- else %}\n                {{- '<|im_start|>' + message.role + '\\n' + content }}\n            {%- endif %}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        \n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and content) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    \n    {%- elif message.role == \"tool\" %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is false %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- endif %}\n{%- endif %}",
+    "extractedAt": "2026-09-24",
+    "extractionStage": "ingest.template-extract/v1",
+    "architecture": "qwen3",
+    "contextLength": 40960,
+    "stop": [
+     "<|im_end|>"
+    ],
+    "thinking": {
+     "mode": "delimited",
+     "open": "<think>",
+     "close": "</think>"
+    }
+   },
+   "disclosure": "This is not a certified run kit \u2014 Hugging Bay has not verified a run path for these exact bytes. These are hosted-file guidance recipes; recompute each file's SHA-256 and check it before running.",
+   "fileRecipeAvailable": true,
+   "authority": "hugging-bay.run-authority/v1"
+  },
+  "default": true,
+  "recommended": true,
+  "weightSafety": {
+   "path": "Qwen3-0.6B-Q4_K_M.gguf",
+   "container": "gguf",
+   "executesCodeOnLoad": false,
+   "beginnerSafe": true,
+   "agentLabel": "Non-executing weight container (safetensors or GGUF)."
+  },
+  "runCommands": {
+   "tested": false,
+   "status": "not-tested-yet",
+   "file": null,
+   "sha256": null,
+   "commands": []
+  },
+  "serve_verdict": {
+   "can_download": true,
+   "bytes_verified": true,
+   "signature": "signed",
+   "freshness": "current",
+   "checked_at": "2026-10-22T05:18:10.803Z",
+   "evidence_url": "/api/manifests/hf-model-lmstudio-community-qwen3-0-6b-gguf"
+  },
+  "signature_state": "signed"
+ },
+ "defaultDownload": {
+  "paths": [
+   "Qwen3-0.6B-Q4_K_M.gguf"
+  ],
+  "sizeBytes": 484219808,
+  "fileCount": 1
+ },
+ "run": {
+  "caveat": "Compatibility with your machine is not checked \u2014 this is guidance, not a promise. These steps are for after the byte-check passes."
+ },
+ "downloadable": true,
+ "reasonCodes": [
+  "no-tested-run-plan"
+ ],
+ "reason": "Hosted on Hugging Bay and byte-verified \u2014 download is available now.",
+ "serveEvaluatedAt": "2026-10-22T05:18:10.803Z",
+ "serveEvaluationId": "serve-53ce8bb51cdec48e4c56952b7770809c29677d5bd4c96a280378415077fea92a",
+ "downloadReady": true,
+ "hostedFileCount": 1,
+ "mirroredBytes": 484219808,
+ "readinessSource": "file-check",
+ "serveExplanation": {
+  "downloadable": true,
+  "reasonCodes": [
+   "no-tested-run-plan"
+  ],
+  "reason": "Hosted on Hugging Bay and byte-verified \u2014 download is available now.",
+  "serveEvaluatedAt": "2026-10-22T05:18:10.803Z",
+  "serveEvaluationId": "serve-53ce8bb51cdec48e4c56952b7770809c29677d5bd4c96a280378415077fea92a",
+  "downloadReady": true,
+  "hostedFileCount": 1,
+  "mirroredBytes": 484219808,
+  "readinessSource": "file-check"
+ },
+ "generatedAt": "2026-10-22T05:32:16.333Z",
+ "artifactId": "hf-model-lmstudio-community-qwen3-0-6b-gguf",
+ "artifact": {
+  "id": "hf-model-lmstudio-community-qwen3-0-6b-gguf",
+  "repo": "lmstudio-community/Qwen3-0.6B-GGUF",
+  "type": "llm",
+  "license": "apache-2.0",
+  "visibility": "public",
+  "hostingStatus": "hosted",
+  "upstreamUrl": "https://huggingface.co/lmstudio-community/Qwen3-0.6B-GGUF"
+ },
+ "status": "complete-bytes",
+ "serve": {
+  "schemaVersion": "hugging-bay.serve-contract.nv5",
+  "decisionVersion": "hugging-bay.serve-decision/v1",
+  "evaluatedAt": "2026-10-22T05:18:10.803Z",
+  "bytesStatus": "complete",
+  "downloadReady": true,
+  "runReady": false,
+  "byteVerificationStatus": "verified",
+  "commandsAvailable": false,
+  "reasonCodes": [
+   "no-tested-run-plan"
+  ],
+  "downloadable": true,
+  "hostedFileCount": 1,
+  "mirroredBytes": 484219808,
+  "readinessSource": "file-check",
+  "serveEvaluatedAt": "2026-10-22T05:18:10.803Z",
+  "serveEvaluationId": "serve-53ce8bb51cdec48e4c56952b7770809c29677d5bd4c96a280378415077fea92a"
+ },
+ "representation": {
+  "id": "rep-a0751c507de43cc0f44fc08d0bc0c4020e8d5cab651fde1ecf030b2d558cbdcb",
+  "artifactId": "hf-model-lmstudio-community-qwen3-0-6b-gguf",
+  "representationDigest": "sha256:00deb781b6e0325ce2b2656b559d6567759d1a8b929627ee752b42a3ec563429",
+  "selectedFilesDigest": "sha256:f6a7580fcd934afbe18cc6810190472ff07daad6dd1ec6c402bdabdd6411beec",
+  "taskMode": {
+   "mode": "unknown"
+  },
+  "format": "gguf",
+  "source": {
+   "provider": "huggingface",
+   "identity": "lmstudio-community/Qwen3-0.6B-GGUF",
+   "revision": "3334d820ab76652cf6e242d7c6302b10f0951f23",
+   "immutable": true
+  }
+ },
+ "tool": "any",
+ "toolCompatibility": "unknown",
+ "manifest": {
+  "url": "https://huggingbay.xyz/api/manifests/hf-model-lmstudio-community-qwen3-0-6b-gguf",
+  "digest": "sha256:3d1552224ff051203f162cd5f75eaee5ea7d90e7dab3b1a90528a83c14d8573f",
+  "keyUrl": "https://huggingbay.xyz/api/keys/manifest-signing",
+  "signature": {
+   "version": 1,
+   "algorithm": "Ed25519",
+   "key_id": "ed25519:718f9ccff1cef500235425ce",
+   "canonical_digest": "sha256:3d1552224ff051203f162cd5f75eaee5ea7d90e7dab3b1a90528a83c14d8573f",
+   "value": "_xn_qu9jQ17WL9HyJwR700CY-QD8dDCZMaPA2uNfBq9MZItq3h_MTxRgOurpsm_25MNmyq8OdQfYEXZJ3Zv6AQ",
+   "signed_at": "2026-10-22T05:32:16.329Z",
+   "public_key_url": "/api/keys/manifest-signing",
+   "payload": "canonical-json:manifest-excluding-signature-and-generated_at",
+   "canonical_encoding": "rfc8785",
+   "canonical_excludes": [
+    "signature",
+    "generated_at",
+    "manifest_digest",
+    "serveEvaluatedAt",
+    "serveEvaluationId",
+    "serveExplanation",
+    "readinessCheckedAt",
+    "obtainReady",
+    "serveVerdict",
+    "reason",
+    "reasonCodes"
+   ]
+  },
+  "claim": "Signed by the harbor"
+ },
+ "peerFallbackReadiness": {
+  "status": "ready-for-reviewed-fallback",
+  "ready": true,
+  "reviewRequired": true,
+  "publishActualMagnetOnlyAfterReview": true,
+  "protocol": "bittorrent-magnet-metadata",
+  "torrentName": "lmstudio-community-Qwen3-0.6B-GGUF",
+  "licenseAllowed": true,
+  "sameAsUpstreamRequired": true,
+  "sourceUrl": "https://huggingface.co/lmstudio-community/Qwen3-0.6B-GGUF",
+  "manifestUrl": "https://huggingbay.xyz/api/manifests/hf-model-lmstudio-community-qwen3-0-6b-gguf",
+  "distributionUrl": "https://huggingbay.xyz/api/artifacts/hf-model-lmstudio-community-qwen3-0-6b-gguf/distribution",
+  "trustBundleUrl": "https://huggingbay.xyz/api/trust-bundles/hf-model-lmstudio-community-qwen3-0-6b-gguf",
+  "downloadPlanUrl": "https://huggingbay.xyz/api/artifacts/hf-model-lmstudio-community-qwen3-0-6b-gguf/download-plan",
+  "requestUrl": "https://huggingbay.xyz/api/artifacts/hf-model-lmstudio-community-qwen3-0-6b-gguf/decentralized-fallbacks",
+  "manifestDigest": "sha256:3d1552224ff051203f162cd5f75eaee5ea7d90e7dab3b1a90528a83c14d8573f",
+  "fileCount": 1,
+  "totalBytes": 484219808,
+  "files": [
+   {
+    "path": "Qwen3-0.6B-Q4_K_M.gguf",
+    "sizeBytes": 484219808,
+    "sha256": "cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548",
+    "downloadUrl": "https://huggingbay.xyz/api/downloads/hf-model-lmstudio-community-qwen3-0-6b-gguf/Qwen3-0.6B-Q4_K_M.gguf"
+   }
+  ],
+  "blockers": [],
+  "requiredEvidence": [
+   "magnet URI with btih info hash",
+   "source URL proving the torrent maps to this public upstream release",
+   "SHA-256 or signed manifest evidence for each hosted file",
+   "reviewer note confirming license, provenance, scan, and same-as-upstream checks"
+  ],
+  "guidance": "This hosted artifact has enough signed hash/provenance metadata for a reviewed torrent or magnet fallback request; submit the magnet for review before publication."
+ },
+ "fileIntegrity": {
+  "manifestSignatureAvailable": true,
+  "hashAlgorithm": "sha256",
+  "individuallyHashedFiles": 1,
+  "externalFilesExcluded": true,
+  "noArchiveGenerated": true,
+  "scope": "individual hosted files only; no bundle or runtime claim",
+  "completionAttestationAvailable": true,
+  "bytesAreClientAttestedOnly": false,
+  "redirectLaneIsClientAttested": true,
+  "serverStreamVerifiedLaneAvailable": true,
+  "serverStreamVerifiedNote": "GET a file's verifiedDownloadUrl to have Hugging Bay proxy the bytes and compute a streaming SHA-256 over them; the run steps unlock only when the streamed digest matches this plan's file.sha256. A range/partial read cannot be verified and is refused on that lane."
+ },
+ "receiptJoin": {
+  "perFileField": null,
+  "receiptSource": "X-Hugging-Bay-Receipt response header of a verifiedDownloadUrl transfer (fresh per attempt)",
+  "events": [
+   "plan_issued",
+   "bytes_verified",
+   "bytes_mismatch"
+  ],
+  "store": "jev_wedge.outcomes",
+  "requiresMigration": "157_jev_wedge_outcomes (branch claude/jev-whichfile-wedge-20260920)",
+  "note": "plan_issued is emitted when a real verified transfer starts; bytes_verified/bytes_mismatch when it completes, keyed by the transfer's own receipt id (X-Hugging-Bay-Receipt) + file sha256. There is no public receipt lookup route; the plan carries no receipt id."
+ },
+ "completionAttestation": {
+  "required": false,
+  "purpose": "After a client downloads a hosted file in full and recomputes its SHA-256 locally, POST completion so the pull is counted honestly. Redirect issuance (this plan / the signed URL) is a download initiation, not a completed pull; self-reported receipts, probes, HEAD requests, and partial/range reads are never counted.",
+  "endpoint": "https://huggingbay.xyz/api/download-completions/{id}/{path}",
+  "method": "POST",
+  "perFileField": "completionAttestationUrl",
+  "when": "Only after the ENTIRE file is downloaded and its locally recomputed SHA-256 equals this plan's file.sha256.",
+  "requestFields": {
+   "sha256": "The locally recomputed SHA-256 of the fully downloaded file; must equal this plan's file.sha256 (the exact catalog digest the completion is validated against).",
+   "sizeBytes": "The exact stored byte length of the file; must equal this plan's file.sizeBytes (the storage size the redirect capability is bound to).",
+   "completionToken": "Required single-use capability returned in the X-Hugging-Bay-Completion-Token response header of the GET /api/downloads/{id}/{path} redirect. Not derivable client-side; the redirect must be observed to obtain it."
+  },
+  "guarantees": [
+   "Bytes are client-attested, not app-metered: the platform never meters redirect egress, so a completion is credited only against a single-use redirect capability plus the exact catalog SHA-256 and stored size \u2014 never from a self-reported byte count.",
+   "Probes, HEAD requests, partial/range reads, and self-reported receipts never count as a completed pull.",
+   "The completion capability is single-use and cryptographically bound to the exact artifact, path, immutable object version, sha256, size, initiating client bucket, and issuance day; it cannot be forged or replayed to inflate counts."
+  ],
+  "responses": {
+   "200": "already recorded; single-use capability replayed, no duplicate count",
+   "202": "client-attested completion accepted (counted once)",
+   "403": "completion capability invalid, expired, or not matching its issuance binding",
+   "409": "sha256, size, hosted verification, or completion eligibility mismatch"
+  }
+ },
+ "stats": {
+  "files": 1,
+  "listedFiles": 1,
+  "withheldFiles": 0,
+  "bytes": 484219808,
+  "reviewedPeerFallbackFiles": 0,
+  "reviewedPeerFallbackCount": 0,
+  "externalFiles": 5,
+  "allArtifactFiles": 6
+ },
+ "files": [
+  {
+   "path": "Qwen3-0.6B-Q4_K_M.gguf",
+   "role": "weight",
+   "sizeBytes": 484219808,
+   "declaredSizeBytes": 484219808,
+   "storageSizeBytes": 484219808,
+   "sha256": "cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548",
+   "format": "gguf",
+   "dtype": null,
+   "risk": "low",
+   "sourceKind": "mirrored-upstream",
+   "license": "apache-2.0",
+   "licenseState": "clear",
+   "individuallyHashed": true,
+   "fileOnly": true,
+   "downloadReady": true,
+   "reasonCodes": [],
+   "reason": "Hosted on Hugging Bay and byte-verified \u2014 download is available now.",
+   "bundleImplication": "none",
+   "peerFallbacks": [],
+   "downloadUrlResponse": {
+    "status": 302,
+    "followRedirects": true
+   },
+   "downloadUrl": "https://huggingbay.xyz/api/downloads/hf-model-lmstudio-community-qwen3-0-6b-gguf/Qwen3-0.6B-Q4_K_M.gguf",
+   "verifiedDownloadUrl": "https://huggingbay.xyz/api/downloads/hf-model-lmstudio-community-qwen3-0-6b-gguf/Qwen3-0.6B-Q4_K_M.gguf/verified?receipt=rcpt_e3fc0eb7648df2c6a93a2b8a50645502",
+   "verifyStatusUrl": "https://huggingbay.xyz/api/downloads/hf-model-lmstudio-community-qwen3-0-6b-gguf/Qwen3-0.6B-Q4_K_M.gguf/verify-status?receipt=rcpt_e3fc0eb7648df2c6a93a2b8a50645502",
+   "completionAttestationUrl": "https://huggingbay.xyz/api/download-completions/hf-model-lmstudio-community-qwen3-0-6b-gguf/Qwen3-0.6B-Q4_K_M.gguf",
+   "completionAttestationMethod": "POST",
+   "landingUrl": "https://huggingbay.xyz/downloads/hf-model-lmstudio-community-qwen3-0-6b-gguf/Qwen3-0.6B-Q4_K_M.gguf",
+   "manifestUrl": "https://huggingbay.xyz/api/manifests/hf-model-lmstudio-community-qwen3-0-6b-gguf",
+   "run": {
+    "commandsAvailable": false,
+    "commands": [
+     {
+      "tool": "lm-studio",
+      "label": "LM Studio (no terminal)",
+      "kind": "gui-walkthrough",
+      "guiProven": false,
+      "command": "Open LM Studio, then drag the downloaded 'Qwen3-0.6B-Q4_K_M.gguf' into My Models to load it.",
+      "note": "A walk-through for your machine, not a checked run path \u2014 these steps are guidance, never a promise it will run. LM Studio's own UI takes it from there.",
+      "prefilledFrom": {
+       "file": "Qwen3-0.6B-Q4_K_M.gguf",
+       "templateSha256": "3aac5ae38213274995d5397b312902a368fe2c240b223d3573f076ad64d96ad7",
+       "sha256": "cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548"
+      },
+      "guideCheckedAt": "2026-09-22",
+      "guideCheckedBy": "hugging-bay-docs",
+      "guideVersion": 5,
+      "tested": false
+     },
+     {
+      "tool": "ollama",
+      "label": "Ollama",
+      "note": "Builds a local Ollama model named \"qwen3-0.6b-q4_k_m\" from the file (Ollama imports the file's embedded chat template) and starts a chat.",
+      "prefilledFrom": {
+       "file": "Qwen3-0.6B-Q4_K_M.gguf",
+       "templateSha256": "3aac5ae38213274995d5397b312902a368fe2c240b223d3573f076ad64d96ad7",
+       "sha256": "cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548"
+      },
+      "guideCheckedAt": "2026-09-22",
+      "guideCheckedBy": "hugging-bay-docs",
+      "guideVersion": 5,
+      "tested": false
+     },
+     {
+      "tool": "llama.cpp",
+      "label": "llama.cpp (terminal)",
+      "kind": "terminal",
+      "proven": false,
+      "note": "Not a tested run: Hugging Bay has no tested run plan for this model, so this command is guidance only.",
+      "runner": {
+       "name": "llama.cpp",
+       "testedBuild": "b10964-b29c606e2",
+       "singleTurnFlag": "-st",
+       "fileRunTested": false
+      },
+      "prefilledFrom": {
+       "file": "Qwen3-0.6B-Q4_K_M.gguf",
+       "templateSha256": "3aac5ae38213274995d5397b312902a368fe2c240b223d3573f076ad64d96ad7",
+       "sha256": "cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548"
+      },
+      "guideCheckedAt": "2026-09-22",
+      "guideCheckedBy": "hugging-bay-docs",
+      "guideVersion": 5,
+      "tested": false
+     },
+     {
+      "tool": "python",
+      "label": "Python (llama-cpp-python)",
+      "command": "pip install llama-cpp-python && python -c 'from llama_cpp import Llama; llm = Llama(\"./Qwen3-0.6B-Q4_K_M.gguf\", n_ctx=8192); print(llm.create_chat_completion(messages=[{'\\''role'\\'': '\\''user'\\'', '\\''content'\\'': '\\''Hello!'\\''}])['\\''choices'\\''][0]['\\''message'\\'']['\\''content'\\''])'",
+      "note": "For scripting the model from Python; create_chat_completion applies the embedded chat template.",
+      "prefilledFrom": {
+       "file": "Qwen3-0.6B-Q4_K_M.gguf",
+       "templateSha256": "3aac5ae38213274995d5397b312902a368fe2c240b223d3573f076ad64d96ad7",
+       "sha256": "cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548"
+      },
+      "guideCheckedAt": "2026-09-22",
+      "guideCheckedBy": "hugging-bay-docs",
+      "guideVersion": 5,
+      "tested": false
+     }
+    ],
+    "reason": "no-tested-run-plan",
+    "sharded": false,
+    "runBlockKind": "hosted-file-recipe",
+    "guiProven": false,
+    "certifiedRunKit": false,
+    "chatContract": {
+     "available": true,
+     "source": "gguf-metadata:tokenizer.chat_template",
+     "sourceFileSha256": "cd47557a67d7e8f2891d98b5e1dbf2988544569fdf4f1bdb30e92b71aa61b548",
+     "templateSha256": "3aac5ae38213274995d5397b312902a368fe2c240b223d3573f076ad64d96ad7",
+     "templateText": "{# LM Studio chat template override #}\n{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {{- messages[0].content + '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0].content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n\n{%- for message in messages[::-1] %}\n    {%- set index = (messages|length - 1) - loop.index0 %}\n    {%- if ns.multi_step_tool and message.role == \"user\" and message.content is string and not(message.content.startswith('<tool_response>') and message.content.endswith('</tool_response>')) %}\n        {%- set ns.multi_step_tool = false %}\n        {%- set ns.last_query_index = index %}\n    {%- endif %}\n{%- endfor %}\n\n{%- for message in messages %}\n    {%- if message.content is string %}\n        {%- set content = message.content %}\n    {%- else %}\n        {%- set content = '' %}\n    {%- endif %}\n    \n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) %}\n        {{- '<|im_start|>' + message.role + '\\n' + content + '<|im_end|>' + '\\n' }}\n    \n    {%- elif message.role == \"assistant\" %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is string %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in content %}\n                {%- set reasoning_content = content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n                {%- set content = content.split('</think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        \n        {%- if loop.index0 > ns.last_query_index %}\n            {%- if loop.last or (not loop.last and reasoning_content) %}\n                {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content.strip('\\n') + '\\n</think>\\n\\n' + content.lstrip('\\n') }}\n            {%- else %}\n                {{- '<|im_start|>' + message.role + '\\n' + content }}\n            {%- endif %}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        \n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and content) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    \n    {%- elif message.role == \"tool\" %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is false %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- endif %}\n{%- endif %}",
+     "extractedAt": "2026-09-24",
+     "extractionStage": "ingest.template-extract/v1",
+     "architecture": "qwen3",
+     "contextLength": 40960,
+     "stop": [
+      "<|im_end|>"
+     ],
+     "thinking": {
+      "mode": "delimited",
+      "open": "<think>",
+      "close": "</think>"
+     }
+    },
+    "disclosure": "This is not a certified run kit \u2014 Hugging Bay has not verified a run path for these exact bytes. These are hosted-file guidance recipes; recompute each file's SHA-256 and check it before running.",
+    "fileRecipeAvailable": true,
+    "authority": "hugging-bay.run-authority/v1"
+   },
+   "default": true,
+   "recommended": true,
+   "weightSafety": {
+    "path": "Qwen3-0.6B-Q4_K_M.gguf",
+    "container": "gguf",
+    "executesCodeOnLoad": false,
+    "beginnerSafe": true,
+    "agentLabel": "Non-executing weight container (safetensors or GGUF)."
+   },
+   "runCommands": {
+    "tested": false,
+    "status": "not-tested-yet",
+    "file": null,
+    "sha256": null,
+    "commands": []
+   },
+   "downloadEndpoint": "https://huggingbay.xyz/api/downloads/hf-model-lmstudio-community-qwen3-0-6b-gguf/Qwen3-0.6B-Q4_K_M.gguf",
+   "serve_verdict": {
+    "can_download": true,
+    "bytes_verified": true,
+    "signature": "signed",
+    "freshness": "current",
+    "checked_at": "2026-10-22T05:18:10.803Z",
+    "evidence_url": "/api/manifests/hf-model-lmstudio-community-qwen3-0-6b-gguf"
+   },
+   "signature_state": "signed"
+  }
+ ],
+ "actions": {
+  "artifactUrl": "https://huggingbay.xyz/artifact/hf-model-lmstudio-community-qwen3-0-6b-gguf",
+  "hostedFilesUrl": "https://huggingbay.xyz/api/downloadable-files?artifactId=hf-model-lmstudio-community-qwen3-0-6b-gguf&limit=100",
+  "trustBundleUrl": "https://huggingbay.xyz/api/trust-bundles/hf-model-lmstudio-community-qwen3-0-6b-gguf",
+  "distributionUrl": "https://huggingbay.xyz/api/artifacts/hf-model-lmstudio-community-qwen3-0-6b-gguf/distribution"
+ },
+ "warnings": [
+  "External upstream files are intentionally excluded."
+ ],
+ "note": {
+  "summary": "Downloadable doesn't mean tested: this record says whether the exact file can be downloaded now, not that the model is complete or that it runs.",
+  "downloadable": true
+ },
+ "snapshotId": "s1-1s1cx",
+ "serve_verdict": {
+  "can_download": true,
+  "bytes_verified": true,
+  "signature": "signed",
+  "freshness": "current",
+  "checked_at": "2026-10-22T05:18:10.803Z",
+  "evidence_url": "/api/manifests/hf-model-lmstudio-community-qwen3-0-6b-gguf"
+ }
+}

@@ -1,0 +1,148 @@
+/* Hugging Bay design tokens, v2.
+   Light values on :root. Dark values for the system setting and for the explicit toggle.
+   Copy this file as-is; every component reads from these variables. */
+:root{
+  --canvas:#FFFFFF; --surface:#FFFFFF; --raised:#F5F5F2; --sunken:#EEEEEA;
+  --border:#E3E3DF; --border-strong:#8C8C85;
+  --ink:#0A0A0A; --text-2:#4C4C48; --muted:#6B6B65; --on-ink:#FFFFFF;
+  --accent:#0F7B4F; --accent-hover:#0B6440; --accent-bg:#E2F4EA;
+  --caution:#8A5200; --caution-bg:#FBF0DA;
+  --error:#C0271D; --error-bg:#FAE3E1;
+  --hatch-fg:#C9C9C3; --hatch-bg:#F5F5F2;
+  --map-bg:transparent; --map-ring:transparent; --map-halo:transparent; --map-line:transparent; --logo-filter:none;
+  --agents-bg:#0B0B0D; --agents-fg:#F3F3EF; --agents-card:#141417; --agents-line:#26262B; --agents-muted:#A1A19B;
+
+  --f-mark:"UnifrakturCook","Old English Text MT",serif;
+  --f-display:"Outfit","Avenir Next",system-ui,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --f-body:"DM Sans",system-ui,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,"Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;
+
+  --fs-hero:clamp(36px,6.2vw,72px); --fs-h1:clamp(32px,4.6vw,52px); --fs-h2:clamp(26px,3.4vw,38px); --fs-h3:20px;
+  --fs-body:15px; --fs-small:13px; --fs-label:11px;
+
+  --r-chip:4px; --r-input:10px; --r-card:14px; --r-pill:999px;
+  --shadow-brand:4px 4px 0 var(--ink);
+  --container:1120px; --gutter:24px; --header-h:68px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --canvas:#0B0B0B; --surface:#121211; --raised:#1A1A18; --sunken:#050505;
+  --border:#272725; --border-strong:#5B5B56;
+  --ink:#F3F3EF; --text-2:#B6B6B0; --muted:#8E8E87; --on-ink:#0B0B0B;
+  --accent:#3FD68F; --accent-hover:#66E3A8; --accent-bg:#0F2E21;
+  --caution:#F2B544; --caution-bg:#3A2A0D;
+  --error:#F47C70; --error-bg:#3E1512;
+  --hatch-fg:#3A3A37; --hatch-bg:#1A1A18;
+  --map-bg:#FFFFFF; --map-ring:#272725; --map-halo:#121211; --map-line:#3FD68F; --logo-filter:invert(1);
+  --agents-bg:#121211; --agents-card:#1A1A18; --agents-line:#2E2E2B;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --canvas:#0B0B0B; --surface:#121211; --raised:#1A1A18; --sunken:#050505;
+  --border:#272725; --border-strong:#5B5B56;
+  --ink:#F3F3EF; --text-2:#B6B6B0; --muted:#8E8E87; --on-ink:#0B0B0B;
+  --accent:#3FD68F; --accent-hover:#66E3A8; --accent-bg:#0F2E21;
+  --caution:#F2B544; --caution-bg:#3A2A0D;
+  --error:#F47C70; --error-bg:#3E1512;
+  --hatch-fg:#3A3A37; --hatch-bg:#1A1A18;
+  --map-bg:#FFFFFF; --map-ring:#272725; --map-halo:#121211; --map-line:#3FD68F; --logo-filter:invert(1);
+  --agents-bg:#121211; --agents-card:#1A1A18; --agents-line:#2E2E2B;
+  color-scheme:dark;
+}
+
+/* Desktop aliases follow the v2 theme in both modes. */
+:root {
+  --bg: var(--canvas);
+  --surface-alt: var(--raised);
+  --text: var(--ink);
+  --hb-bg-page: var(--canvas);
+  --hb-bg-surface: var(--surface);
+  --hb-bg-raised: var(--raised);
+  --hb-bg-sunken: var(--sunken);
+  --hb-border: var(--border);
+  --hb-border-strong: var(--border-strong);
+  --hb-text-1: var(--ink);
+  --hb-text-2: var(--text-2);
+  --hb-text-3: var(--muted);
+  --hb-text-inverse: var(--on-ink);
+  --hb-accent: var(--ink);
+  --hb-accent-strong: var(--text-2);
+  --hb-accent-hover: var(--text-2);
+  --hb-accent-ink: var(--on-ink);
+  --hb-accent-soft: var(--raised);
+  --hb-success: var(--accent);
+  --hb-soft-success: var(--accent-bg);
+  --hb-warning: var(--caution);
+  --hb-soft-warning: var(--caution-bg);
+  --hb-danger: var(--error);
+  --hb-soft-danger: var(--error-bg);
+  --hb-info: var(--text-2);
+  --hb-soft-info: var(--raised);
+  --hb-neutral: var(--muted);
+  --hb-soft-neutral: var(--raised);
+  --hb-focus: var(--accent);
+  --hb-shadow-1: var(--shadow-brand);
+  --hb-shadow-2: var(--shadow-brand);
+  --hb-radius-sm: var(--r-chip);
+  --hb-radius-md: var(--r-input);
+  --hb-radius-lg: var(--r-card);
+  --hb-radius-pill: var(--r-pill);
+  --hb-content-max: var(--container);
+  --hb-header-h: var(--header-h);
+  --hb-hairline: var(--border);
+  --hb-dot-green: var(--accent);
+  --hb-sel: var(--raised);
+  --hb-hover: var(--raised);
+  --hb-sel-strong: var(--sunken);
+  --hb-bg-overlay: color-mix(in srgb, var(--ink) 45%, transparent);
+  --hb-space-1: 4px;
+  --hb-space-2: 8px;
+  --hb-space-3: 12px;
+  --hb-space-4: 16px;
+  --hb-space-5: 24px;
+  --hb-space-6: 32px;
+  --hb-space-7: 48px;
+  --hb-space-8: 64px;
+  --hb-gap-min: var(--hb-space-2);
+  --hb-inset-panel: var(--hb-space-3);
+  --hb-inset-card: var(--hb-space-4);
+  --hb-control-sm: 36px;
+  --hb-control-md: 40px;
+  --hb-control-lg: 44px;
+  --hb-icon-sm: 16px;
+  --hb-icon-md: 20px;
+  --hb-type-xs: 12px;
+  --hb-type-sm: 13px;
+  --hb-type-base: 16px;
+  --hb-type-lg: 20px;
+  --hb-type-xl: 24px;
+  --hb-type-2xl: 32px;
+  --hb-type-3xl: 40px;
+  --hb-leading-tight: 1.25;
+  --hb-leading-base: 1.5;
+  --hb-leading-loose: 1.7;
+  --hb-weight-regular: 400;
+  --hb-weight-medium: 500;
+  --hb-weight-bold: 700;
+  --hb-sidebar-w: 200px;
+  --hb-radius-control: 8px;
+}
+
+/* Tug polish scale. Definitions only; existing surfaces keep their current values. */
+:root {
+  --tug-type-11: 11px; --tug-leading-11: 16px;
+  --tug-type-13: 13px; --tug-leading-13: 18px;
+  --tug-type-15: 15px; --tug-leading-15: 22px;
+  --tug-type-17: 17px; --tug-leading-17: 24px;
+  --tug-type-20: 20px; --tug-leading-20: 28px;
+  --tug-type-24: 24px; --tug-leading-24: 32px;
+  --tug-type-32: 32px; --tug-leading-32: 40px;
+  --tug-type-44: 44px; --tug-leading-44: 52px;
+  --tug-radius-6: 6px; --tug-radius-10: 10px;
+  --tug-radius-14: 14px; --tug-radius-pill: 999px;
+  --tug-duration-acknowledge: 120ms;
+  --tug-duration-move: 200ms;
+  --tug-duration-land: 320ms;
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+  --ease-land: cubic-bezier(.2,1.2,.4,1);
+}

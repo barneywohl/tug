@@ -1,0 +1,1374 @@
+/*
+ * Desktop v1 Convergence — surfaces added or re-laid-out by the convergence
+ * lane (W3-J journal, W2-U1/W1-UPD-1, W5-F9, W5-OOM, DA-1…4/12/14, AB-1…5,
+ * W4-D1-RW second line, STATE-B sub, handoff receipt) + the polish pass.
+ * Loaded LAST. Every background references a token (dark mode for free);
+ * motion honours prefers-reduced-motion.
+ */
+
+/* ---- shared rhythm -------------------------------------------------------- */
+.page h2 + .body,
+.page h2 + .hero-line {
+  margin-top: 4px;
+}
+.pref-head {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--hb-text-1);
+  margin: 22px 0 6px;
+  line-height: 1.4;
+}
+.actions.stack {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* ---- Discover: STATE-A second line / STATE-B sub -------------------------- */
+.discover-sub p {
+  margin: 0;
+}
+.discover-sub p.rest {
+  font-size: 14.5px;
+  color: var(--hb-text-3);
+  margin-top: 2px;
+}
+.state.withheld-line,
+.state.ready-line {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.state .state-clause {
+  font-size: 13px;
+  color: var(--hb-text-3);
+  line-height: 1.45;
+}
+.state.ready-line {
+  color: var(--hb-success);
+  font-weight: 600;
+}
+.quiet.matched {
+  margin-top: 4px;
+}
+
+/* ---- one-question outcome (in Discover) ------------------------------------ */
+.prep-status {
+  border: 1px solid var(--hb-border);
+  border-radius: 14px;
+  background: var(--hb-bg-surface);
+  padding: 14px 18px;
+  margin: 0 0 18px;
+}
+.prep-status .prep-line {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 2px;
+  color: var(--hb-text-1);
+}
+.prep-status .btn-quiet {
+  margin-top: 4px;
+}
+.prep-status .quiet {
+  margin: 8px 0 0;
+}
+.bar.thin {
+  height: 4px;
+  margin: 8px 0 4px;
+}
+
+/* ---- detail (AB-1 / AB-3 / AB-4 / I2-G4A/B) ------------------------------- */
+.detail h1 {
+  margin-bottom: 4px;
+}
+.detail-purpose {
+  font-size: 15px;
+  color: var(--hb-text-2);
+  margin: 0 0 18px;
+  line-height: 1.5;
+}
+.fit-group {
+  margin: 0 0 18px;
+}
+.fit-group .fitrow {
+  margin: 0;
+}
+.fit-caption {
+  font-size: 12.5px;
+  color: var(--hb-text-3);
+  margin: 3px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.fit-group .purp,
+.rescue-line {
+  font-size: 15px;
+  color: var(--hb-text-1);
+  margin: 10px 0 12px;
+  line-height: 1.5;
+}
+.state-block .fitrow + .rescue-line {
+  margin-top: 6px;
+}
+.state-block .btn-quiet {
+  margin-top: 12px;
+}
+.receipt-card {
+  max-width: 480px;
+  border: 1px solid var(--hb-border);
+  border-radius: var(--hb-radius-lg);
+  background: var(--hb-bg-surface);
+  box-shadow: none;
+  padding: var(--hb-space-4);
+  margin-top: var(--hb-space-2);
+}
+.receipt-card .hero-line {
+  margin: 0 0 4px;
+}
+.receipt-card .limit {
+  font-size: 13px;
+  color: var(--hb-text-3);
+  margin: 0 0 14px;
+  line-height: 1.45;
+}
+.receipt-card .btn-quiet {
+  margin-top: var(--hb-space-2);
+  padding: var(--hb-space-1) var(--hb-space-2);
+  font-size: 14px;
+  min-height: var(--hb-control-sm);
+}
+.phases {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 28px;
+  font-size: 15px;
+  color: var(--hb-text-2);
+  line-height: 1.9;
+}
+.phases .check {
+  font-size: 14px;
+}
+.skeleton-strip {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: var(--hb-radius-pill);
+  background: var(--hb-soft-neutral);
+  color: var(--hb-text-3);
+  user-select: none;
+}
+.skeleton-strip + .quiet {
+  margin-top: 8px;
+}
+.not-fact {
+  font-size: 13.5px !important;
+  color: var(--hb-text-3) !important;
+}
+
+/* ---- Updates (W1-UPD-1 / W2-U1 / DA-15) ------------------------------------ */
+.update-new .body {
+  margin: 0 0 16px;
+}
+.update-new .btn-quiet {
+  margin: 0;
+}
+.check-progress {
+  margin: 12px 0 0;
+}
+.updates-foot {
+  margin-top: 28px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hb-border);
+}
+
+/* ---- About (W1-ABOUT-2) ----------------------------------------------------- */
+.about-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  margin: 4px 0 8px;
+}
+.about-head .about-mark {
+  margin: 2px 0 0;
+  flex: 0 0 64px;
+}
+.about-head h2 {
+  margin: 0 0 6px;
+}
+.about-built {
+  margin: 0 !important;
+}
+
+/* ---- F9 banner (W5-F9) ------------------------------------------------------ */
+.banner.update {
+  background: var(--hb-accent-soft);
+  padding: 14px 24px;
+  align-items: center;
+}
+.banner.update .banner-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.banner.update .bt {
+  font-weight: 700;
+  color: var(--hb-text-1);
+  font-size: 15px;
+}
+.banner.update .bs {
+  color: var(--hb-text-2);
+  font-size: 14px;
+}
+.banner.update .actions {
+  gap: 16px;
+}
+.banner.update .btn-quiet {
+  margin: 0;
+}
+
+/* ---- Privacy / journal (W3-J1 / J2 / J3, W3-J4 card) ------------------------ */
+/* desk-0294 walk: the counting box matches the download-sharing row under it, and the list sits apart from Crash reports. */
+.privacy .privacy-count-toggle { font-size: 14px; margin: 12px 0; line-height: 1.5; }
+.privacy .privacy-count-toggle .inline-link { font-size: 13px; }
+.privacy .privacy-more { margin-top: 16px; }
+.privacy .privacy-more > summary { cursor: pointer; font-size: 14px; color: var(--hb-text-1); }
+.privacy .intro {
+  margin: 10px 0 8px;
+  color: var(--hb-text-1);
+}
+.kinds-table li {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 16px;
+  align-items: baseline;
+}
+.kinds-table li .k {
+  font-weight: 600;
+  color: var(--hb-text-1);
+}
+.kinds-table li .v {
+  color: var(--hb-text-2);
+}
+.journal {
+  list-style: none;
+  margin: 8px 0 10px;
+  padding: 0;
+  border: 1px solid var(--hb-border);
+  border-radius: 12px;
+  background: var(--hb-bg-surface);
+  overflow: hidden;
+}
+.journal li {
+  display: grid;
+  grid-template-columns: 170px auto 1fr;
+  align-items: baseline;
+  padding: 11px 18px;
+  border-top: 1px solid var(--hb-border);
+  font-size: 14.5px;
+  font-variant-numeric: tabular-nums;
+}
+.journal li:first-child {
+  border-top: 0;
+}
+.journal .when {
+  color: var(--hb-text-3);
+}
+.journal .sep {
+  color: var(--hb-border-strong);
+  padding-right: 10px;
+}
+.journal .kind {
+  font-weight: 600;
+  color: var(--hb-text-1);
+}
+.privacy .flag {
+  margin: 4px 0 6px !important;
+}
+.privacy-card {
+  margin: 28px auto 0;
+  max-width: 460px;
+  text-align: left;
+  border: 1px solid var(--hb-border);
+  border-radius: 14px;
+  background: var(--hb-bg-surface);
+  padding: 14px 18px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--hb-text-2);
+}
+.privacy-card p {
+  margin: 0 0 4px;
+}
+.privacy-card .btn-quiet {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+/* ---- questionnaire (DA-1…DA-4) --------------------------------------------- */
+.window .eyebrow {
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+.window .hedge {
+  max-width: 420px;
+  margin: 0 auto 22px;
+}
+.cards + .btn-quiet {
+  margin-top: 14px;
+}
+
+/* ---- handoff receipt (C-C3, dormant) ----------------------------------------- */
+.eyebrow-left {
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--hb-text-3);
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.handoff .hero-line .rest {
+  font-weight: 400;
+  color: var(--hb-text-2);
+}
+
+/* ---- chat: W5-OOM / AB-5 / DA-12 --------------------------------------------- */
+.oom-card .b {
+  margin-bottom: 14px;
+}
+.oom-card .quiet-line {
+  margin: 12px 0 0;
+}
+.oom-card .quieter {
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--hb-text-3);
+}
+.oom-card .quieter .link {
+  color: var(--hb-text-3);
+  font-size: 13px;
+}
+.oom-card .quieter .link:hover {
+  color: var(--hb-text-1);
+}
+.oom-card .mono-reason {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  word-break: break-word;
+}
+.pressure-row {
+  background: var(--hb-bg-sunken);
+  border: 1px solid var(--hb-border);
+  border-bottom: 0;
+}
+.pressure-row .pr-main {
+  margin: 0;
+  color: var(--hb-text-1);
+}
+.pressure-row .pr-caption {
+  margin: 2px 0 6px;
+  font-size: 12.5px;
+  color: var(--hb-text-3);
+}
+.context-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-2, 8px);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--hb-text-2);
+  background: var(--hb-bg-sunken);
+  border: 1px solid var(--hb-border);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+.context-row p {
+  margin: 0 0 8px;
+  color: var(--hb-text-1);
+}
+.context-row .actions {
+  margin: 0;
+}
+
+/* ---- library: DA-14 ------------------------------------------------------------ */
+.running-badge {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--hb-success);
+}
+.inline-confirm {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--hb-soft-danger);
+}
+.inline-confirm .t {
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+.inline-confirm .b {
+  font-size: 13.5px;
+  color: var(--hb-text-2);
+  margin: 0 0 10px;
+  line-height: 1.5;
+}
+.btn-sm.danger {
+  background: var(--hb-danger);
+  color: var(--hb-text-inverse);
+}
+
+/* =========================================================================
+   POLISH PASS — fixes found by the side-by-side with the frames.
+   ========================================================================= */
+
+/* Centered first-run screens: the global `.sub { text-align: left }` (for the
+   left-aligned pages) knocked the Welcome subtitle off-center. */
+.window .sub,
+.window .body,
+.window .quiet {
+  text-align: center;
+}
+.window .body,
+.window .sub {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 520px;
+}
+
+/* Settings detail titles: `.back + h2` is a page title, not a Library section
+   heading (w3w4.css's 17px `.page h2` was shrinking every Settings title). */
+.page .back + h2,
+.page .about-head h2 {
+  display: block;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  margin: 0 0 10px;
+}
+.page .back {
+  margin-bottom: 14px;
+}
+
+/* Full list + journal: the locked row string stays byte-exact in the DOM (copy
+   gives the lock); visually the " — " separator becomes the column gap and the
+   line starts capitalised, exactly as the w3_gate_closed / w3_journal frames draw it. */
+.kinds-table li .v::first-letter {
+  text-transform: uppercase;
+}
+.kinds-table li .v {
+  position: relative;
+}
+.kinds-table li .v .dash,
+.journal .sep {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.journal li {
+  grid-template-columns: 170px 1fr;
+}
+
+/* Settings rows: the up-to-date sub-line sits under the value, right-aligned, never ragged. */
+.row .val .subl {
+  max-width: 360px;
+  margin-left: auto;
+  line-height: 1.4;
+}
+
+/* =========================================================================
+   POLISH PASS 2 — native macOS feel (Fable advisor calls, frames as floor).
+   Tokens first: neutral (not warm) chrome, system blue, Mac dark surfaces.
+   ========================================================================= */
+body {
+  font-family: var(--f-body);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+/* ---- sidebar: a native source list ---------------------------------------- */
+.sidebar {
+  padding: 12px 10px 16px;
+  gap: 14px;
+  border-right: 1px solid var(--hb-hairline);
+  background: var(--hb-bg-sunken);
+}
+.brand {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  gap: 8px;
+}
+.brand-mark {
+  width: 24px;
+  height: 24px;
+  flex-basis: 24px;
+  border-radius: 5px;
+}
+.nav button {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--hb-text-1);
+  transition: background-color 120ms ease-out;
+}
+.nav button:hover {
+  background: var(--hb-soft-neutral);
+}
+.nav button[aria-current="page"] {
+  background: var(--hb-sel);
+  box-shadow: none;
+  font-weight: 600;
+}
+
+/* ---- content column: left-aligned against the sidebar (frames) ------------- */
+.page {
+  max-width: 760px;
+  margin: 0;
+  padding: 28px 40px 48px 48px;
+}
+.page h1 {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  margin: 0 0 6px;
+}
+.page .hero {
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--hb-text-2);
+  margin: 0 0 20px;
+}
+.page .back + h2,
+.page .about-head h2,
+.detail h1 {
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: -0.3px;
+  margin: 0 0 6px;
+}
+.page .back {
+  font-size: 13px;
+  margin: 0 0 16px;
+}
+.hero-line {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  margin: 12px 0 6px;
+}
+.body,
+.page .body {
+  font-size: 15px;
+  line-height: 22px;
+}
+.quiet,
+.page .quiet {
+  font-size: 12.5px;
+  line-height: 17px;
+}
+.sub {
+  font-size: 15px;
+  line-height: 22px;
+}
+.sec {
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: var(--hb-text-3);
+  margin: 28px 0 8px;
+}
+.meta {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* ---- buttons: Mac push buttons (rounded-rect), Welcome hero the exception --- */
+.btn {
+  height: 36px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 36px;
+  letter-spacing: -0.1px;
+  margin-top: 4px;
+  background: var(--hb-accent);
+  color: var(--hb-accent-ink);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+  transition: background-color 120ms ease-out, transform 80ms ease-out;
+  white-space: nowrap;
+}
+.btn:hover {
+  background: var(--hb-accent-hover);
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn.sm,
+.btn-sm {
+  min-height: var(--hb-control-sm);
+  height: var(--hb-control-sm);
+  padding: 0 var(--hb-space-3);
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: var(--hb-control-sm);
+}
+.btn-sm {
+  background: var(--hb-accent);
+  color: var(--hb-accent-ink);
+  border: 0;
+  font-weight: 600;
+}
+.btn-sm:hover {
+  background: var(--hb-accent-hover);
+}
+.window .btn {
+  height: 44px;
+  padding: 0 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 44px;
+  margin-top: var(--hb-space-2, 8px);
+}
+.btn.skeleton,
+.btn:disabled {
+  box-shadow: none;
+}
+.btn-quiet,
+.qbtn,
+.inline-link,
+.link,
+.back {
+  color: var(--hb-accent);
+}
+.btn-quiet {
+  font-size: 14px;
+}
+.btn-quiet:focus-visible,
+.qbtn:focus-visible,
+.inline-link:focus-visible,
+.back:focus-visible,
+.chip:focus-visible,
+.card:focus-visible,
+.btn:focus-visible,
+.btn-sm:focus-visible,
+.row:focus-visible,
+.searchbox:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hb-focus) 45%, transparent);
+  border-radius: 7px;
+}
+.skeleton-strip {
+  height: 36px;
+  line-height: 36px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* ---- grouped lists / cards: hairline border, no shadow, 10px radius -------- */
+.rows,
+.card-plain,
+.kinds-table,
+.journal,
+.update-new,
+.receipt-card,
+.prep-status,
+.privacy-card,
+.inventory {
+  border: 1px solid var(--hb-border);
+  border-radius: 10px;
+  box-shadow: none;
+  background: var(--hb-bg-surface);
+}
+.row {
+  min-height: 44px;
+  padding: 11px 16px;
+  border-top-color: var(--hb-hairline);
+}
+.row:hover {
+  background: var(--hb-soft-neutral);
+}
+.row .lab {
+  font-size: 15px;
+  font-weight: 500;
+}
+.row .lab .subl {
+  display: block;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 400;
+  color: var(--hb-text-3);
+  margin-top: 2px;
+}
+.row .val {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--hb-text-2);
+}
+.chev {
+  color: var(--hb-text-2);
+  font-size: 15px;
+}
+.kinds-table li,
+.journal li {
+  border-top-color: var(--hb-hairline);
+}
+.kinds-table li {
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 20px;
+}
+.journal li {
+  padding: 9px 16px;
+  font-size: 13.5px;
+}
+
+/* ---- Discover: divider rows (w4_statea), compact search + chips ------------ */
+.pcard {
+  border: 0;
+  border-bottom: 1px solid var(--hb-hairline);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: var(--hb-space-4) var(--hb-space-2);
+  margin: 0;
+}
+.pcard .nm {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+.pcard .nm button {
+  font-weight: 600;
+}
+.pcard .purp {
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+.pcard .state {
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+.pcard .model-actions {
+  margin-top: var(--hb-space-2);
+  padding: var(--hb-space-2) 0;
+  gap: var(--hb-space-2);
+  align-items: flex-start;
+}
+.pcard .btn.sm {
+  margin-top: 0;
+}
+.pcard .btn-quiet {
+  margin-top: 0;
+}
+.searchbox {
+  box-sizing: border-box;
+  height: var(--hb-control-lg);
+  min-height: var(--hb-control-lg);
+  padding: 0 var(--hb-space-3) 0 36px;
+  font-size: 14px;
+  line-height: var(--hb-control-lg);
+  border: 1px solid var(--hb-border);
+  border-radius: var(--hb-radius-md);
+  background-color: var(--hb-soft-neutral);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'><circle cx='6' cy='6' r='4.6' fill='none' stroke='%238e8e93' stroke-width='1.6'/><line x1='9.4' y1='9.4' x2='13' y2='13' stroke='%238e8e93' stroke-width='1.6' stroke-linecap='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: 12px center;
+  margin: 0 0 var(--hb-space-3);
+}
+.chips {
+  gap: var(--hb-space-2);
+  margin-bottom: var(--hb-space-3);
+  padding: var(--hb-space-2) 0;
+  box-sizing: border-box;
+}
+.chip {
+  min-height: var(--hb-control-sm);
+  height: auto;
+  padding: 6px var(--hb-space-3);
+  border-radius: var(--hb-radius-pill);
+  font-size: 13px;
+  border: 1px solid var(--hb-border);
+  background: transparent;
+}
+.chip[aria-pressed="true"] {
+  background: var(--hb-accent-soft);
+  color: var(--hb-accent);
+  border-color: transparent;
+  font-weight: 600;
+}
+.strip,
+.count {
+  font-size: 12.5px;
+  color: var(--hb-text-3);
+}
+.matchcard {
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--hb-accent) 40%, transparent);
+  background: var(--hb-accent-soft);
+}
+
+/* ---- fit + status dots ------------------------------------------------------- */
+.dotg {
+  color: var(--hb-dot-green);
+}
+.fitrow {
+  font-size: 14px;
+  line-height: 20px;
+}
+.state.live {
+  font-size: 14px;
+}
+.pf-ticks {
+  font-size: 13px;
+  color: var(--hb-text-3);
+  margin: 2px 0 12px;
+}
+.pf-ticks .tick {
+  color: var(--hb-dot-green);
+  font-weight: 700;
+}
+.state-block .sub {
+  font-size: 13.5px;
+  line-height: 19px;
+  color: var(--hb-text-3);
+  margin: 0 0 14px;
+}
+.state-block .btn + .quiet {
+  margin-top: 10px;
+}
+
+/* ---- chat chrome picks up the same tokens -------------------------------------- */
+.indicator {
+  background: var(--hb-bg-page);
+  border-bottom-color: var(--hb-hairline);
+  font-size: 13px;
+}
+.composer {
+  border-top-color: var(--hb-hairline);
+}
+.pa-card,
+.state-card {
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+/* ---- about -------------------------------------------------------------------- */
+.about-head {
+  align-items: center;
+  gap: 16px;
+}
+.about-head .about-mark {
+  width: 56px;
+  height: 56px;
+  flex-basis: 56px;
+  filter: none;
+  border-radius: 12px;
+}
+.about-head .qbtn {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+/* ---- motion: a quiet fade on surface change ----------------------------------- */
+.main > * {
+  animation: hb-fade 140ms ease-out;
+}
+@keyframes hb-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .main > *,
+  .btn,
+  .nav button {
+    animation: none;
+    transition: none;
+  }
+  .btn:active {
+    transform: none;
+  }
+}
+
+/* ---- narrow windows (min 800 × 600) ------------------------------------------- */
+@media (max-width: 960px) {
+  .page {
+    padding: 24px 28px 40px 32px;
+  }
+  .kinds-table li,
+  .journal li {
+    grid-template-columns: 140px 1fr;
+  }
+}
+
+/* ---- welcome ------------------------------------------------------------------ */
+.welcome-mark {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  display: block;
+  margin: 0 auto 20px;
+}
+.window h1 {
+  font-size: 34px;
+  line-height: 40px;
+  letter-spacing: -0.6px;
+  margin-bottom: 10px;
+}
+.window .sub {
+  font-size: 17px;
+  line-height: 24px;
+  color: var(--hb-text-2);
+  margin-bottom: 12px;
+}
+.window .body {
+  font-size: 15px;
+  line-height: 22px;
+  margin-bottom: 24px;
+}
+.card {
+  border-radius: 12px;
+  border: 1px solid var(--hb-border);
+  transition: border-color 120ms ease-out, background-color 120ms ease-out;
+}
+.card:hover {
+  border-color: var(--hb-accent);
+  background: color-mix(in srgb, var(--hb-accent) 4%, var(--hb-bg-surface));
+}
+
+/* Review-only tags sit bottom-right, out of the content's way. */
+.dev-tag {
+  top: auto;
+  bottom: 12px;
+  right: 12px;
+  color: var(--hb-text-2);
+  background: var(--hb-bg-surface);
+  border-color: var(--hb-border-strong);
+}
+.matchcard {
+  padding: 16px 18px 14px;
+}
+.matchcard .quiet {
+  margin-bottom: 0;
+}
+.context-row,
+.pressure-row {
+  width: calc(100% - 64px);
+  max-width: 744px;
+  box-sizing: border-box;
+}
+
+/* ---- native window (real app only: html.hb-native / html.hb-mac) ------------
+   The overlay title bar (tauri.conf.json: titleBarStyle Overlay + hiddenTitle)
+   puts the traffic lights on the page. The page reserves the strip, offers it as
+   the window's drag region, and otherwise behaves like a Mac app: arrow cursor
+   on chrome, no I-beam over labels, no text selection on controls, no document
+   rubber-band, native colour-scheme for form controls and scrollbars. */
+html.hb-native {
+  color-scheme: light dark;
+  overscroll-behavior: none;
+}
+html.hb-native[data-theme="light"] {
+  color-scheme: light;
+}
+html.hb-native[data-theme="dark"] {
+  color-scheme: dark;
+}
+html.hb-native body {
+  overscroll-behavior: none;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+html.hb-native p,
+html.hb-native li,
+html.hb-native h1,
+html.hb-native h2,
+html.hb-native h3,
+html.hb-native dd,
+html.hb-native dt,
+html.hb-native code,
+html.hb-native .msg,
+html.hb-native .answer,
+html.hb-native [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+html.hb-native input,
+html.hb-native textarea {
+  -webkit-user-select: text;
+  user-select: text;
+  cursor: text;
+}
+html.hb-native button,
+html.hb-native .sidebar,
+html.hb-native .nav,
+html.hb-native .chip,
+html.hb-native .titlebar-drag {
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: default;
+}
+html.hb-native a,
+html.hb-native .inline-link,
+html.hb-native .btn-quiet,
+html.hb-native .qbtn {
+  cursor: pointer;
+}
+.titlebar-drag {
+  display: none;
+}
+html.hb-mac .titlebar-drag {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  z-index: 60;
+}
+html.hb-mac .sidebar {
+  padding-top: 42px;
+}
+html.hb-mac .content {
+  padding-top: 36px;
+}
+html.hb-mac .page {
+  padding-top: 18px;
+}
+html.hb-mac .window {
+  padding-top: 52px;
+}
+/* Chat: the model indicator is the surface's toolbar — it runs up under the
+   title strip like a Mac toolbar instead of leaving a dead band above it. */
+html.hb-mac .content:has(.indicator),
+html.hb-mac .content:has(.chat-threads-header) {
+  padding-top: 0;
+}
+html.hb-mac .indicator {
+  padding-top: calc(36px + var(--hb-gap-min, 8px));
+  min-height: calc(36px + var(--hb-control-lg, 44px));
+}
+html.hb-mac .chat-threads-header {
+  padding-top: calc(36px + var(--hb-gap-min, 8px));
+  min-height: calc(36px + var(--hb-control-lg, 44px));
+}
+/* Source list: hover is quieter than selection (Finder / Notes). */
+html.hb-native .nav button:hover {
+  background: var(--hb-hover);
+}
+html.hb-native .nav button[aria-current="page"],
+html.hb-native .nav button[aria-current="page"]:hover {
+  background: var(--hb-sel-strong);
+}
+
+
+/* ---- BIG HELP desktop (BHD-DESK-*) ------------------------------------------ */
+/* WQ5-1: the one-question cards stack (frame dd_i4_wq5) so the consent line can
+   sit inside the two download cards — never under `Just looking around`. */
+.cards.stacked {
+  flex-direction: column;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  max-width: 460px;
+  margin: 22px auto 6px;
+  gap: 12px;
+}
+.cards.stacked .card {
+  width: auto;
+  text-align: left;
+  padding: 16px 20px;
+}
+.cards.stacked .card .t {
+  margin-bottom: 2px;
+}
+.card .c {
+  margin-top: 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--hb-text-3);
+}
+/* N1/N2: the notify door + its card, inside the withheld row. */
+.notify-door {
+  margin-top: 2px;
+}
+.notify-door > .btn-quiet {
+  margin: 0;
+}
+.notify-card.panel {
+  margin: 10px 0 2px;
+  max-width: 560px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--hb-border);
+  background: var(--hb-bg-surface);
+}
+.notify-card .ph {
+  font-weight: 700;
+  margin: 0 0 6px;
+  color: var(--hb-text-1);
+}
+.notify-card p {
+  color: var(--hb-text-2);
+  line-height: 1.5;
+}
+.notify-email {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hb-space-2, 8px);
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--hb-text-2);
+}
+.notify-email input {
+  font: inherit;
+  font-size: 14px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--hb-border);
+  background: var(--hb-bg-page, transparent);
+  color: var(--hb-text-1);
+  max-width: 320px;
+}
+.notify-card p.quiet {
+  margin-top: 6px !important;
+  margin-bottom: 2px !important;
+}
+
+/* ---- POLISH PASS 3 — onboarding spacing (4/8 px scale) -------------------- */
+.window nav[aria-label="Quiz navigation"] {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--hb-space-4, 16px);
+  margin: 0 0 var(--hb-space-4, 16px);
+}
+.window nav[aria-label="Quiz navigation"] .btn-quiet {
+  margin-top: 0;
+  min-height: 36px;
+  padding: var(--hb-space-2, 8px) var(--hb-space-3, 12px);
+}
+.window .disclosure {
+  margin-bottom: var(--hb-space-2, 8px);
+}
+.privacy-card {
+  padding: var(--hb-space-4, 16px) var(--hb-space-5, 24px);
+}
+.privacy-card .inline-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-top: var(--hb-space-2, 8px);
+}
+.privacy-card p {
+  margin: 0 0 var(--hb-space-1, 4px);
+}
+.receipt .col .body + .btn,
+.receipt .col .lede + .btn,
+.receipt .col .hero-line + .btn,
+.page .empty .btn {
+  margin-top: var(--hb-space-4, 16px);
+}
+.cards.stacked {
+  gap: var(--hb-space-3, 12px);
+  margin-bottom: var(--hb-space-3, 12px);
+}
+.cards.stacked .card {
+  padding: var(--hb-space-4, 16px) var(--hb-space-5, 24px);
+}
+.cards.stacked .card .choice-model {
+  margin-top: var(--hb-space-2, 8px);
+}
+
+/* ---- Discover + detail spacing polish (search, results, detail, variants) ----- */
+.hb-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.model-chips {
+  gap: var(--hb-space-2);
+  margin: var(--hb-space-2) 0 var(--hb-space-3);
+  padding: var(--hb-space-2) 0;
+  align-items: center;
+  box-sizing: border-box;
+}
+.model-chip {
+  box-sizing: border-box;
+  min-height: 28px;
+  padding: 6px var(--hb-space-3);
+  line-height: 1.25;
+  border-radius: var(--hb-radius-pill);
+}
+.model-actions {
+  gap: var(--hb-space-2);
+  align-items: flex-start;
+  padding: var(--hb-space-2) 0;
+  box-sizing: border-box;
+}
+.model-actions .btn,
+.model-actions .btn.sm {
+  margin-top: 0;
+}
+.matchcard {
+  padding: var(--hb-space-4);
+  margin-bottom: var(--hb-space-3);
+}
+.card-plain {
+  padding: var(--hb-space-4);
+  margin: var(--hb-space-3) 0;
+}
+.filegroup {
+  padding: var(--hb-space-2) 0;
+  box-sizing: border-box;
+}
+.card-plain .filegroup label,
+details.expert .filegroup label {
+  display: flex;
+  align-items: center;
+  gap: var(--hb-space-2);
+  min-height: var(--hb-control-lg);
+  padding: var(--hb-space-2) var(--hb-space-3);
+  margin: 0;
+  border-radius: var(--hb-radius-md);
+  box-sizing: border-box;
+}
+.card-plain .filegroup label:hover,
+details.expert .filegroup label:hover {
+  background: var(--hb-soft-neutral);
+}
+.card-plain .actions,
+.state-block .actions {
+  gap: var(--hb-space-2);
+  margin-top: var(--hb-space-3);
+  align-items: center;
+}
+.page.detail .back {
+  min-height: var(--hb-control-lg);
+  padding: var(--hb-space-2) var(--hb-space-2) var(--hb-space-2) 0;
+  margin: 0 0 var(--hb-space-2);
+  display: inline-flex;
+  align-items: center;
+}
+.page.detail .state-block .btn {
+  min-height: 40px;
+  height: 40px;
+  line-height: 40px;
+  margin-top: var(--hb-space-2);
+}
+.page.detail .fit-group {
+  margin-bottom: var(--hb-space-4);
+  padding-bottom: var(--hb-space-1);
+}
+.labels-group {
+  padding: var(--hb-space-2) 0;
+  box-sizing: border-box;
+}
+.page.detail .labels-group {
+  margin: var(--hb-space-2) 0 var(--hb-space-4);
+}
+.state-block {
+  padding: var(--hb-space-2) 0;
+  box-sizing: border-box;
+}
+.page.detail .state-block {
+  margin: var(--hb-space-3) 0 var(--hb-space-4);
+}
+.page.detail details.expert {
+  margin: var(--hb-space-3) 0;
+  padding: var(--hb-space-2) 0;
+}
+.page.detail details.expert summary {
+  min-height: var(--hb-control-lg);
+  display: flex;
+  align-items: center;
+  padding: var(--hb-space-1) 0;
+}
+.page.detail .fit-caption {
+  margin-top: var(--hb-space-1);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  overflow: visible;
+}
+.pcard .nm button {
+  padding: var(--hb-space-1) 0;
+  max-width: 100%;
+}
+.strip {
+  margin-bottom: var(--hb-space-3);
+}
+.discover-shelf .searchbox:focus-visible,
+.page.detail .searchbox:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--hb-focus) 45%, transparent);
+}
+
+/* Open keeps warnings, file choices and actions visibly separate. */
+.chat-handoff { display: flex; flex-direction: column; align-items: stretch; gap: var(--hb-space-4, 16px); }
+.chat-handoff > :is(h1,p,ul,.btn,.btn-quiet,.expert,.model-chip) { margin: 0; }
+.chat-handoff > :is(.btn,.btn-quiet,.model-chip) { align-self: center; }
+.chat-handoff label { display: flex; flex-direction: column; gap: 12px; padding: 12px; }
+.chat-handoff select { min-height: 36px; padding: 8px; }
+.chat-handoff .expert { padding: 8px; }
+.chat-handoff .expert summary { display: flex; align-items: center; min-height: 36px; }
+.chat .context-row > .link:not(:first-child) { margin-left: 0; align-self: flex-start; }
+
+/* Focus rings extend beyond controls; retain 8 px of clear space. */
+.discover-shelf .chips { gap: var(--hb-space-4, 16px); margin-top: var(--hb-space-2, 8px); }
+.discover-shelf > .btn + .pcard { margin-top: var(--hb-space-4, 16px); }
+
+.library-delete-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  padding: 12px;
+  box-sizing: border-box;
+  background: #0008;
+}
+.library-delete-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(100%, 480px);
+  max-height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid var(--brand-line, #353540);
+  border-radius: 12px;
+  background: var(--brand-wash, #15151c);
+  color: var(--brand-ink, #fff);
+}
+.library-delete-copy { overflow: auto; overflow-wrap: anywhere; }
+.library-delete-copy h2, .library-delete-copy p { margin: 0 0 8px; }
+.library-delete-dialog .actions {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}

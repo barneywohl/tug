@@ -1,0 +1,24 @@
+name: Report a bug
+description: Tell us what happened in Tug Community.
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Tug version and operating system
+      placeholder: 0.2.121, Ubuntu 24.04 x64
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the model and runtime if they affect the result.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Actual and expected behavior
+      description: Remove prompts, local file paths, and personal information from logs and screenshots.
+    validations:
+      required: true

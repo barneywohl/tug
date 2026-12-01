@@ -1,0 +1,132 @@
+/* App-next shell geometry. Scoped to the desktop application shell. */
+.shell > .sidebar { width: 200px; min-width: 200px; flex: 0 0 200px; padding: 24px 12px 16px; gap: 28px; background: var(--bg); }
+html.hb-mac .shell > .sidebar { padding-top: 56px; }
+.shell .sidebar .brand { gap: 8px; padding: 0; }
+.shell .sidebar .brand .brand-mark { width: 22px; height: 22px; }
+.shell .sidebar .brand span { font: 600 13px/22px var(--f-body); white-space: nowrap; }
+.shell .sidebar .nav { gap: 4px; }
+.shell .sidebar .nav button { position: relative; min-height: 40px; height: 40px; padding: 0 12px; gap: 12px; font: 400 13px/20px var(--f-body); border-radius: 6px; box-shadow: none; }
+html.hb-native .shell .sidebar .nav button[aria-current="page"], .shell .sidebar .nav button[aria-current="page"] { background: var(--bg-soft); font-weight: 600; box-shadow: none; }
+.shell .sidebar .nav button[aria-current="page"]::before { content: ''; position: absolute; left: 0; top: 12px; width: 2px; height: 16px; background: var(--ink); border-radius: 2px; }
+.shell .sidebar .nav-icon { flex: 0 0 18px; width: 18px; }
+.shell .sidebar .nav-icon svg { width: 18px; height: 18px; }
+.shell .sidebar .nav-count { min-width: 20px; line-height: 20px; padding: 0 4px; font-size: 11px; background: var(--warn-soft); color: var(--warn); }
+.shell .sidebar .command-launcher { min-height: 36px; font-size: 12px; background: transparent; }
+/* fable52-polish: the shortcut shows, quietly, so Search teaches its own key. */
+.shell .sidebar:not([data-team-rail="true"]) .command-launcher { padding-inline: 12px; }
+.shell .sidebar .command-launcher kbd { font: 400 11px/18px var(--f-body); letter-spacing: .04em; color: var(--ink-3); }
+.shell .main { min-width: 0; min-height: 0; font-size: .875rem; line-height: 1.5; }
+.shell[data-surface="tug"] .main, .shell[data-surface="chat"] .main { font-size: 1rem; }
+.shell .library-empty-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.shell .library-empty-actions > button { margin: 0; font-size: 14px; line-height: 20px; }
+.shell :is(button, summary, a, input, textarea, select):focus-visible { outline: 2px solid var(--hb-focus); outline-offset: 2px; }
+.shell :is(h1,h2,h3) { font-weight: 600; letter-spacing: -.025em; }
+.shell .main > .page { padding: 24px 32px; }
+.shell .main :is(.just-ask-title,.tasks-heading h1) { font-weight: 600; }
+.shell summary { list-style: none; }
+.shell summary::-webkit-details-marker { display: none; }
+.shell summary::marker { content: ''; }
+.shell .main .just-ask .ja-head-name { font: 600 24px/30px var(--f-display); }
+.shell .hbs .hbs-detail { min-width: 0; }
+@media (min-width: 721px) and (max-width: 900px) { .shell .main > .page { padding-inline: 24px; } }
+@media (max-width: 720px) {
+ .shell { flex-direction: column; }
+ html.hb-mac .shell > .sidebar, .shell > .sidebar { width: 100%; min-width: 0; flex: none; gap: 8px; padding: 12px 16px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+ html.hb-mac .shell > .sidebar { padding-top: 40px; }
+ .shell .sidebar .brand { display: flex; }
+ .shell .sidebar .sidebar-toggle, .shell .sidebar .command-launcher, .shell .sidebar-current { display: none; }
+ .shell .sidebar .sidebar-projects { display: flex; align-items: center; gap: 4px; width: 100%; padding: 0; overflow-x: auto; }
+ .shell .sidebar .sidebar-projects h2 { display: none; }
+ .shell .sidebar .sidebar-projects a { flex: none; padding: 4px 8px; }
+ .shell > .sidebar .nav { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); flex-wrap: nowrap; gap: 0; width: 100%; overflow: visible; }
+ .shell > .sidebar .nav button { width: 100%; min-width: 0; height: 48px; min-height: 48px; padding: 4px 0; display: flex; flex-direction: column; gap: 3px; justify-content: center; font-size: 11px; line-height: 16px; }
+ .shell .sidebar .nav-icon, .shell .sidebar .nav-icon svg { width: 16px; height: 16px; flex-basis: 16px; }
+ .shell .sidebar .nav button[aria-current="page"]::before { top: auto; left: calc(50% - 8px); bottom: 0; width: 16px; height: 2px; }
+ .shell .sidebar .nav-count { position: absolute; top: 2px; right: 4px; min-width: 14px; line-height: 14px; font-size: 10px; }
+ .shell .main > .page { padding: 12px 16px; }
+ html.hb-mac .shell .content { padding-top: 0; }
+}
+
+/* Beat the historical generic shell h1 rule at the owning component boundary. */
+.shell .main .tasks-heading h1 { font: 600 1.5rem/1.25 var(--f-display); }
+.shell .main .tug-setup .tug-step :is(h1,h2) { font: 600 24px/30px var(--f-display); }
+.shell .main .hs-dialog .hs-head h1 { font: 600 28px/35px var(--f-display); }
+.shell .hbs .hbs-list-title, .shell .hbs .hbs-page-title { font: 600 1.5rem/1.25 var(--f-display); letter-spacing: -.025em; }
+@media (max-width: 720px) {
+ .shell .main .tasks-heading h1 { font-size: 1.5rem; line-height: 1.25; }
+ .shell .main .just-ask .ja-head-name { font-size: 1.375rem; line-height: 1.2727; }
+ .shell .hbs .hbs-list-title, .shell .hbs .hbs-page-title { font-size: 1.4375rem; line-height: 1.25; }
+}
+
+/* Final measured contracts override the legacy .page and input cascade. */
+.shell .main > .page.tasks-page { max-width: 800px; margin-inline: auto; }
+.shell .tasks-page .tasks-group h2 { font: 600 12px/20px var(--f-body); }
+.shell .just-ask .task-composer > textarea { font: 400 14px/22px var(--f-body); }
+.shell .tasks-detail > .page.team-surface.team-unified { display: block; padding: 0; }
+.shell .team-unified .team-home-main { width: 100%; max-width: 736px; margin-inline: auto; padding: 0; min-height: 0; }
+.shell .team-composer .task-composer-controls > .team-compose-controls { margin: 0; padding: 0; gap: 2px; }
+.shell .team-composer .task-composer-controls .team-actions .team-text-button { min-height: 36px; height: 36px; padding: 0 8px; font-size: 12px; }
+.shell .team-composer .task-composer .task-composer-controls .team-folder-chip { width: auto; min-width: 145px; flex: 0 0 auto; }
+.shell .team-formatted-result p { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+ .shell .just-ask .task-composer > textarea { font-size: 16px; line-height: 24px; }
+ .shell .team-composer .task-composer-controls .team-actions .team-text-button { min-height: 44px; height: 44px; padding-inline: 6px; }
+}
+
+.shell .page.team-surface .team-composer.team-panel.is-featured { box-shadow: none; }
+@media (min-width: 721px) and (max-width: 900px) {
+ .shell .just-ask .ja-col, .shell .just-ask .ja-dock { padding-inline: 24px; }
+}
+
+.shell .tasks-heading-title { display: flex; align-items: baseline; gap: 12px; }
+.shell .tasks-total { font: 400 12px/20px var(--f-body); color: var(--ink-3); }
+.shell .tasks-page .tasks-dot.is-working { background: var(--ok); }
+.shell .tasks-page .tasks-empty h2 { display: block; text-align: center; }
+
+/* Traffic lights occupy the sidebar; the content header can use the top edge. */
+@media (min-width: 721px) { html.hb-mac .shell.shell-unified .content { padding-top: 0; } }
+@media (min-width: 721px) {
+ html.hb-mac .shell-unified .just-ask.just-ask-embedded { padding-top: 0; }
+ html.hb-mac:has(.shell-unified) .titlebar-drag { width: 200px; right: auto; }
+}
+/* Recent conversations under Tug (TEN-X Move 2). Quiet, one line each, no empty state. */
+.shell .sidebar .sidebar-recent { display: flex; flex-direction: column; gap: 1px; margin: 2px 0 6px; padding-left: 16px; }
+.shell .sidebar .sidebar-recent-label { font: 500 11px/16px var(--f-body); color: var(--muted); padding: 2px 8px; }
+.shell .sidebar .sidebar-recent ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.shell .sidebar .sidebar-recent ul.is-all { max-height: 320px; overflow-y: auto; }
+.shell .sidebar .sidebar-recent li { position: relative; display: flex; align-items: center; border-radius: 6px; }
+.shell .sidebar .sidebar-recent li:hover, .shell .sidebar .sidebar-recent li.is-open { background: var(--bg-soft); }
+.shell .sidebar .nav .sidebar-recent button { height: auto; min-height: 28px; padding: 4px 8px; gap: 0; font: 400 12px/18px var(--f-body); border-radius: 6px; background: none; box-shadow: none; }
+.shell .sidebar .nav .sidebar-recent .sidebar-recent-title { display: block; flex: 1; min-width: 0; width: 100%; text-align: left; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--ink-2); }
+.shell .sidebar .sidebar-recent li:hover .sidebar-recent-title, .shell .sidebar .sidebar-recent li.is-open .sidebar-recent-title { padding-right: 30px; color: var(--ink); }
+.shell .sidebar .nav .sidebar-recent .sidebar-recent-more { position: absolute; right: 0; top: 0; width: 28px; padding: 4px 0; justify-content: center; color: var(--muted); opacity: 0; }
+.shell .sidebar .sidebar-recent li:hover .sidebar-recent-more, .shell .sidebar .sidebar-recent li.is-open .sidebar-recent-more, .shell .sidebar .sidebar-recent .sidebar-recent-more:focus-visible { opacity: 1; }
+.shell .sidebar .sidebar-recent form { flex: 1; padding: 2px 4px; }
+.shell .sidebar .sidebar-recent input { width: 100%; font: 400 12px/18px var(--f-body); padding: 3px 6px; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--bg); color: var(--ink); }
+.shell .sidebar .sidebar-recent-menu { position: absolute; z-index: 20; top: 100%; right: 0; min-width: 180px; display: flex; flex-direction: column; padding: 4px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.shell .sidebar .sidebar-recent-menu p { margin: 4px 8px 6px; font: 400 12px/18px var(--f-body); white-space: normal; }
+.shell .sidebar .nav .sidebar-recent-menu button { justify-content: flex-start; text-align: left; }
+.shell .sidebar .nav .sidebar-recent-menu .sidebar-recent-danger { color: var(--error); }
+.shell .sidebar .nav .sidebar-recent .sidebar-recent-all { justify-content: flex-start; color: var(--muted); }
+@media (max-width: 720px) { .shell .sidebar .sidebar-recent { display: none; } }
+
+/* fable-app-deep-eval 17: the Tug composer is global and sits below the page, so a centered "Quiet Minute"
+   page (download, confirm) fills the page area, not the window, and its last button is never cut at the composer.
+   The scroll area also ends with room so the last row on Discover or Library clears the composer edge. */
+.shell-unified .main .window { min-height: 100%; }
+.shell-unified:is([data-surface="discover"], [data-surface="library"], [data-surface="my-models"]) .main::after { content: ""; display: block; flex: none; height: 24px; }
+
+/* Reserve room for activity before a task reports its first update. Expanded
+   controls use their own area above the composer, outside the page scrollport. */
+.shell-activity-header {
+  flex: 0 0 56px;
+  min-width: 0;
+  display: grid;
+  align-items: center;
+  padding-inline: 8px;
+}
+.shell-activity-details:empty { display: none; }
+.shell-activity-details {
+  flex: none;
+  padding: 8px;
+}

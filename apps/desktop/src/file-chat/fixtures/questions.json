@@ -1,0 +1,8 @@
+[
+  {"question":"When does the boat to Alder Island leave?", "file":"island-guide.pdf", "page":2, "contains":"09:15"},
+  {"question":"How many bicycles fit on the ferry?", "file":"island-guide.pdf", "page":2, "contains":"six"},
+  {"question":"How long do we keep the Indigo backup archives?", "file":"retention.md", "page":1, "contains":"45 days"},
+  {"question":"At what time does the nightly backup start?", "file":"retention.md", "page":1, "contains":"02:30"},
+  {"question":"Who organizes the Otter workshop volunteers?", "file":"volunteers.txt", "page":1, "contains":"Marin"},
+  {"question":"What is the budget for Amber Lantern?", "file":"project-notes.docx", "page":1, "contains":"48,000"}
+]

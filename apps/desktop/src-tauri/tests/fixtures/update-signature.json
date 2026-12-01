@@ -1,0 +1,5 @@
+{
+  "publicKey": "RWRoYXJkdGVzdIIsDQcXuowDQqitNLg96U9QorfkSbUIsTKkQ3Qxu73P",
+  "feed": "{\"version\":\"9.9.9\",\"platforms\":{\"darwin-aarch64\":{\"url\":\"https://example.invalid/update.tar.gz\",\"signature\":\"fixture\"}}}",
+  "signature": "untrusted comment: hardening test fixture\nRURoYXJkdGVzdC/+KSLo0am8PNMxTnfiANFb3ZDpc6nrwgPW4mElzrKL1bSVqFjQrbTG+kimVLBRf3tGtM95H3261448MGKcewE=\ntrusted comment: fixture only\nQzbS2nlKYyF1xQkmqAhKpE3ttvgfVIOG8n4rBawUFleHaFou5AGA9HRZQwHLi8++3d/OjxiGghp9WAnArBsJDw=="
+}
