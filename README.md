@@ -6,15 +6,21 @@ Find a model that fits your computer, verify its download, and chat with it on y
 
 If Tug helps you, star the repo.
 
-![A local Tug answer cites the file used to answer the question](docs/tug-local-citation.png)
+![Tug Community opens a PDF, answers from it offline, and cites page 1](docs/offline-pdf-desktop.gif)
 
-*Local file citation in the upstream Tug 0.2.121 desktop.*
+*Recorded from Tug Community on Linux with Qwen3 1.7B already downloaded. The app answered from a fictional PDF while disconnected.* [Watch the MP4](docs/offline-pdf-desktop.mp4)
 
 **Privacy.** Chats and attachments stay on your computer during local inference. [Privacy details](PRIVACY.md) · [Architecture and hosted services](ARCHITECTURE.md)
 
 ## Install
 
-Choose a Tug Community package in [Releases](https://github.com/barneywohl/tug/releases). Open the DMG on macOS, run the installer on Windows, or install the DEB on Debian and Ubuntu. Follow the release notes for supported architectures and any additional Linux formats. If there is no package for your platform, build from source below.
+Find the signed Tug product installers and Community source tags in [Releases](https://github.com/barneywohl/tug/releases). Open the DMG on macOS, run the installer on Windows, or install the DEB on Debian and Ubuntu. See each release for the exact source and supported architectures. To run a Community build, follow the source instructions below.
+
+For Linux x64, install the v0.2.123 Tug product AppImage and verify its published SHA-256. Start it afterward with `~/.local/bin/tug`.
+
+```sh
+stage=$(mktemp) && curl --proto '=https' -fL -o "$stage" 'https://github.com/barneywohl/tug/releases/download/v0.2.123/The.Hugging.Bay_0.2.123_amd64.AppImage' && printf '%s  %s\n' '8ec3ded1798b66f24bb6d62fabe3b9d67983a44cf570cc0c73956c274c6eff5a' "$stage" | sha256sum -c - && install -Dm755 "$stage" "$HOME/.local/bin/tug" && rm -- "$stage"
+```
 
 Open Discover to choose a compatible model, or import a GGUF through Library. Models download separately and carry their own terms.
 
