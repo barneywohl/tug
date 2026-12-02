@@ -23,3 +23,7 @@ run in your pull request.
 
 Contributions are made under the [Apache License 2.0](LICENSE). Preserve
 applicable copyright and attribution notices.
+
+See [maintainer operations](docs/MAINTAINING.md) for issue triage and
+the release checklist. Start with the [known limits](docs/KNOWN-LIMITS.md)
+when checking a platform report.

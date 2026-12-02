@@ -2,7 +2,7 @@
 
 Find a model that fits your computer, verify its download, and chat with it on your desktop. Tug Community brings local AI to macOS, Windows, and Linux. Use Discover to find a model or import a compatible GGUF from your own files.
 
-[Get Tug from Releases](https://github.com/barneywohl/tug/releases) · [Build from source](#build) · [Contribute](CONTRIBUTING.md)
+[Get Tug from Releases](https://github.com/barneywohl/tug/releases) · [Build from source](#build) · [Contribute](CONTRIBUTING.md) · [Known limits](docs/KNOWN-LIMITS.md)
 
 If Tug helps you, star the repo.
 
