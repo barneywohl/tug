@@ -2,12 +2,14 @@ import { useState } from "react";
 import { api } from "../lib/bridge";
 import { communityLinks, rememberStarAction } from "./engagement.mjs";
 
+declare const __TUG_COMMUNITY_LICENSE__: string;
+
 export const launchLinks = communityLinks({
   repo: import.meta.env.VITE_TUG_COMMUNITY_REPOSITORY,
   privacy: import.meta.env.VITE_TUG_COMMUNITY_PRIVACY_URL,
 });
 
-import licence from "../../../../LICENSE?raw";
+const licence = __TUG_COMMUNITY_LICENSE__;
 
 export function CommunityAbout() {
   const [showLicence, setShowLicence] = useState(false);

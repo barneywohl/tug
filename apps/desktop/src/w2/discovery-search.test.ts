@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { api, parseBrowserCatalog, parseBrowserPlan } from "../lib/bridge";
 import { QWEN3_1_7B as STARTER } from "../home/bundled-models";
-import { discoveryPurpose, filterDiscoveryPrograms, recommendedChatTarget, RECOMMENDED_CHAT_REPO, smallChatIntent } from "./discovery-search";
+import { chatCapable, defaultDiscoveryPrograms, discoveryPurpose, filterDiscoveryPrograms, groupDiscoveryPrograms, officialUpload, recommendedChatTarget, RECOMMENDED_CHAT_REPO, smallChatIntent, uploaderLine, uploaderOf } from "./discovery-search";
 const memory = 16 * 1024 ** 3;
 const model = (id: string, repo: string, sizeBytes: number, task = "text-generation") => parseBrowserCatalog({ rows: [{ id, repo, name: repo.split('/')[1], task, readiness: 'ready', sampleFiles: [{ path: 'model.gguf', format: 'gguf', sizeBytes }] }] }, null, memory).programs[0];
 afterEach(() => vi.restoreAllMocks());
@@ -48,4 +48,29 @@ it("chat lists exclude unsupported speech models while the full catalog keeps th
   const rows = [model('chat', 'Owner/Chat-Instruct-GGUF', 500_000_000), model('speech', 'Owner/Speech-Chat-GGUF', 500_000_000, 'automatic-speech-recognition')];
   expect(filterDiscoveryPrograms(rows, { chat: true, small: false, fits: false }).map(p => p.id)).toEqual(['chat']);
   expect(filterDiscoveryPrograms(rows, { chat: false, small: false, fits: false })).toHaveLength(2);
+});
+
+it("ranks the verified starter first and leaves oversized and unsupported copies out of the fitting shelf", () => {
+  const starter = model("starter", RECOMMENDED_CHAT_REPO, STARTER.sizeBytes);
+  const fit = model("fit", "Another/Small-Instruct-GGUF", 300_000_000);
+  const huge = model("huge", "Another/Large-Instruct-GGUF", 40_000_000_000);
+  const embedding = model("embed", "Another/Small-Embedding", 200_000_000, "feature-extraction");
+  expect(defaultDiscoveryPrograms([embedding, fit, huge, starter]).map(row => row.id)).toEqual(["starter", "fit"]);
+  expect(chatCapable({...fit, repo: "", name: "A-Chat-Instruct", task: ""})).toBe(true);
+  expect(chatCapable({...fit, repo: "", name: "", task: ""})).toBe(false);
+  expect(discoveryPurpose(fit)).toMatch(/Chat (candidate|support)/);
+});
+
+it("groups checked copies with an explicit uploader label and handles missing uploader data", () => {
+  const maker = {...model("maker", "google/gemma-chat-GGUF", 500_000_000), name: "Gemma Chat"};
+  const unchecked = {...model("copy", "Other/gemma-chat-GGUF", 500_000_000), name: "Gemma Chat"};
+  const checked = {...model("checked", "Mirror/gemma-chat-GGUF", 500_000_000), name: "Gemma Chat"};
+  const grouped = groupDiscoveryPrograms([unchecked, maker, checked], row => row.id === "checked");
+  expect(grouped).toEqual([{lead: checked, others: [maker, unchecked]}]);
+  expect(officialUpload(maker)).toBe(true);
+  expect(uploaderLine(maker)).toBe("Uploaded by google (official)");
+  expect(uploaderLine(unchecked)).toBe("Uploaded by Other");
+  expect(uploaderOf({repo: "", owner: "fallback"})).toBe("fallback");
+  expect(uploaderOf({repo: "", owner: ""})).toBe("");
+  expect(officialUpload({repo: "", owner: "ab"})).toBe(false);
 });

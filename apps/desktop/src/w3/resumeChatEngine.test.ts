@@ -83,3 +83,25 @@ it("rejects stale engine events and selections while awaiting a placement policy
     expect(load).not.toHaveBeenCalled();
   }
 });
+
+it("falls back to normal loading after a native status failure", async () => {
+  const restoreReady = vi.fn();
+  const load = vi.fn();
+  await resumeChatEngine({
+    readStatus: async () => { throw new Error("native status unavailable"); },
+    currentModel: () => model, isCurrent: () => true, restoreReady, load,
+  });
+  expect(load).toHaveBeenCalledExactlyOnceWith(model);
+  expect(restoreReady).not.toHaveBeenCalled();
+});
+
+it("ignores the ready snapshot with no active model and restores when placement allows it", async () => {
+  const restoreReady = vi.fn();
+  const load = vi.fn();
+  const options = {readStatus: async () => ready, isCurrent: () => true, restoreReady, load};
+  await resumeChatEngine({...options, currentModel: () => null});
+  expect(restoreReady).not.toHaveBeenCalled();
+  await resumeChatEngine({...options, currentModel: () => model, shouldReload: async () => false});
+  expect(restoreReady).toHaveBeenCalledExactlyOnceWith({id: "m", name: "Loaded model"}, "gpu", true);
+  expect(load).not.toHaveBeenCalled();
+});

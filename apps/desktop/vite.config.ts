@@ -1,4 +1,5 @@
 import { defineConfig } from "vitest/config";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 
@@ -16,6 +17,7 @@ export default defineConfig({
     },
   }],
   define: {
+    __TUG_COMMUNITY_LICENSE__: JSON.stringify(readFileSync(new URL("../../LICENSE", import.meta.url), "utf8")),
     __HB_REVIEW_HOOKS__: false,
     __HB_EGRESS_GATE__: false,
     __HB_EGRESS_GATE_TAG__: JSON.stringify("community"),
