@@ -335,9 +335,16 @@ fn finish_nonthinking_prompt(prompt: &mut String, architecture: &str, messages: 
 
 /// The cached, forced or freshly measured backend for this model on this machine.
 /// Returns the choice and whether the CPU was chosen because it measured faster.
-fn measured_choice(backend: &LlamaBackend, file: &std::fs::File, threads: i32, cancel: &AtomicBool) -> (super::backend_choice::Choice, bool) {
+fn measured_choice(backend: &LlamaBackend, file: &std::fs::File, verified_sha256: &str, threads: i32, cancel: &AtomicBool) -> (super::backend_choice::Choice, bool) {
     use super::backend_choice::{self as bc, Choice, Decision};
     let force = bc::forced(std::env::var("HB_BACKEND").ok().as_deref());
+    if cfg!(target_os = "windows") && force.is_none() {
+        let (adapter, _) = crate::default_model_hardware::cached_gpu();
+        if bc::prefer_cpu_for_uhd_630(adapter.as_deref(), verified_sha256) {
+            // Avoid loading the model twice just to remeasure the qualified GPU.
+            return (Choice::Cpu, false);
+        }
+    }
     let bytes = file.metadata().map(|m| m.len()).unwrap_or(0);
     let key = bc::cache_key(&bc::machine_fingerprint(), bytes);
     match bc::decide(bc::cache_dir(), &key, force) {
@@ -479,7 +486,7 @@ impl Engine for LlamaEngine {
         let cluster_active = false;
         let mut cpu_faster = false;
         if gpu_expected && !cfg!(target_os = "macos") && !cluster_active {
-            let (choice, measured_faster) = measured_choice(backend, &file, Self::threads(), cancel);
+            let (choice, measured_faster) = measured_choice(backend, &file, &actual, Self::threads(), cancel);
             if choice == super::backend_choice::Choice::Cpu {
                 // A deliberate, measured CPU choice is not the L-W3-25 fallback.
                 gpu_expected = false;
@@ -763,6 +770,7 @@ impl Engine for LlamaEngine {
 
         let mut produced: u32 = 0;
         let mut first_token_ms: Option<u64> = None;
+        let mut speed_sample: Option<(Instant, u32)> = None;
         // Byte accumulator so a multi-byte character split across tokens is
         // never emitted as a broken piece.
         let mut pending: Vec<u8> = Vec::new();
@@ -839,6 +847,18 @@ impl Engine for LlamaEngine {
             // Count the real sampled token even when its text ends the reply.
             // StopBuffer may emit a visible prefix before finding the marker.
             produced += 1;
+            if cfg!(target_os = "windows") && first_token_ms.is_some() && !stops.stopped {
+                let (started, count) = *speed_sample.get_or_insert_with(|| (Instant::now(), produced));
+                let elapsed = started.elapsed();
+                if elapsed >= std::time::Duration::from_secs(1) && produced > count {
+                    sink.emit(EngineEvent::GenerationSpeed {
+                        chat_id: req.chat_id.clone(),
+                        message_id: req.message_id.clone(),
+                        tokens_per_sec: f64::from(produced - count) / elapsed.as_secs_f64(),
+                    });
+                    speed_sample = Some((Instant::now(), produced));
+                }
+            }
             if stops.stopped { break; }
             if stop.load(Ordering::Relaxed) {
                 return Ok(GenerateOutcome::Stopped { tokens: produced });

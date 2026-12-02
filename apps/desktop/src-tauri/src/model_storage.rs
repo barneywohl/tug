@@ -197,7 +197,8 @@ fn snapshot(state: &AppState) -> Result<MyModelsView, String> {
 }
 
 fn home_dir() -> Option<PathBuf> {
-    std::env::var_os("HOME").map(PathBuf::from).filter(|p| p.is_dir())
+    let variable = if cfg!(windows) { "USERPROFILE" } else { "HOME" };
+    std::env::var_os(variable).map(PathBuf::from).filter(|p| p.is_dir())
 }
 
 pub fn external_roots() -> Vec<ExternalRoot> {
@@ -231,7 +232,7 @@ fn external_roots_at(home: Option<&Path>, ollama_models: Option<&std::ffi::OsStr
     roots
 }
 
-fn ollama_blob_hash(name: &str) -> Option<String> {
+pub(crate) fn ollama_blob_hash(name: &str) -> Option<String> {
     let lower = name.to_ascii_lowercase();
     let hex = lower.strip_prefix("sha256-")?;
     if hex.len() == 64 && hex.chars().all(|c| c.is_ascii_hexdigit()) {
@@ -457,14 +458,41 @@ fn link_into_models_dir(source: &Path, dest: &Path) -> Result<(), String> {
     Err("Could not link the file into your models folder. Move or copy it yourself.".into())
 }
 
-/// One-minute path: GGUF files already in LM Studio's folders, to offer on the first screen.
-/// Read-only, no hashing, and it does not need the My models switch.
+/// Scan existing local model folders without contacting either provider.
 #[tauri::command]
 pub async fn one_minute_found_files(state: State<'_, AppState>) -> Result<Vec<ExternalCandidate>, String> {
     if !crate::engine::apple::one_minute_enabled() { return Ok(Vec::new()); }
-    let roots: Vec<ExternalRoot> = external_roots().into_iter().filter(|r| r.label.starts_with("LM Studio")).collect();
-    let models = snapshot(&state).map(|v| v.models).unwrap_or_default();
-    tokio::task::spawn_blocking(move || scan_external(&roots, &models)).await.map_err(|e| e.to_string())
+    let models = state.store.load_library().map_err(|e| e.to_string())?.models;
+    tokio::task::spawn_blocking(move || {
+        let mut candidates = scan_external(&external_roots(), &[]);
+        candidates.retain(|candidate| !models.iter().any(|row| row.path == candidate.path)
+            && is_gguf_file(Path::new(&candidate.path)));
+        Ok(candidates)
+    }).await.map_err(|e| e.to_string())?
+}
+
+pub(crate) fn is_gguf_file(path: &Path) -> bool {
+    use std::io::Read;
+    let mut magic = [0_u8; 4];
+    fs::File::open(path).and_then(|mut file| file.read_exact(&mut magic)).is_ok() && &magic == b"GGUF"
+}
+
+/// Re-enumerate the external folders at consent time. Ollama's blob name
+/// supplies an expected digest. For LM Studio we record the observed digest
+/// and use it for subsequent loads, without claiming publisher verification.
+pub(crate) fn verify_external_file(path: &Path, roots: &[ExternalRoot]) -> Result<String, String> {
+    let candidates = scan_external(roots, &[]);
+    let candidate = candidates.iter()
+        .find(|candidate| Path::new(&candidate.path) == path)
+        .ok_or("This model is no longer in a local model folder.")?;
+    let mut file = crate::paths::open_owned(path, false, false).map_err(|_| "Could not read the local model.")?;
+    crate::engine::model_format::validate_chat_handle(&file)?;
+    let (hash, _) = crate::verify::cached_sha256_handle(&mut file, None, None, false, |_, _| {}, || false)
+        .map_err(|_| "Could not verify the local model.")?;
+    if candidate.sha256.as_ref().is_some_and(|expected| expected != &hash) {
+        return Err("The local model’s fingerprint does not match its Ollama blob name.".into());
+    }
+    Ok(hash)
 }
 
 #[tauri::command]
@@ -672,6 +700,45 @@ mod tests {
         assert!(space.total_bytes > 0);
         assert!(space.free_bytes > 0 && space.free_bytes <= space.total_bytes);
         assert!(fs::metadata(t.path().join("missing.gguf")).is_err());
+    }
+
+    #[test]
+    fn external_import_checks_blob_hash_and_requires_gguf_without_changing_bytes() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = ExternalRoot { label: "Fixture".into(), path: dir.path().to_string_lossy().into(), exists: true };
+        let lm = dir.path().join("example.gguf");
+        let original = crate::engine::model_format::tests::architecture_fixture("qwen2");
+        fs::write(&lm, &original).unwrap();
+        let hash = verify_external_file(&lm, std::slice::from_ref(&root)).unwrap();
+        let ollama = dir.path().join(format!("sha256-{hash}"));
+        fs::write(&ollama, &original).unwrap();
+        assert_eq!(verify_external_file(&ollama, std::slice::from_ref(&root)).unwrap(), hash);
+        assert_eq!(fs::read(&lm).unwrap(), original);
+        assert_eq!(fs::read(&ollama).unwrap(), original);
+        fs::write(&ollama, crate::engine::model_format::tests::architecture_fixture("qwen3")).unwrap();
+        assert!(verify_external_file(&ollama, std::slice::from_ref(&root)).unwrap_err().contains("does not match"));
+        fs::write(&lm, b"Not a GGUF").unwrap();
+        assert_eq!(verify_external_file(&lm, &[root]).unwrap_err(), crate::engine::model_format::INVALID);
+    }
+
+    #[test]
+    fn external_import_and_library_reject_an_unsupported_extensionless_chat_blob() {
+        let dir = tempfile::tempdir().unwrap();
+        let root = ExternalRoot { label: "Ollama".into(), path: dir.path().to_string_lossy().into(), exists: true };
+        for (architecture, allowed) in [("qwen2", true), ("t5", false)] {
+            let source = dir.path().join("fixture");
+            fs::write(&source, crate::engine::model_format::tests::architecture_fixture(architecture)).unwrap();
+            let (hash, _) = crate::verify::sha256_file(&source, |_, _| {}).unwrap();
+            let blob = dir.path().join(format!("sha256-{hash}"));
+            fs::rename(&source, &blob).unwrap();
+            let verified = verify_external_file(&blob, std::slice::from_ref(&root));
+            assert_eq!(crate::engine::selection::chat_candidate(dir.path(), "fixture", &blob), allowed);
+            if allowed {
+                assert_eq!(verified.unwrap(), hash);
+            } else {
+                assert!(verified.unwrap_err().contains("cannot chat"));
+            }
+        }
     }
 
     #[test]

@@ -395,6 +395,8 @@ function reduceEngine(s: ChatState, e: EngineEvent, now: number): ChatState {
       return { ...s, engine: { kind: "loadFailed", modelId: e.modelId, modelName: name, reason: e.reason }, gen: null };
     }
 
+    case "generationSpeed":
+      return s;
     case "token": {
       if (s.guardNote) s = { ...s, guardNote: null };
       if (!s.gen || s.gen.messageId !== e.messageId || !s.chat) return s;

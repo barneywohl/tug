@@ -1238,39 +1238,50 @@ pub async fn library_get(state: State<'_, AppState>) -> Result<LibraryView, Stri
 #[tauri::command]
 pub async fn library_import_file(state: State<'_, AppState>, path: String, name: Option<String>) -> Result<LibraryView, String> {
     let _files = state.models_gate.try_lock().map_err(|_| "Wait for the storage operation to finish.")?;
-    let p = std::path::Path::new(&path);
+    let p = Path::new(&path);
     if !p.is_file() {
         return Err("not a file".into());
     }
     let hash_path = p.to_path_buf();
-    let sha256 = tokio::task::spawn_blocking(move || crate::verify::sha256_file(&hash_path, |_, _| {}).ok().map(|(h, _)| h))
-        .await
-        .map_err(|e| e.to_string())?;
-    let display = name.unwrap_or_else(|| {
-        p.file_stem()
-            .map(|s| s.to_string_lossy().to_string())
-            .unwrap_or_else(|| "Model".into())
-    });
+    let sha256 = tokio::task::spawn_blocking(move || crate::verify::sha256_file(&hash_path, |_, _| {}).ok().map(|(hash, _)| hash))
+        .await.map_err(|e| e.to_string())?;
+    let (_, library) = add_imported_model(&state, p, name, sha256)?;
+    Ok(view_of(&state.store, library))
+}
+
+#[tauri::command]
+pub async fn library_import_external(state: State<'_, AppState>, path: String, name: String) -> Result<String, String> {
+    let _files = state.models_gate.try_lock().map_err(|_| "Wait for the storage operation to finish.")?;
+    let hash_path = PathBuf::from(&path);
+    let library = state.store.load_library().map_err(err)?;
+    let (hash, duplicate) = tokio::task::spawn_blocking(move || {
+        let hash = crate::model_storage::verify_external_file(&hash_path, &crate::model_storage::external_roots())?;
+        let duplicate = library.models.into_iter().find(|row|
+            row.sha256.as_ref() == Some(&hash)
+                && !row.scan_flagged && row.import_check.as_deref() != Some("mismatched")
+                && (Path::new(&row.path) == hash_path || crate::verify::sha256_file(Path::new(&row.path), |_, _| {})
+                    .ok().is_some_and(|(actual, _)| actual == hash))
+        );
+        Ok::<_, String>((hash, duplicate.map(|row| row.id)))
+    }).await.map_err(|e| e.to_string())??;
+    if let Some(id) = duplicate { return Ok(id); }
+    let (id, _) = add_imported_model(&state, Path::new(&path), Some(name), Some(hash))?;
+    Ok(id)
+}
+
+fn add_imported_model(state: &AppState, path: &Path, name: Option<String>, sha256: Option<String>) -> Result<(String, Library), String> {
+    let display = crate::diagnostics::redact_tug_text(&name.unwrap_or_else(|| {
+        path.file_stem().map(|stem| stem.to_string_lossy().into_owned()).unwrap_or_else(|| "Model".into())
+    }));
     let id = new_id();
     let row = ModelRow {
-        id: id.clone(),
-        name: display.clone(),
-        path: path.clone(),
-        added_at: now_iso(),
-        checked: false,
-        app_managed: false,
-        purpose: String::new(),
-        license_label: None,
-        scan_flagged: false,
-        sha256: sha256.clone(),
-        expected_sha256: sha256,
-        import_check: None,
+        id: id.clone(), name: display.clone(), path: path.to_string_lossy().into_owned(), added_at: now_iso(),
+        checked: false, app_managed: false, purpose: String::new(), license_label: None,
+        scan_flagged: false, sha256: sha256.clone(), expected_sha256: sha256, import_check: None,
     };
-    let lib = state.store.add_model(row).map_err(err)?;
-    // ONE download record: the unwatched row lives in `downloads.json` with
-    // every other job (no bytes fetched, no rail, `managed: false`).
-    state.downloads.add_unwatched(&display, p, Some(id));
-    Ok(view_of(&state.store, lib))
+    let library = state.store.add_model(row).map_err(err)?;
+    state.downloads.add_unwatched(&display, path, Some(id.clone()));
+    Ok((id, library))
 }
 
 #[tauri::command]

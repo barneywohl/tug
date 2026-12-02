@@ -161,7 +161,7 @@ fn inspect(file: &File) -> Result<Option<String>, String> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     fn fixture() -> Vec<u8> {
         let mut b = b"GGUF".to_vec(); b.extend(3u32.to_le_bytes());
@@ -198,7 +198,7 @@ mod tests {
         }
     }
 
-    fn architecture_fixture(architecture: &str) -> Vec<u8> {
+    pub(crate) fn architecture_fixture(architecture: &str) -> Vec<u8> {
         let mut b = fixture();
         b[16..24].copy_from_slice(&1u64.to_le_bytes());
         let mut kv = (20u64).to_le_bytes().to_vec();

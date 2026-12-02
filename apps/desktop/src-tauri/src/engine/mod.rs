@@ -93,6 +93,9 @@ pub enum EngineEvent {
     /// A real token. The FIRST one is the only proof of life the UI may use.
     #[serde(rename_all = "camelCase")]
     Token { chat_id: String, message_id: String, text: String },
+    /// Rate from a window of sampled tokens. Does not contribute to reply text.
+    #[serde(rename_all = "camelCase")]
+    GenerationSpeed { chat_id: String, message_id: String, tokens_per_sec: f64 },
     /// Emitted ONLY after the thread was flushed to disk (persist-before-complete).
     #[serde(rename_all = "camelCase")]
     Complete {

@@ -680,6 +680,7 @@ pub fn run() {
             // W4
             commands::library_get,
             commands::library_import_file,
+            commands::library_import_external,
             commands::library_rename,
             commands::library_delete,
             commands::library_put_back,

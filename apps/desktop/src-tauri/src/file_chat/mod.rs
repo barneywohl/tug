@@ -95,6 +95,9 @@ pub struct Summary {
     pub size_bytes: u64,
     pub token_estimate: usize,
     pub image: bool,
+    /// External review 2026-11-28: the file's SHA-256 (computed at import) so a run receipt can list it.
+    #[serde(default)]
+    pub sha256: String,
 }
 #[derive(Debug, Default, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -252,6 +255,7 @@ pub fn view(index: &Index, warnings: Vec<String>) -> View {
                 size_bytes: d.size_bytes,
                 token_estimate: document_tokens(d),
                 image: d.image_base64.is_some(),
+                sha256: d.sha256.clone(),
             })
             .collect(),
         warnings,

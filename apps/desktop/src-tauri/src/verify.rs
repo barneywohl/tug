@@ -57,6 +57,9 @@ pub fn sha256_file_cancellable<F: FnMut(u64, u64), C: FnMut() -> bool>(path: &Pa
 pub fn sha256_handle<F: FnMut(u64, u64), C: FnMut() -> bool>(f: &mut File, mut progress: F, mut cancelled: C) -> io::Result<(String, u64)> {
     f.rewind()?;
     let total = f.metadata()?.len();
+    #[cfg(windows)]
+    let mut hasher = WindowsSha256::new()?;
+    #[cfg(not(windows))]
     let mut hasher = Sha256::new();
     let mut buf = vec![0u8; 1 << 20];
     let mut done: u64 = 0;
@@ -66,12 +69,61 @@ pub fn sha256_handle<F: FnMut(u64, u64), C: FnMut() -> bool>(f: &mut File, mut p
         if n == 0 {
             break;
         }
+        #[cfg(windows)]
+        hasher.update(&buf[..n])?;
+        #[cfg(not(windows))]
         hasher.update(&buf[..n]);
         done += n as u64;
         progress(done, total);
     }
     f.rewind()?;
-    Ok((hex::encode(hasher.finalize()), done))
+    #[cfg(windows)]
+    let hash = hasher.finish()?;
+    #[cfg(not(windows))]
+    let hash = hasher.finalize();
+    Ok((hex::encode(hash), done))
+}
+
+#[cfg(windows)]
+struct WindowsSha256(windows_sys::Win32::Security::Cryptography::BCRYPT_HASH_HANDLE);
+
+#[cfg(windows)]
+impl WindowsSha256 {
+    fn new() -> io::Result<Self> {
+        use std::ptr::null_mut;
+        use windows_sys::Win32::Security::Cryptography::{BCryptCreateHash, BCRYPT_SHA256_ALG_HANDLE};
+        let mut handle = null_mut();
+        let status = unsafe {
+            BCryptCreateHash(BCRYPT_SHA256_ALG_HANDLE, &mut handle, null_mut(), 0, null_mut(), 0, 0)
+        };
+        Self::check(status)?;
+        Ok(Self(handle))
+    }
+
+    fn update(&mut self, bytes: &[u8]) -> io::Result<()> {
+        use windows_sys::Win32::Security::Cryptography::BCryptHashData;
+        let len = u32::try_from(bytes.len()).map_err(io::Error::other)?;
+        Self::check(unsafe { BCryptHashData(self.0, bytes.as_ptr(), len, 0) })
+    }
+
+    fn finish(self) -> io::Result<[u8; 32]> {
+        use windows_sys::Win32::Security::Cryptography::BCryptFinishHash;
+        let mut digest = [0u8; 32];
+        Self::check(unsafe { BCryptFinishHash(self.0, digest.as_mut_ptr(), digest.len() as u32, 0) })?;
+        Ok(digest)
+    }
+
+    fn check(status: i32) -> io::Result<()> {
+        if status >= 0 { Ok(()) } else { Err(io::Error::other(format!("Windows SHA-256 failed ({status:#x})"))) }
+    }
+}
+
+#[cfg(windows)]
+impl Drop for WindowsSha256 {
+    fn drop(&mut self) {
+        use windows_sys::Win32::Security::Cryptography::BCryptDestroyHash;
+        unsafe { BCryptDestroyHash(self.0); }
+    }
 }
 
 /// Run the check for `path` against `expected` (a published SHA-256).
@@ -179,6 +231,18 @@ mod tests {
         assert_eq!(r.actual_sha256.as_deref(), Some(ABC));
         assert_eq!(r.bytes_hashed, 3);
         assert!(ticks >= 1, "progress must fire from the real hash loop");
+    }
+
+    #[test]
+    fn streaming_digest_matches_across_chunks_and_preserves_progress_and_rewind() {
+        let bytes = vec![0x5a; (2 << 20) + 13];
+        let (_d, p) = tmp_with(&bytes);
+        let mut file = File::open(&p).unwrap();
+        let mut ticks = Vec::new();
+        let (hash, read) = sha256_handle(&mut file, |done, _| ticks.push(done), || false).unwrap();
+        assert_eq!(hash, hex::encode(Sha256::digest(&bytes)));
+        assert_eq!(ticks, vec![1 << 20, 2 << 20, read]);
+        assert_eq!(file.stream_position().unwrap(), 0);
     }
 
     #[test]

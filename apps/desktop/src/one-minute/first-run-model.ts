@@ -1,7 +1,7 @@
 import { modelCapability } from "../home/model-capability";
 import { memoryGb, PHI4_MINI, GEMMA4_E4B, QWEN3_0_6B, QWEN3_1_7B, QWEN35_4B, QWEN35_9B, SIXTEEN_GB_CLASS_MIN, type BundledModel } from "../home/bundled-models";
 
-export type FirstModelPlatform = { osFamily?: string; arch?: string; accelerator?: string; gemma4Supported?: boolean; loadedModelId?: string };
+export type FirstModelPlatform = { osFamily?: string; arch?: string; accelerator?: string; gpuName?: string | null; gemma4Supported?: boolean; loadedModelId?: string };
 export const GiB = 1024 ** 3;
 /** First download selection is opt-in with VITE_HB_TUG_ONE_FIRST_DOWNLOAD. */
 export const oneFirstDownload = (): boolean => import.meta.env.VITE_HB_TUG_ONE_FIRST_DOWNLOAD === "1";
@@ -27,6 +27,13 @@ export function firstRunModelFor(memoryBytes: number, availableMemoryBytes?: num
       return qualified(QWEN35_4B) ? QWEN35_4B : null;
     }
     if (isX86(platform) && /^(windows|linux)$/.test(platform.osFamily ?? "") && /^(cpu|cuda|vulkan)$/.test(platform.accelerator ?? "")) {
+      // Offer the smaller file for first chat on the measured UHD 630 path.
+      // It covers starter play and short questions within its own RAM gate.
+      if (platform.osFamily === "windows" && gb < 21 && platform.accelerator !== "cuda"
+          && /^intel\(r\) uhd graphics 630$/i.test(platform.gpuName?.trim() ?? "")) {
+        const small = modelCapability(QWEN3_1_7B);
+        return small?.brickBreaker && free >= small.minAvailableGiB * GiB ? QWEN3_1_7B : null;
+      }
       // A small GPU gets no speculative extra RAM credit. These are CPU-resident
       // admission gates; the native loader still checks its exact GPU run plan.
       const picks = [QWEN35_9B, ...(platform.gemma4Supported === true ? [GEMMA4_E4B] : []), QWEN35_4B, PHI4_MINI, QWEN3_1_7B];

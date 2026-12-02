@@ -121,6 +121,7 @@ export type EngineEvent =
   | { type: "notAvailable"; modelId: string; reason: string }
   | { type: "loadFailed"; modelId: string; reason: string; oom: boolean }
   | { type: "token"; chatId: string; messageId: string; text: string }
+  | { type: "generationSpeed"; chatId: string; messageId: string; tokensPerSec: number }
   | { type: "complete"; finalText?: string; lengthLimited?: boolean; chatId: string; messageId: string; persisted: boolean; tokens: number; firstTokenMs: number | null; historyComplete: boolean; contextFillPct?: number | null; /** Speed profile only: measured answer speed, tokens per second. */ tokensPerSec?: number }
   | { type: "stopped"; chatId: string; messageId: string; persisted: boolean; /** The device guard stopped the answer to keep the computer responsive (plain words). */ guardReason?: string }
   | { type: "crashed"; modelId: string; reason: string; oom: boolean }

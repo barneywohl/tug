@@ -69,6 +69,16 @@ pub fn forced(value: Option<&str>) -> Option<Choice> {
     }
 }
 
+/// HP Windows qualification covers these exact first-run GGUFs on UHD 630.
+pub fn prefer_cpu_for_uhd_630(adapter: Option<&str>, verified_sha256: &str) -> bool {
+    adapter.is_some_and(|name| name.trim().eq_ignore_ascii_case("Intel(R) UHD Graphics 630"))
+        && matches!(
+            verified_sha256,
+            "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4"
+                | "e0801cbda7e2f3fd00bea4d73b53b422b14b13aa130e778f6414b6b641920b7e"
+        )
+}
+
 /// Model size class: one decision covers models of similar size.
 pub fn size_class(bytes: u64) -> &'static str {
     const GIB: u64 = 1024 * 1024 * 1024;
@@ -189,6 +199,18 @@ mod tests {
     use super::*;
 
     fn b(prefill_ms: f64, decode_ms: f64) -> Bench { Bench { prefill_ms, decode_ms } }
+
+    #[test]
+    fn prequalified_cpu_path_requires_the_adapter_and_exact_weights() {
+        const FOUR_B: &str = "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4";
+        const SMALL: &str = "e0801cbda7e2f3fd00bea4d73b53b422b14b13aa130e778f6414b6b641920b7e";
+        let uhd = Some("Intel(R) UHD Graphics 630");
+        assert!(prefer_cpu_for_uhd_630(uhd, FOUR_B));
+        assert!(prefer_cpu_for_uhd_630(uhd, SMALL));
+        assert!(!prefer_cpu_for_uhd_630(uhd, "unqualified"));
+        assert!(!prefer_cpu_for_uhd_630(Some("Intel(R) Iris(R) Xe Graphics"), FOUR_B));
+        assert!(!prefer_cpu_for_uhd_630(None, FOUR_B));
+    }
 
     #[test]
     fn weak_igpu_numbers_choose_cpu() {

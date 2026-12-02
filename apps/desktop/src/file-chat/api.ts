@@ -3,7 +3,7 @@ import { listen } from "@tauri-apps/api/event";
 import { isTauri } from "../lib/tauri";
 import type { MeasuredModel } from "../lib/api";
 export type Citation = { number: number; documentId: string; name: string; location: string; page: number; start: number; end: number; quote: string; sourceSha: string; usedSections?: number; totalSections?: number };
-export type FileSummary = { id: string; name: string; kind: string; pages: number; sizeBytes?: number; tokenEstimate?: number; image?: boolean };
+export type FileSummary = { id: string; name: string; kind: string; pages: number; sizeBytes?: number; tokenEstimate?: number; image?: boolean; /** SHA-256 computed at import (run receipts). */ sha256?: string };
 export type FileView = { documents: FileSummary[]; warnings: string[] };
 export type FileBudget = { capacity: number; reserved: number; draftTokens: number; historyTokens: number; attachmentTokens: number; availableTokens: number; strategy: string };
 export type FileBytes = { name: string; bytes: Uint8Array };

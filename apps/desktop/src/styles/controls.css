@@ -60,10 +60,8 @@
 .local-memory-recovery .actions > :is(button, a) { margin-block: 0; }
 .local-memory-recovery .actions { gap: 12px; padding: 4px; }
 
-/* Windows uses its variable UI fonts and native text rasterization. */
+/* Windows keeps native code fonts and text rasterization. */
 :root.hb-win {
-  --f-body: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
-  --f-display: "Segoe UI Variable Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
   --f-mono: "Cascadia Mono", "Cascadia Code", Consolas, "JetBrains Mono", ui-monospace, monospace;
 }
 html.hb-win body { -webkit-font-smoothing: auto; }

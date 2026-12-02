@@ -55,10 +55,20 @@ pub fn registration(data: &Path, id: &str) -> Result<Option<Registration>, Strin
     Ok(rows.into_iter().find(|r| r.artifact_id == id))
 }
 
+fn gguf_path(path: &Path) -> bool {
+    path.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case("gguf"))
+        || (path.file_name().and_then(|name| name.to_str()).and_then(crate::model_storage::ollama_blob_hash).is_some()
+            && crate::model_storage::is_gguf_file(path))
+}
+
 /// Navigation evidence only. Full closure/runtime verification still happens
 /// on load; an arbitrary downloaded safetensors file is not an MLX snapshot.
 pub fn chat_candidate(data: &Path, id: &str, path: &Path) -> bool {
-    if path.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case("gguf")) {
+    if gguf_path(path) {
+        if path.extension().is_none() {
+            return crate::paths::open_owned(path, false, false)
+                .is_ok_and(|file| super::model_format::validate_chat_handle(&file).is_ok());
+        }
         return !super::model_format::unavailable_for_chat(path);
     }
     registration(data, id).ok().flatten()
@@ -231,7 +241,7 @@ impl Engine for SelectingEngine {
         }
         // An explicit GGUF selection remains llama.cpp, even with MLX enabled
         // or a damaged MLX registry. Never substitute another representation.
-        if Path::new(&req.path).extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case("gguf")) {
+        if gguf_path(Path::new(&req.path)) {
             return self.fallback.load(req, sink, cancel);
         }
         let choose = || -> Result<Option<(MlxInstall, Registration)>, String> {
