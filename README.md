@@ -10,7 +10,7 @@ If Tug helps you, star the repo.
 
 *Local file citation in the upstream Tug 0.2.121 desktop.*
 
-**Privacy.** Chats and attachments stay on your computer during local inference. [Privacy details](PRIVACY.md)
+**Privacy.** Chats and attachments stay on your computer during local inference. [Privacy details](PRIVACY.md) · [Architecture and hosted services](ARCHITECTURE.md)
 
 ## Install
 

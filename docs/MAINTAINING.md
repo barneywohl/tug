@@ -30,6 +30,28 @@ from the Community tag. Verify the attached bytes and source references
 from the public release after publishing. Keep tags immutable and use a
 new patch release to correct a published package.
 
+### Packaging and permissions
+
+Use the [pinned tools and prerequisites](../README.md#build). Start from the
+exact tagged checkout and record the source and artifact hashes. Verify
+the expected app identifier, version, Tauri capability files and installer
+identity against that checkout. The Community desktop identifier is
+`xyz.huggingbay.tug-community`. Use a disposable profile to test launch,
+local save and any permission-sensitive change.
+
+For a signed macOS package, check the actual app signature and entitlements
+against the tagged build configuration. The Community configuration enables
+the hardened runtime. Keep the authorization for any entitlement change
+with the change review. For Windows and Linux, check the platform-specific
+Tauri configuration, package contents and a fresh launch.
+
+Automatic update checks are off by default for Community builds. A builder
+can set `TUG_UPDATE_FEED` to a clean HTTPS URL ending in `/latest.json`.
+Use the matching update verification key for that distribution and keep
+signing credentials outside the repository and public build logs. Exercise
+the deployed feed with a clean test install before announcing updates.
+Review [third-party licensing](../LICENSES.md) before publishing installers.
+
 ## Weekly adoption
 
 Once a week, record the date, latest public tag and public GitHub star count

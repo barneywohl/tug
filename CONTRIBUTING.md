@@ -24,6 +24,9 @@ run in your pull request.
 Contributions are made under the [Apache License 2.0](LICENSE). Preserve
 applicable copyright and attribution notices.
 
+Use `git commit -s` to sign off your own contribution under the
+[Developer Certificate of Origin 1.1](https://developercertificate.org/).
+
 See [maintainer operations](docs/MAINTAINING.md) for issue triage and
 the release checklist. Start with the [known limits](docs/KNOWN-LIMITS.md)
 when checking a platform report.
