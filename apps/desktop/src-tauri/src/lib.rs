@@ -594,6 +594,7 @@ pub fn run() {
             open_file::opened_file_pick,
             open_file::opened_file_info,
             open_file::opened_file_check,
+            open_file::opened_file_check_local,
             open_file::opened_file_lookup,
             open_file::opened_file_cancel,
             open_file::opened_file_import,

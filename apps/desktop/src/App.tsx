@@ -4,12 +4,14 @@ import { getLaunchContext } from "./lib/tauri";
 import { useHashRoute } from "./lib/router";
 import { useDailyUpdateCheck } from "./lib/dailyUpdateCheck";
 import { deferredPage } from "./lib/deferred-page";
+import { openedFilesApi } from "./lib/open-file";
 
 const ChatLibrary = deferredPage(async () => ({ default: (await import("./w3w4/Surfaces")).W3W4Surface })).Page;
 const Discover = deferredPage(async () => ({ default: (await import("./w2/DiscoverSurface")).DiscoverSurface })).Page;
 const Downloads = deferredPage(async () => ({ default: (await import("./w2/DownloadsSurface")).DownloadsSurface })).Page;
 const About = deferredPage(async () => ({ default: (await import("./w5/About")).About })).Page;
 const Updates = deferredPage(async () => ({ default: (await import("./w5/Updates")).Updates })).Page;
+const LocalModelReview = deferredPage(async () => ({ default: (await import("./community/LocalModelReview")).LocalModelReview })).Page;
 
 const destinations = [
   ["chat", "Chat"],
@@ -27,7 +29,11 @@ export default function App() {
   const [os, setOs] = useState("macos");
   const [view, setView] = useState<SettingsView | null>(null);
   const [requestedModelId, setRequestedModelId] = useState<string | null>(null);
-  const go = (destination: string) => navigate(`/app/${destination}`);
+  const [openFiles, setOpenFiles] = useState<string[]>([]);
+  const go = (destination: string) => {
+    setOpenFiles([]);
+    navigate(`/app/${destination}`);
+  };
   const startChat = (id: string | null) => {
     setRequestedModelId(id);
     go("chat");
@@ -35,6 +41,22 @@ export default function App() {
 
   useEffect(() => {
     void getLaunchContext().then(context => setOs(context.osFamily));
+  }, []);
+  useEffect(() => {
+    let active = true;
+    let unsubscribe = () => {};
+    const drain = () => {
+      if (!active) return;
+      void openedFilesApi.drain().then(paths => {
+        if (active && paths.length) setOpenFiles(current => [...new Set([...current, ...paths])]);
+      }).catch(error => console.warn("Could not read opened model files", error));
+    };
+    void openedFilesApi.onOpened(drain).then(stop => {
+      if (!active) { stop(); return; }
+      unsubscribe = stop;
+      drain();
+    }).catch(error => console.warn("Could not listen for opened model files", error));
+    return () => { active = false; unsubscribe(); };
   }, []);
   const refreshSettings = () => void api.settingsView().then(setView).catch(() => {});
   useEffect(() => {
@@ -71,7 +93,13 @@ export default function App() {
         aria-current={surface === id ? "page" : undefined} onClick={() => go(id)}>{label}</button>)}
     </nav>
     <main id="main-content">
-      <Suspense fallback={<p className="page" role="status">Loading…</p>}>{page}</Suspense>
+      <Suspense fallback={<p className="page" role="status">Loading…</p>}>
+        {openFiles.length ? <LocalModelReview paths={openFiles} onClose={() => setOpenFiles([])}
+          onImported={path => {
+            setOpenFiles(current => current.filter(file => file !== path));
+            navigate("/app/library");
+          }} /> : page}
+      </Suspense>
     </main>
   </div>;
 }

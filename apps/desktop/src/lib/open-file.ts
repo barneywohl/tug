@@ -6,7 +6,7 @@ export type OpenedFileInfo = { path: string; name: string; folder: string; sizeB
 export type FileMatch =
   | { kind: "matched"; program: Program; licenseLabel: string }
   | { kind: "mismatched"; program: Program }
-  | { kind: "none"; reason: "unknown" | "unreachable" | "noFingerprint" | "otherCopies" };
+  | { kind: "none"; reason: "unknown" | "unreachable" | "noFingerprint" | "otherCopies" | "localOnly" };
 export type CheckedFile = { file: OpenedFileInfo; sha256: string; catalogMatch: FileMatch };
 export type ImportResult = { modelId: string; alreadyPresent: boolean };
 async function invoke<T>(cmd: string, args?: Record<string, unknown>): Promise<T> {
@@ -20,6 +20,7 @@ export const openedFilesApi = {
   drain: () => isTauri ? invoke<string[]>("opened_files_drain") : Promise.resolve([]),
   info: (path: string) => invoke<OpenedFileInfo>("opened_file_info", { path }),
   check: (path: string) => invoke<CheckedFile>("opened_file_check", { path }),
+  checkLocal: (path: string) => invoke<CheckedFile>("opened_file_check_local", { path }),
   lookup: (path: string) => invoke<CheckedFile>("opened_file_lookup", { path }),
   cancel: (path: string) => invoke<void>("opened_file_cancel", { path }),
   import: (path: string, run: boolean) => invoke<ImportResult>("opened_file_import", { path, run }),
@@ -70,6 +71,7 @@ export const noMatchCopy = {
   unreachable: "The catalog couldn’t be reached, so the file wasn’t checked.",
   noFingerprint: "The catalog’s copy has no fingerprint to compare.",
   otherCopies: "Other copies with this name are in the catalog, but none matches this file exactly.",
+  localOnly: "The file’s SHA-256 was computed on this computer. No catalog comparison was made.",
 } as const;
 export async function lookUpOpenedFile(state: OpenFileState, dispatch: (action: OpenFileAction) => void, lookup = openedFilesApi.lookup) {
   if (state.phase !== "ready" || !state.result || state.result.catalogMatch.kind === "matched") return;

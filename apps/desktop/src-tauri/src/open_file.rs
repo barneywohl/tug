@@ -79,7 +79,7 @@ fn existing_model(store: &Store, path: &str) -> Result<Option<String>, String> {
 
 #[derive(Debug, Clone, Serialize, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub enum NoMatchReason { Unknown, Unreachable, NoFingerprint, OtherCopies }
+pub enum NoMatchReason { Unknown, Unreachable, NoFingerprint, OtherCopies, LocalOnly }
 #[derive(Debug, Clone, Serialize)]
 #[serde(tag = "kind", rename_all = "camelCase")]
 pub enum CatalogMatch {
@@ -226,15 +226,18 @@ pub fn opened_file_info(state: State<'_, AppState>, path: String) -> Result<File
     info.library_model_id = existing_model(&state.store, &info.path)?;
     Ok(info)
 }
-#[tauri::command]
-pub async fn opened_file_check(app: AppHandle, state: State<'_, AppState>, files: State<'_, OpenedFiles>, path: String) -> Result<CheckedFile, String> {
-    let file = opened_file_info(state.clone(), path)?;
+async fn check_local_file(app: &AppHandle, files: &OpenedFiles, file: FileInfo) -> Result<CheckedFile, String> {
     if !file.valid { return Err("This file isn’t a GGUF model.".into()); }
     let before = stamp(&file.path)?;
     let cancel = Arc::new(AtomicBool::new(false));
-    files.cancel.lock().unwrap().insert(file.path.clone(), cancel.clone());
+    {
+        let mut checks = files.cancel.lock().unwrap();
+        if checks.contains_key(&file.path) { return Err("This file is already being checked.".into()); }
+        checks.insert(file.path.clone(), cancel.clone());
+    }
     let hash_path = file.path.clone();
     let emitter_path = hash_path.clone();
+    let app = app.clone();
     let mut last_percent = None;
     let hash = tokio::task::spawn_blocking(move || crate::verify::sha256_file_cancellable(Path::new(&hash_path), |done, total| {
         let percent = if total > 0 { (done as u128 * 100 / total as u128).min(100) as u8 } else { 0 };
@@ -242,22 +245,39 @@ pub async fn opened_file_check(app: AppHandle, state: State<'_, AppState>, files
             last_percent = Some(percent);
             let _ = app.emit(PROGRESS, CheckProgress { path: emitter_path.clone(), percent });
         }
-    }, || cancel.load(Ordering::Relaxed))).await.map_err(|e| e.to_string())?;
+    }, || cancel.load(Ordering::Relaxed))).await;
     files.cancel.lock().unwrap().remove(&file.path);
-    let (sha256, _) = hash.map_err(|e| if e.kind() == std::io::ErrorKind::Interrupted { "cancelled".into() } else { "This file can’t be read.".to_string() })?;
+    let (sha256, _) = hash.map_err(|e| e.to_string())?.map_err(|e| if e.kind() == std::io::ErrorKind::Interrupted { "cancelled".into() } else { "This file can’t be read.".to_string() })?;
     if stamp(&file.path)? != before { return Err("The file changed. Check it again.".into()); }
+    Ok(CheckedFile { file, sha256, catalog_match: none(NoMatchReason::LocalOnly), stamp: before })
+}
+
+fn remember_checked_file(files: &OpenedFiles, checked: CheckedFile) -> Result<CheckedFile, String> {
+    if stamp(&checked.file.path)? != checked.stamp { return Err("The file changed. Check it again.".into()); }
+    files.checked.lock().unwrap().insert(checked.file.path.clone(), checked.clone());
+    Ok(checked)
+}
+
+#[tauri::command]
+pub async fn opened_file_check_local(app: AppHandle, state: State<'_, AppState>, files: State<'_, OpenedFiles>, path: String) -> Result<CheckedFile, String> {
+    let file = opened_file_info(state, path)?;
+    let checked = check_local_file(&app, &files, file).await?;
+    remember_checked_file(&files, checked)
+}
+
+#[tauri::command]
+pub async fn opened_file_check(app: AppHandle, state: State<'_, AppState>, files: State<'_, OpenedFiles>, path: String) -> Result<CheckedFile, String> {
+    let file = opened_file_info(state.clone(), path)?;
+    let mut checked = check_local_file(&app, &files, file).await?;
     let now = SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
     let cached = std::fs::read_to_string(state.dirs.catalog_file()).ok()
         .and_then(|s| catalog::parse_cached_catalog(&s, now).ok()).map(|c| c.programs).unwrap_or_default();
     let search_net = state.net.clone();
     let plan_net = state.net.clone();
-    let catalog_match = match_catalog(&file.name, &sha256, &cached,
+    checked.catalog_match = match_catalog(&checked.file.name, &checked.sha256, &cached,
         |stem| async move { catalog::fetch_catalog(&search_net, Some(&stem)).await.map(|c| c.programs).map_err(LookupError::from) },
         |id| { let net = plan_net.clone(); async move { catalog::serve_check(&net, &id, |_| {}).await.map_err(LookupError::from) } }).await;
-    if stamp(&file.path)? != before { return Err("The file changed. Check it again.".into()); }
-    let result = CheckedFile { file, sha256, catalog_match, stamp: before };
-    files.checked.lock().unwrap().insert(result.file.path.clone(), result.clone());
-    Ok(result)
+    remember_checked_file(&files, checked)
 }
 /// This command is called only by the fingerprint button, never by the automatic check.
 #[tauri::command]
