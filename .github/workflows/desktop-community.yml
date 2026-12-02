@@ -1,0 +1,62 @@
+name: Tug Community desktop
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/desktop/**'
+      - 'packages/mlx-runtime/**'
+      - 'vendor/**'
+      - 'rust-toolchain.toml'
+      - '.github/workflows/desktop-community.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.repository == 'barneywohl/tug' && !github.event.repository.private
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, ubuntu-22.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/desktop
+        shell: bash
+    env:
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: apps/desktop/.node-version
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+      - name: Install pinned Rust
+        run: rustup show active-toolchain
+      - name: Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential clang cmake file libayatana-appindicator3-dev libclang-dev libssl-dev libwebkit2gtk-4.1-dev libxdo-dev librsvg2-dev patchelf pkg-config
+      - name: Install locked dependencies
+        run: npm ci --include=dev
+      - name: Check and build the renderer
+        run: |
+          npm test -- --coverage
+          node --test release/test-tauri-path-init.mjs
+          npm run build
+      - name: Test model storage and format
+        run: |
+          cargo test --locked --manifest-path src-tauri/Cargo.toml --lib model_storage::tests
+          cargo test --locked --manifest-path src-tauri/Cargo.toml --lib engine::model_format::tests
+          cargo test --locked --manifest-path src-tauri/Cargo.toml --lib engine::selection::tests
+      - name: Build the desktop executable
+        run: cargo build --locked --manifest-path src-tauri/Cargo.toml

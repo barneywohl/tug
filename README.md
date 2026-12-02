@@ -20,7 +20,7 @@ Open Discover to choose a compatible model, or import a GGUF through Library. Mo
 
 ## Build
 
-Install Node.js 22, Rust 1.95.0, CMake, and the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/) for your platform. Use a native toolchain for the machine you are building on. The default x86-64 build requires AVX2, FMA, and F16C.
+Install the Node.js version in [apps/desktop/.node-version](apps/desktop/.node-version), rustup, CMake, and the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/) for your platform. Use a native toolchain for the machine you are building on. The default x86-64 build requires AVX2, FMA, and F16C.
 
 - **macOS.** Run `xcode-select --install` and install CMake. The packaged builds target macOS 11 or later.
 - **Windows.** Install Visual Studio Build Tools with the Desktop development with C++ workload, the MSVC Rust toolchain, and WebView2. Run the commands in a Developer PowerShell. `npm run tauri:build -- --bundles nsis -- --locked` builds the NSIS installer.
@@ -36,14 +36,14 @@ From a clean checkout, run these commands on any supported platform.
 ```sh
 git clone https://github.com/barneywohl/tug.git
 cd tug/apps/desktop
-rustup toolchain install 1.95.0 --profile minimal
-rustup override set 1.95.0
 npm ci
 npm run typecheck
-npm test
+npm test -- --coverage
 npm run build
 npm run tauri:build -- --locked
 ```
+
+Rustup reads [rust-toolchain.toml](rust-toolchain.toml) to select the Rust version. The Tug Community CI builds the desktop executable on macOS, Ubuntu, and Windows using both lockfiles.
 
 Tauri writes packages under `src-tauri/target/release/bundle/`. To build only the native executable and renderer, run `npm run tauri:build -- --no-bundle -- --locked`.
 
