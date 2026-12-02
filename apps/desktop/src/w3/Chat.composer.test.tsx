@@ -5,7 +5,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { Chat } from './Chat';
 import { initialState } from './chatMachine';
 import { api, type MeasuredModel } from '../lib/api';
-import { fileApi } from '../file-chat/api';
+import { fileApi, type FileSummary } from '../file-chat/api';
 const model: MeasuredModel = {id:'qwen',name:'Qwen 3',path:'/review/qwen.gguf',addedAt:'',checked:true,appManaged:true,purpose:'Chat',sizeBytes:484e6,fit:{class:'fits',needsBytes:1e9,machineBytes:16e9}};
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 function pasteFixture() {
@@ -80,7 +80,7 @@ it('sends the draft through the real handler and leaves IME composition alone', 
   expect((input as HTMLTextAreaElement).value).toBe('');
 });
 
-it('holds a large request in local model chat and keeps the request editable', async () => {
+function smallModelChat(documents: FileSummary[] = []) {
   const small = { ...model, id: 'library-local-id', name: 'Qwen 3 1.7B', path: '/review/Qwen3-1.7B-Q4_K_M.gguf' };
   const send = vi.spyOn(api, 'chatSend').mockResolvedValue({
     chat: { id: 'chat-1', modelId: small.id, modelName: small.name, messages: [], createdAt: '', updatedAt: '', generating: true },
@@ -88,21 +88,40 @@ it('holds a large request in local model chat and keeps the request editable', a
   });
   vi.spyOn(api, 'sessionSetActive').mockResolvedValue(undefined);
   render(createElement(Chat, {
-    models: [small], os: 'linux', onDiscover: () => {}, onLibrary: () => {},
-    fixture: { state: { ...initialState(0), engine: { kind: 'ready', modelId: small.id, modelName: small.name, device: 'cpu', gpuExpected: false, readyAt: 0 } } },
+    models: [small], os: 'linux', onDiscover: () => {}, onLibrary: () => {}, chatWithFilesEnabled: true,
+    fixture: {
+      files: { installed: true, available: true, documents, warnings: [], error: null, progress: null },
+      state: { ...initialState(0), engine: { kind: 'ready', modelId: small.id, modelName: small.name, device: 'cpu', gpuExpected: false, readyAt: 0 } },
+    },
   }));
-  const input = screen.getByRole('textbox') as HTMLTextAreaElement;
-  const longRequest = 'Write a detailed research report comparing public transport options in three cities.';
-  fireEvent.change(input, { target: { value: longRequest } });
+  return { small, send, input: screen.getByRole('textbox') as HTMLTextAreaElement };
+}
+
+it('sends detailed prose through the small local model', async () => {
+  const { small, send, input } = smallModelChat();
+  const request = 'Write a detailed research report comparing public transport options in three cities.';
+  fireEvent.change(input, { target: { value: request } });
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Send' })); });
+  expect(screen.queryByRole('region', { name: 'This job needs a larger model' })).toBeNull();
+  expect(send).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ modelId: small.id, text: request }));
+});
+
+it('keeps a three-file request editable and sends it after narrowing to one file', async () => {
+  const documents = ['alpha', 'beta', 'gamma'].map(id => ({ id, name: `${id}.txt`, kind: 'txt', pages: 1 }));
+  const { small, send, input } = smallModelChat(documents);
+  const request = 'Summarize these files.';
+  fireEvent.change(input, { target: { value: request } });
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Send' })); });
   expect(screen.getByRole('region', { name: 'This job needs a larger model' })).toBeTruthy();
   expect(screen.getByRole('link', { name: 'Browse models' }).getAttribute('href')).toBe('#/app/discover');
-  expect(input.value).toBe(longRequest);
+  expect(input.value).toBe(request);
   expect(send).not.toHaveBeenCalled();
-  fireEvent.change(input, { target: { value: 'What is the largest planet?' } });
+
+  const narrowed = 'Summarize @alpha.txt';
+  fireEvent.change(input, { target: { value: narrowed } });
   expect(screen.queryByRole('region', { name: 'This job needs a larger model' })).toBeNull();
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Send' })); });
-  expect(send).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ modelId: small.id, text: 'What is the largest planet?' }));
+  expect(send).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ modelId: small.id, text: narrowed }));
 });
 
 it('recalls the last user turn with up-arrow and sends an explicit edit', async () => {

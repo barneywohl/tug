@@ -71,15 +71,15 @@ export function simpleChatOnly(model: { id?: string; programId?: string; name?: 
 
 export function localRequestNeedsLargerModel(
   model: { id?: string; programId?: string; name?: string; file?: string | null; sha256?: string | null },
-  question: string,
+  _question: string,
   attachmentCount = 0,
 ): boolean {
   const small = simpleChatOnly(model) || model.id === QWEN3_1_7B.id || model.programId === QWEN3_1_7B.id
     || model.sha256 === QWEN3_1_7B.sha256 || [model.name, model.file].some(value =>
       /(?:^|[^a-z0-9])qwen[ ._-]*3[ ._·-]*1[._-]7b(?=$|[^a-z0-9])/i.test(value ?? ""));
   if (!small) return false;
-  if (attachmentCount > 2 || question.trim().split(/\s+/).length > 400) return true;
-  const length = /\b(\d{3,5})[- ]words?\b/i.exec(question);
-  return (length !== null && Number(length[1]) >= 500)
-    || /\b(?:comprehensive|in-depth|detailed)\b.{0,36}\b(?:analysis|report|proposal|review|research)\b/i.test(question);
+  // Prose length is not a reason to stop a first reply. Keep only the
+  // attachment safeguard, which protects the tiny context window from a
+  // multi-file request that the composer cannot represent safely.
+  return attachmentCount > 2;
 }

@@ -9,7 +9,7 @@
 //!   `LoadProgress` comes from llama.cpp's own progress callback (0..1);
 //! - `LoadPhase::WarmingUp` is emitted when the context (KV cache) is being
 //!   created — the second real step;
-//! - `Loaded` is returned ONLY once a context exists;
+//! - `Loaded` is returned ONLY once a context exists and Mac GPU warm-up finishes;
 //! - `Token` carries sampled text plus an explicitly labelled Tug boundary
 //!   when the thinking budget expires (excluded from sampled counts);
 //!   the first real text is the only
@@ -45,6 +45,47 @@ fn prefill_microbatch(apple_silicon: bool, memory_bytes: u64) -> u32 {
 
 fn bounded_context_tokens(training_context: u32) -> Option<NonZeroU32> {
     NonZeroU32::new(N_CTX.min(training_context))
+}
+
+/// Only local Metal loads with eligible layer offload need Metal graph warm-up.
+/// CPU and RPC loads retain their existing context-only load behavior.
+fn metal_warmup_eligible(apple_silicon: bool, cpu_only: bool, cluster_active: bool,
+    requested_gpu_layers: u32, supports_gpu_offload: bool) -> bool {
+    apple_silicon && !cpu_only && !cluster_active && requested_gpu_layers > 0 && supports_gpu_offload
+}
+
+/// Exercise both prompt and single-token graphs before Ready. Context creation
+/// alone leaves lazy Metal pipeline setup on the first real question. Never
+/// emit synthetic text, retain warm-up KV, or charge this work to user TTFT.
+fn warm_up_context(model: &LlamaModel, ctx: &mut LlamaContext<'_>, cancel: &AtomicBool) -> Result<(), EngineError> {
+    let result = (|| {
+        let tokens = model.str_to_token("Hello from Tug", AddBos::Never)
+            .map_err(|e| EngineError::LoadFailed { reason: format!("warm-up tokenize: {e}"), oom: false })?;
+        if tokens.is_empty() { return Err(EngineError::LoadFailed { reason: "The model could not tokenize its warm-up.".into(), oom: false }); }
+        let count = tokens.len().min(16).min(ctx.n_ctx().saturating_sub(1) as usize);
+        if count == 0 { return Err(EngineError::LoadFailed { reason: "The warm-up context is too small.".into(), oom: false }); }
+        let mut batch = LlamaBatch::new(16, 1);
+        for single in [false, true] {
+            if cancel.load(Ordering::Relaxed) { return Err(EngineError::NotLoaded); }
+            batch.clear();
+            let items: Vec<_> = if single { vec![(tokens[0], count as i32)] }
+                else { tokens[..count].iter().enumerate().map(|(i, t)| (*t, i as i32)).collect() };
+            for (i, (token, pos)) in items.iter().enumerate() {
+                batch.add(*token, *pos, &[0], i + 1 == items.len())
+                    .map_err(|e| EngineError::LoadFailed { reason: format!("warm-up batch: {e}"), oom: false })?;
+            }
+            ctx.decode(&mut batch).map_err(|e| {
+                let reason = format!("warm-up decode: {e}");
+                EngineError::LoadFailed { oom: looks_like_oom(&reason), reason }
+            })?;
+            // Synchronize asynchronous GPU work before reporting Ready.
+            let _ = ctx.get_logits_ith(batch.n_tokens() - 1);
+        }
+        if cancel.load(Ordering::Relaxed) { return Err(EngineError::NotLoaded); }
+        Ok(())
+    })();
+    ctx.clear_kv_cache();
+    result
 }
 
 /// Reserve prompt and sampling room inside the context the engine loaded.
@@ -622,7 +663,7 @@ impl Engine for LlamaEngine {
         // SAFETY: `model` is boxed (stable address) and outlives `ctx`; the
         // `LoadedModel` drop order guarantees the context is dropped first.
         let model_ref: &'static LlamaModel = unsafe { &*(&*model as *const LlamaModel) };
-        let ctx = match model_ref.new_context(backend, ctx_params) {
+        let mut ctx = match model_ref.new_context(backend, ctx_params) {
             Ok(c) => c,
             Err(e) => {
                 self.failed = true;
@@ -636,6 +677,18 @@ impl Engine for LlamaEngine {
                 return Err(EngineError::LoadFailed { reason, oom });
             }
         };
+
+        let warmup = metal_warmup_eligible(cfg!(all(target_os = "macos", target_arch = "aarch64")),
+            cpu_only, cluster_active, requested_gpu_layers, backend.supports_gpu_offload());
+        if warmup {
+            if let Err(error) = warm_up_context(model_ref, &mut ctx, cancel) {
+                if let EngineError::LoadFailed { reason, oom } = &error {
+                    self.failed = true;
+                    sink.emit(EngineEvent::LoadFailed { model_id: req.model_id.clone(), reason: reason.clone(), oom: *oom });
+                }
+                return Err(error);
+            }
+        }
 
         // Measured offload: the backend says whether it can put layers on the
         // GPU at all; with Metal compiled in and layers requested that is what
@@ -976,6 +1029,34 @@ fn seed_from_clock() -> u32 {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn metal_warmup_requires_eligible_local_offload() {
+        assert!(metal_warmup_eligible(true, false, false, 1, true));
+        for (apple, cpu, cluster, layers, supported) in [
+            (false, false, false, 999, true),
+            (true, true, false, 999, true),
+            (true, false, true, 999, true),
+            (true, false, false, 0, true),
+            (true, false, false, 999, false),
+        ] {
+            assert!(!metal_warmup_eligible(apple, cpu, cluster, layers, supported));
+        }
+    }
+
+    #[test]
+    #[ignore = "requires HB_TEST_GGUF inside the lane"]
+    fn mac_warmup_cancellation_leaves_context_usable() {
+        let path = std::env::var("HB_TEST_GGUF").expect("explicit lane-local GGUF required");
+        let sink = Arc::new(RecordingSink::default());
+        let mut engine = LlamaEngine::new();
+        engine.load(&LoadRequest { model_id: "starter".into(), model_name: "Qwen 3".into(), path, expected_sha256: None }, sink.clone(), &AtomicBool::new(false)).unwrap();
+        assert!(!sink.snapshot().iter().any(|e| matches!(e, EngineEvent::Token { .. })));
+        let lm = engine.loaded.as_mut().unwrap();
+        assert!(matches!(warm_up_context(&lm.model, lm.ctx.as_mut().unwrap(), &AtomicBool::new(true)), Err(EngineError::NotLoaded)));
+        warm_up_context(&lm.model, lm.ctx.as_mut().unwrap(), &AtomicBool::new(false)).unwrap();
+        assert_eq!(engine.status().state, EngineStateKind::Ready);
+    }
+
     #[test]
     fn safety_output_budget_preserves_history_and_exposes_free_context() {
         let (maximum, prompt_budget) = generation_limits(4096, 4096).unwrap();
