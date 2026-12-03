@@ -1,21 +1,37 @@
 # Tug Community known limits
 
-- Published packages target macOS arm64, Windows x64 and Linux x86-64. The
-  [release notes](https://github.com/barneywohl/tug/releases) list the
-  available installers. The default x86-64 build requires AVX2, FMA and F16C.
-- Open a Linux AppImage in a desktop session. If FUSE is unavailable, run the
-  executable AppImage with `--appimage-extract-and-run`. On Debian or Ubuntu
-  the DEB provides another installation option.
-- Models download separately and carry their own licenses. Start with a
-  compatible GGUF that fits your computer. Small models can lose details in
-  a long conversation or a large document. Use a larger compatible model if
-  you need more detail, and check citations against the original file.
-- Automatic update checks are off by default in a Community source build.
-  Read each release's asset provenance before installing. The Community
-  source tree and separately signed product builds can have different
-  identities and features.
+## Builds and hardware
 
-If a current release differs from this page, open a
+The [v0.2.125 release](https://github.com/barneywohl/tug/releases/tag/v0.2.125)
+lists signed Tug product installers for macOS arm64, Windows x64 and Linux
+x86-64. Check the asset provenance in each release before installing. The
+Community tag contains separate source. To run a Community build, follow the
+[tagged build instructions](https://github.com/barneywohl/tug/blob/v0.2.125/README.md#build).
+Automatic update checks are off by default in a Community source build.
+The default x86-64 build requires AVX2, FMA and F16C.
+
+## Linux AppImage and DEB fallback
+
+Open the AppImage in a Linux desktop session. If FUSE is unavailable, use
+the extraction mode. If you installed Tug using the
+[README command](../README.md#install), run the following command.
+
+```sh
+~/.local/bin/tug --appimage-extract-and-run
+```
+
+If you kept the executable AppImage elsewhere, pass the same flag to that
+file. On Debian or Ubuntu, you can also install the DEB from the
+[Releases page](https://github.com/barneywohl/tug/releases).
+
+## Models and citations
+
+Models download separately and carry their own licenses. Start with a
+compatible GGUF that fits your computer. If a small model misses an
+important detail in a long conversation or a large document, try a larger
+compatible model that fits and check citations against the original file.
+
+For a new problem, open a separate
 [bug report](https://github.com/barneywohl/tug/issues/new?template=bug.yml)
-with the version, operating system and steps. Use a redacted sample or a
+with the Tug version, operating system and steps to reproduce it. Use a
 small synthetic file for a file-related report.

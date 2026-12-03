@@ -21,6 +21,17 @@ For changes to native behavior or packaging, also run `npm run tauri:build` on
 the affected platform when possible. Label any platform checks you could not
 run in your pull request.
 
+### Offline PDF citation check
+
+1. Use a Tug Community source build with the Qwen3 1.7B GGUF already
+   downloaded locally, as in the [offline PDF demo](README.md#offline-pdf-demo).
+2. Create a one-page PDF with selectable text containing a unique word, such
+   as `Harborfern`. Disconnect from the network and attach the synthetic PDF.
+3. Ask Tug for the unique word. Confirm the answer gives the word, then open
+   its citation and confirm that it identifies page 1 of the PDF.
+4. Record the operating system and its version, Tug build version or commit,
+   model filename and result in your report. Omit private file paths.
+
 Contributions are made under the [Apache License 2.0](LICENSE). Preserve
 applicable copyright and attribution notices.
 
