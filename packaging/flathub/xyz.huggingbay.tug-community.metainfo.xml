@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>xyz.huggingbay.tug-community</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <name>Tug Community</name>
+  <summary>Discover and run AI models on your computer</summary>
+  <developer id="xyz.huggingbay">
+    <name>The Hugging Bay</name>
+  </developer>
+  <description>
+    <p>Browse open models, check which models fit your machine, and download them for local use.</p>
+    <p>Chat with downloaded models using the built-in local runtime.</p>
+  </description>
+  <launchable type="desktop-id">xyz.huggingbay.tug-community.desktop</launchable>
+  <url type="homepage">https://github.com/barneywohl/tug</url>
+  <url type="bugtracker">https://github.com/barneywohl/tug/issues</url>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/barneywohl/tug/1950a2a56a6cd337d9d2e1c69274b362addebba1/docs/tug-local-citation.png</image>
+      <caption>Local chat cites an attached file</caption>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="0.2.125" date="2026-12-02">
+      <url type="details">https://github.com/barneywohl/tug/releases/tag/v0.2.125</url>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>

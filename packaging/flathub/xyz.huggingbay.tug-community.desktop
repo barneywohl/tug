@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Tug Community
+Comment=Discover and run AI models on your computer
+Type=Application
+Exec=hugging-bay-desktop
+Icon=xyz.huggingbay.tug-community
+Categories=Utility;
+Terminal=false
