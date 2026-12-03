@@ -1059,7 +1059,9 @@ fn asked(content: &str) -> &str {
 
 /// Lowercase words, without reply labels.
 fn words(text: &str) -> Vec<String> {
-    const LABELS: [&str; 7] = ["answer", "answers", "source", "sources", "passage", "passages", "none"];
+    const LABELS: [&str; 9] = [
+        "answer", "answers", "source", "sources", "passage", "passages", "citation", "citations", "none",
+    ];
     text.to_lowercase()
         .replace("n/a", " ")
         .split(|c: char| !c.is_alphanumeric())
@@ -1088,7 +1090,7 @@ fn remove_phrase(text: &str, phrase: &str) -> String {
 }
 
 /// True only when a reply to a file question has nothing word-like left after removing the reply
-/// labels (Answer, Sources), source numbers, file names, page labels, the word none, the literal
+/// labels (Answer, Sources, Citations), source numbers, file names, page labels, the word none, the literal
 /// 0.2.115 template text and any thinking. Short real answers ("Plan B [2]", "Yes [1]") are answers.
 pub fn reply_is_empty(text: &str, _question: &str, citations: &[Citation]) -> bool {
     let visible = text.rsplit_once("</think>").map_or(text, |(_, answer)| answer);

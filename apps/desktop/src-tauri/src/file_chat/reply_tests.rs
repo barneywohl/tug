@@ -23,10 +23,12 @@ fn request(question: &str) -> GenerateRequest {
 }
 const SUMMARY: &str = "Summarize this file";
 /// Exact small-model outputs that carry no answer.
-const SHELLS: [&str; 7] = [
+const SHELLS: [&str; 9] = [
     "Answer: [1] Sources: [1]",
     "Answer: [1]\nSources: [1]",
     "Sources: none.",
+    "Citation: [1]",
+    "**Citations:** [1, 2] report.pdf (Page 1)",
     "Answer: [1] report.pdf (Page 1). Sources: [1].",
     "Answer: your answer to the question.\nSources: the supporting passage numbers in square brackets, for example [1].",
     "<think>\nThe person wants a summary of the file.\n</think>\n\n",
@@ -69,6 +71,7 @@ fn a_file_chat_real_answers_are_kept_and_never_retried() {
         ("Dev Patel [2].", "Who is the new treasurer?"),
         ("Yes [1].", "Did the garden grow?"),
         ("09:15 [1]", "When does the ferry leave?"),
+        ("The citation gives 09:15 as the departure time [1].", SUMMARY),
         // An honest no to a question is an answer.
         ("The files do not contain the answer. Sources: none.", "Who is the mayor?"),
     ] {
