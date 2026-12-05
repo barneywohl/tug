@@ -43,13 +43,15 @@ def latest_install_block():
     return f"""\n```sh
 (
   set -e
-  stage=$(mktemp)
+  bin_dir="$HOME/.local/bin"
+  mkdir -p "$bin_dir"
+  stage=$(mktemp "$bin_dir/.tug-install.XXXXXX")
   trap 'rm -f -- "$stage"' EXIT
   curl --proto '=https' --proto-redir '=https' -fsSL -o "$stage" \\
     '{DOWNLOADS}/{tag}/{asset}'
   printf '%s  %s\\n' '{hashes[0].lower()}' "$stage" | sha256sum -c -
-  mkdir -p "$HOME/.local/bin"
-  install -m 755 "$stage" "$HOME/.local/bin/tug"
+  chmod 755 "$stage"
+  mv -f -- "$stage" "$bin_dir/tug"
 )
 ```\n"""
 

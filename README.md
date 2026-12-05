@@ -24,13 +24,15 @@ For Linux x64, install the pinned Tug product AppImage. The command verifies its
 ```sh
 (
   set -e
-  stage=$(mktemp)
+  bin_dir="$HOME/.local/bin"
+  mkdir -p "$bin_dir"
+  stage=$(mktemp "$bin_dir/.tug-install.XXXXXX")
   trap 'rm -f -- "$stage"' EXIT
   curl --proto '=https' --proto-redir '=https' -fsSL -o "$stage" \
     'https://github.com/barneywohl/tug/releases/download/v0.2.129/The.Hugging.Bay_0.2.129_amd64.AppImage'
   printf '%s  %s\n' '921f5d6985cef741c81ce241b239590b45262ae53448c0ac15ef9b12352ed612' "$stage" | sha256sum -c -
-  mkdir -p "$HOME/.local/bin"
-  install -m 755 "$stage" "$HOME/.local/bin/tug"
+  chmod 755 "$stage"
+  mv -f -- "$stage" "$bin_dir/tug"
 )
 ```
 <!-- linux-appimage-install:end -->
