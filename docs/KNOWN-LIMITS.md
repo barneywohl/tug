@@ -2,13 +2,19 @@
 
 ## Builds and hardware
 
-The [v0.2.125 release](https://github.com/barneywohl/tug/releases/tag/v0.2.125)
+The [latest release](https://github.com/barneywohl/tug/releases/latest)
 lists signed Tug product installers for macOS arm64, Windows x64 and Linux
 x86-64. Check the asset provenance in each release before installing. The
 Community tag contains separate source. To run a Community build, follow the
-[tagged build instructions](https://github.com/barneywohl/tug/blob/v0.2.125/README.md#build).
+[build instructions](../README.md#build) from your Community checkout.
 Automatic update checks are off by default in a Community source build.
 The default x86-64 build requires AVX2, FMA and F16C.
+
+## Community source scope
+
+The Tug Community source export does not include the builder, Stage, or
+Workshop. Building from this repository gives you the Community desktop
+features, including Discover, local model import, and chat.
 
 ## Linux AppImage and DEB fallback
 
