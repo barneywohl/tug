@@ -1,5 +1,7 @@
 # Tug Community
 
+[![Tug Community desktop CI](https://github.com/barneywohl/tug/actions/workflows/desktop-community.yml/badge.svg?branch=main)](https://github.com/barneywohl/tug/actions/workflows/desktop-community.yml?query=branch%3Amain)
+
 Find a model that fits your computer, verify its download, and chat with it on your desktop. Tug Community brings local AI to macOS, Windows, and Linux. Use Discover to find a model or import a compatible GGUF from your own files.
 
 [Get Tug from Releases](https://github.com/barneywohl/tug/releases) · [Build from source](#build) · [Contribute](CONTRIBUTING.md) · [Known limits](docs/KNOWN-LIMITS.md)
