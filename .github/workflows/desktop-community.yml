@@ -2,19 +2,26 @@ name: Tug Community desktop
 
 on:
   workflow_dispatch:
-    inputs:
-      verify_other_platforms:
-        description: Also verify macOS and Windows
-        type: boolean
-        default: false
   push:
     branches: [main]
+    tags: ['v*']
     paths:
       - 'apps/desktop/**'
       - 'packages/mlx-runtime/**'
       - 'vendor/**'
       - 'rust-toolchain.toml'
       - '.github/workflows/desktop-community.yml'
+  pull_request:
+    paths:
+      - 'apps/desktop/**'
+      - 'packages/mlx-runtime/**'
+      - 'vendor/**'
+      - 'rust-toolchain.toml'
+      - '.github/workflows/desktop-community.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -23,15 +30,15 @@ jobs:
   verify:
     if: >-
       github.repository == 'barneywohl/tug' && !github.event.repository.private &&
-      (github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && github.ref == 'refs/heads/main'))
+      (github.event_name == 'pull_request' ||
+      github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     strategy:
       fail-fast: false
       matrix:
         os: >-
-          ${{ inputs.verify_other_platforms
-          && fromJSON('["hb-linux-tb-dec5-tug","macos-15","windows-2025"]')
-          || fromJSON('["hb-linux-tb-dec5-tug"]') }}
+          ${{ github.event_name == 'pull_request'
+          && fromJSON('["ubuntu-22.04"]')
+          || fromJSON('["hb-linux-tb-dec5-tug","macos-15","windows-2025"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     defaults:
@@ -55,6 +62,11 @@ jobs:
           cache-dependency-path: apps/desktop/package-lock.json
       - name: Install pinned Rust
         run: rustup show active-toolchain
+      - name: Install GitHub-hosted Linux dependencies
+        if: runner.os == 'Linux' && runner.environment == 'github-hosted'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential clang cmake file libayatana-appindicator3-dev libclang-dev libssl-dev libwebkit2gtk-4.1-dev libxdo-dev librsvg2-dev patchelf pkg-config
       - name: Verify self-hosted Linux dependencies
         if: runner.environment == 'self-hosted'
         run: |
