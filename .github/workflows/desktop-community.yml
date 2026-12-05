@@ -2,6 +2,11 @@ name: Tug Community desktop
 
 on:
   workflow_dispatch:
+    inputs:
+      verify_other_platforms:
+        description: Also verify macOS and Windows
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -16,13 +21,19 @@ permissions:
 
 jobs:
   verify:
-    if: github.repository == 'barneywohl/tug' && !github.event.repository.private
+    if: >-
+      github.repository == 'barneywohl/tug' && !github.event.repository.private &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main'))
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, ubuntu-22.04, windows-2025]
+        os: >-
+          ${{ inputs.verify_other_platforms
+          && fromJSON('["hb-linux-tb-dec5-tug","macos-15","windows-2025"]')
+          || fromJSON('["hb-linux-tb-dec5-tug"]') }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 60
     defaults:
       run:
         working-directory: apps/desktop
@@ -30,22 +41,27 @@ jobs:
     env:
       CARGO_INCREMENTAL: '0'
       CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_BUILD_JOBS: '2'
+      CMAKE_BUILD_PARALLEL_LEVEL: '2'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: runner.environment == 'github-hosted'
         with:
           node-version-file: apps/desktop/.node-version
           cache: npm
           cache-dependency-path: apps/desktop/package-lock.json
       - name: Install pinned Rust
         run: rustup show active-toolchain
-      - name: Linux build dependencies
-        if: runner.os == 'Linux'
+      - name: Verify self-hosted Linux dependencies
+        if: runner.environment == 'self-hosted'
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential clang cmake file libayatana-appindicator3-dev libclang-dev libssl-dev libwebkit2gtk-4.1-dev libxdo-dev librsvg2-dev patchelf pkg-config
+          test "$(node -v)" = "v$(cat .node-version)"
+          for package in build-essential clang cmake file libayatana-appindicator3-dev libclang-dev libssl-dev libwebkit2gtk-4.1-dev libxdo-dev librsvg2-dev patchelf pkg-config; do
+            dpkg-query -W -f='${Status}\n' "$package" | grep -qx 'install ok installed'
+          done
       - name: Install locked dependencies
         run: npm ci --include=dev
       - name: Check and build the renderer
