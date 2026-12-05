@@ -367,11 +367,13 @@ mod tests {
         assert!(gate(Some("1"), true));
         assert!(gate(Some(""), false));
     }
+    #[cfg(unix)]
     use std::os::unix::fs::PermissionsExt;
 
     fn msg(role: &str, content: String) -> GenMessage { GenMessage { role: role.into(), content } }
 
     /// A stand-in sidecar: answers availability, streams three words, honours stop.
+    #[cfg(unix)]
     fn fake(dir: &Path, availability: &str, chat: &str) -> PathBuf {
         let p = dir.join("hb-apple-llm");
         let script = format!(r#"#!/bin/sh
@@ -389,6 +391,7 @@ done
         p
     }
 
+    #[cfg(unix)]
     const STREAM: &str = r#"echo '{"token":"I can "}'; echo '{"token":"answer "}'; echo '{"token":"offline."}'; echo '{"done":true,"ttft_ms":5,"tokens":3,"ms":9,"stopped":false}'"#;
 
     fn load_req() -> LoadRequest {
@@ -444,6 +447,7 @@ done
         assert_eq!(trim_history(&h, 3000), (h.clone(), false));
     }
 
+    #[cfg(unix)]
     #[test]
     fn streams_tokens_in_order_then_completes_with_a_measured_first_token() {
         let dir = tempfile::tempdir().unwrap();
@@ -462,6 +466,7 @@ done
         assert_eq!(text, "I can answer offline.");
     }
 
+    #[cfg(unix)]
     #[test]
     fn a_trimmed_history_is_reported_and_still_answers() {
         let dir = tempfile::tempdir().unwrap();
@@ -474,6 +479,7 @@ done
         assert!(matches!(out, GenerateOutcome::Complete { history_complete: false, .. }), "{out:?}");
     }
 
+    #[cfg(unix)]
     #[test]
     fn a_context_error_retries_with_a_tighter_trim() {
         let dir = tempfile::tempdir().unwrap();
@@ -486,6 +492,7 @@ done
         assert!(matches!(out, GenerateOutcome::Complete { tokens: 3, .. }), "{out:?}");
     }
 
+    #[cfg(unix)]
     #[test]
     fn unavailable_reports_the_reason_and_never_claims_ready() {
         for reason in ["appleIntelligenceNotEnabled", "modelNotReady", "deviceNotEligible"] {
@@ -502,6 +509,7 @@ done
         }
     }
 
+    #[cfg(unix)]
     #[test]
     fn a_missing_or_dead_sidecar_is_a_clean_unavailable() {
         let a = availability_with(Path::new("/nonexistent/hb-apple-llm"), Instant::now());
@@ -514,6 +522,7 @@ done
         assert!(matches!(out, Err(EngineError::Crashed { .. })), "{out:?}");
     }
 
+    #[cfg(unix)]
     #[test]
     fn stop_ends_the_turn_as_stopped() {
         let dir = tempfile::tempdir().unwrap();

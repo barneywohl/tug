@@ -318,13 +318,13 @@ mod tests {
     }
 
     // Some Windows sandboxes grant a restricted group
-    // Modify on AppData and Roaming. Task history must still save there.
+    // Modify on AppData and Roaming. Private files must still save there.
     // Still refused: the same grant outside the profile, a broad group's
     // grant, a grant placed directly on the data, and a junction (which gets
     // the strict check and inherits the sandbox grant).
     #[cfg(windows)]
     #[test]
-    fn windows_profile_sandbox_grants_keep_task_history_working() {
+    fn windows_profile_sandbox_grants_keep_private_writes_working() {
         use std::os::windows::fs::OpenOptionsExt;
         // A real, resolvable non-broad group keeps icacls from rejecting a made-up SID.
         const SANDBOX: &str = "*S-1-5-32-555"; // Builtin Remote Desktop Users
@@ -336,12 +336,12 @@ mod tests {
         icacls(&roaming, &["/grant", &format!("{SANDBOX}:(OI)(CI)M")]);
         let data = roaming.join("xyz.huggingbay.desktop");
         private_dir(&data).unwrap();
-        let revision = crate::tug_ledger::save(&data, serde_json::json!([{"id":"t1","phase":"done"}]), "empty").unwrap();
-        let loaded = crate::tug_ledger::load(&data).unwrap();
-        assert_eq!(loaded["records"][0]["id"], "t1");
-        assert_eq!(loaded["revision"], revision);
-        let index = crate::tug_ledger::load_index(&data).unwrap();
-        crate::tug_ledger::save_index(&data, index["index"].clone(), index["revision"].as_str().unwrap()).unwrap();
+        let preferences = data.join("prefs.json");
+        let expected = serde_json::json!({"localApiEnabled": true});
+        crate::prefs::write_atomic(&preferences, &expected).unwrap();
+        let file = open_owned(&preferences, false, false).unwrap();
+        let actual: serde_json::Value = serde_json::from_reader(file).unwrap();
+        assert_eq!(actual, expected);
 
         // The file picker and persisted stores use canonical (verbatim) paths.
         // Exercise the real ACL check and streaming hash, not a path validator stub.
@@ -356,9 +356,8 @@ mod tests {
         let handle = std::fs::OpenOptions::new().read(true).custom_flags(0x02200000).open(&roaming).unwrap();
         assert!(windows_check(&handle, &roaming, None, true, false).is_err(), "outside the profile the grant is refused");
 
-        let history = data.join("tug-tasks.json");
-        icacls(&history, &["/grant", &format!("{SANDBOX}:M")]);
-        assert!(open_owned(&history, false, false).is_err(), "explicit foreign grant on the data is refused");
+        icacls(&preferences, &["/grant", &format!("{SANDBOX}:M")]);
+        assert!(open_owned(&preferences, false, false).is_err(), "explicit foreign grant on the data is refused");
 
         let elsewhere = base.path().join("elsewhere");
         std::fs::create_dir(&elsewhere).unwrap();
