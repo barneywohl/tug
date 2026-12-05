@@ -53,7 +53,7 @@ npm run build
 npm run tauri:build -- --locked
 ```
 
-Rustup reads [rust-toolchain.toml](rust-toolchain.toml) to select the Rust version. The Tug Community CI builds the desktop executable on macOS, Ubuntu, and Windows using both lockfiles.
+Rustup reads [rust-toolchain.toml](rust-toolchain.toml) to select the Rust version. See the [Tug Community desktop checks](https://github.com/barneywohl/tug/actions/workflows/desktop-community.yml) for current build and test results.
 
 Tauri writes packages under `src-tauri/target/release/bundle/`. To build only the native executable and renderer, run `npm run tauri:build -- --no-bundle -- --locked`.
 
