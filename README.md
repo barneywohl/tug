@@ -18,11 +18,22 @@ If Tug helps you, star the repo.
 
 Find the signed Tug product installers and Community source tags in [Releases](https://github.com/barneywohl/tug/releases). Open the DMG on macOS, run the installer on Windows, or install the DEB on Debian and Ubuntu. See each release for the exact source and supported architectures. To run a Community build, follow the source instructions below.
 
-For Linux x64, install the v0.2.123 Tug product AppImage and verify its published SHA-256. Start it afterward with `~/.local/bin/tug`.
+For Linux x64, install the pinned Tug product AppImage. The command verifies its published SHA-256 before installing. Start it afterward with `~/.local/bin/tug`.
 
+<!-- linux-appimage-install:start -->
 ```sh
-stage=$(mktemp) && curl --proto '=https' -fL -o "$stage" 'https://github.com/barneywohl/tug/releases/download/v0.2.123/The.Hugging.Bay_0.2.123_amd64.AppImage' && printf '%s  %s\n' '8ec3ded1798b66f24bb6d62fabe3b9d67983a44cf570cc0c73956c274c6eff5a' "$stage" | sha256sum -c - && install -Dm755 "$stage" "$HOME/.local/bin/tug" && rm -- "$stage"
+(
+  set -e
+  stage=$(mktemp)
+  trap 'rm -f -- "$stage"' EXIT
+  curl --proto '=https' --proto-redir '=https' -fsSL -o "$stage" \
+    'https://github.com/barneywohl/tug/releases/download/v0.2.129/The.Hugging.Bay_0.2.129_amd64.AppImage'
+  printf '%s  %s\n' '921f5d6985cef741c81ce241b239590b45262ae53448c0ac15ef9b12352ed612' "$stage" | sha256sum -c -
+  mkdir -p "$HOME/.local/bin"
+  install -m 755 "$stage" "$HOME/.local/bin/tug"
+)
 ```
+<!-- linux-appimage-install:end -->
 
 If FUSE is unavailable, see the [Linux AppImage extraction and DEB fallback](docs/KNOWN-LIMITS.md#linux-appimage-and-deb-fallback).
 
@@ -53,7 +64,7 @@ npm run build
 npm run tauri:build -- --locked
 ```
 
-Rustup reads [rust-toolchain.toml](rust-toolchain.toml) to select the Rust version. The Tug Community CI builds the desktop executable on macOS, Ubuntu, and Windows using both lockfiles.
+Rustup reads [rust-toolchain.toml](rust-toolchain.toml) to select the Rust version. The [Tug Community workflow](https://github.com/barneywohl/tug/actions/workflows/desktop-community.yml) targets macOS, Ubuntu, and Windows and uses both lockfiles.
 
 Tauri writes packages under `src-tauri/target/release/bundle/`. To build only the native executable and renderer, run `npm run tauri:build -- --no-bundle -- --locked`.
 

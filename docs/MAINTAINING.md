@@ -30,6 +30,11 @@ from the Community tag. Verify the attached bytes and source references
 from the public release after publishing. Keep tags immutable and use a
 new patch release to correct a published package.
 
+After a new stable release becomes GitHub Latest, run
+`python3 scripts/sync-readme-install.py` from the repository root and review
+the README diff. Use `python3 scripts/sync-readme-install.py --check` to check
+that the pinned Linux URL and checksum still match Latest without editing.
+
 ### Packaging and permissions
 
 Use the [pinned tools and prerequisites](../README.md#build). Start from the

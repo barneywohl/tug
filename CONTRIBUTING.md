@@ -32,15 +32,8 @@ run in your pull request.
 4. Record the operating system and its version, Tug build version or commit,
    model filename and result in your report. Omit private file paths.
 
-On December 3, 2026 (UTC), the published Tug v0.2.125 Linux x86-64 AppImage
-passed this check through **Library → Chat** on Omarchy 4.0.1 with
-`qwen2.5-0.5b-instruct-q4_k_m.gguf`. With outside network access blocked, it
-returned the made-up word `Thalvexorium` from a one-page PDF. Clicking the
-citation opened the matching passage on page 1.
-
-The signed Tug Product 0.2.126 release fixes page citations in its main chat.
-The Linux release candidate opened the same passage on page 1, including after
-a restart.
+See the [December 3, 2026 test log](docs/offline-pdf-test-log-2026-12-03.md)
+for recorded Linux release results.
 
 Contributions are made under the [Apache License 2.0](LICENSE). Preserve
 applicable copyright and attribution notices.

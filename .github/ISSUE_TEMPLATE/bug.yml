@@ -1,5 +1,6 @@
 name: Report a bug
 description: Tell us what happened in Tug Community.
+labels: [bug]
 body:
   - type: input
     id: version
@@ -12,7 +13,7 @@ body:
     id: reproduce
     attributes:
       label: Steps to reproduce
-      description: Include the model and runtime if they affect the result.
+      description: Include the model and runtime if they affect the result. Use a small synthetic file for file-related reports.
     validations:
       required: true
   - type: textarea
