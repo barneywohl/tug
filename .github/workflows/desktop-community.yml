@@ -37,8 +37,8 @@ jobs:
       matrix:
         os: >-
           ${{ github.event_name == 'pull_request'
-          && fromJSON('["ubuntu-22.04"]')
-          || fromJSON('["hb-linux-tb-dec5-tug","macos-15","windows-2025"]') }}
+          && fromJSON('["ubuntu-latest"]')
+          || fromJSON('["ubuntu-latest","macos-15","windows-2025"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
     defaults:
@@ -55,7 +55,6 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        if: runner.environment == 'github-hosted'
         with:
           node-version-file: apps/desktop/.node-version
           cache: npm
@@ -63,17 +62,10 @@ jobs:
       - name: Install pinned Rust
         run: rustup show active-toolchain
       - name: Install GitHub-hosted Linux dependencies
-        if: runner.os == 'Linux' && runner.environment == 'github-hosted'
+        if: runner.os == 'Linux'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends build-essential clang cmake file libayatana-appindicator3-dev libclang-dev libssl-dev libwebkit2gtk-4.1-dev libxdo-dev librsvg2-dev patchelf pkg-config
-      - name: Verify self-hosted Linux dependencies
-        if: runner.environment == 'self-hosted'
-        run: |
-          test "$(node -v)" = "v$(cat .node-version)"
-          for package in build-essential clang cmake file libayatana-appindicator3-dev libclang-dev libssl-dev libwebkit2gtk-4.1-dev libxdo-dev librsvg2-dev patchelf pkg-config; do
-            dpkg-query -W -f='${Status}\n' "$package" | grep -qx 'install ok installed'
-          done
       - name: Install locked dependencies
         run: npm ci --include=dev
       - name: Check and build the renderer
@@ -86,5 +78,8 @@ jobs:
           cargo test --locked --manifest-path src-tauri/Cargo.toml --lib model_storage::tests
           cargo test --locked --manifest-path src-tauri/Cargo.toml --lib engine::model_format::tests
           cargo test --locked --manifest-path src-tauri/Cargo.toml --lib engine::selection::tests
+      - name: Test the Windows private directory guard
+        if: runner.os == 'Windows'
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml --lib paths::tests::windows_profile_sandbox_grants_keep_private_writes_working
       - name: Build the desktop executable
         run: cargo build --locked --manifest-path src-tauri/Cargo.toml
