@@ -20,9 +20,11 @@ If Tug helps you, star the repo.
 
 Find the signed Tug product installers and Community source tags in [Releases](https://github.com/barneywohl/tug/releases). Open the DMG on macOS, run the installer on Windows, or install the DEB on Debian and Ubuntu. See each release for the exact source and supported architectures. To run a Community build, follow the source instructions below.
 
-The current signed product release is 0.2.134 for macOS and Linux; Windows remains on 0.2.133.
+The current signed product release is 0.2.134 for macOS, Windows, and Linux.
 
 For macOS (Apple silicon), download [Tug 0.2.134 DMG](https://github.com/barneywohl/tug/releases/download/v0.2.134/TheHuggingBay-0.2.134-arm64.dmg). Its published SHA-256 is `7449cfa809161179385a904fbb1e239b8879742f4d845c4469a1bfe896afc9b8`.
+
+For Windows x64, download [Tug 0.2.134 installer](https://github.com/barneywohl/tug/releases/download/v0.2.134/The.Hugging.Bay_0.2.134_x64-setup.exe). Its published SHA-256 is `69f039e386191835b3eb6c8efea7fe459879185771e6c7b3455e615d08304ed5`.
 
 For Linux x64, install the pinned Tug product AppImage. The command verifies its published SHA-256 before installing. Start it afterward with `~/.local/bin/tug`.
 
