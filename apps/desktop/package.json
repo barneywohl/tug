@@ -1,7 +1,7 @@
 {
   "name": "@hugging-bay/desktop",
   "private": true,
-  "version": "0.2.133",
+  "version": "0.2.134",
   "type": "module",
   "description": "Tug Community desktop for local models and chat",
   "scripts": {
