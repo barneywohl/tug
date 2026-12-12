@@ -20,11 +20,11 @@ If Tug helps you, star the repo.
 
 Find the signed Tug product installers and Community source tags in [Releases](https://github.com/barneywohl/tug/releases). Open the DMG on macOS, run the installer on Windows, or install the DEB on Debian and Ubuntu. See each release for the exact source and supported architectures. To run a Community build, follow the source instructions below.
 
-The current signed product release is 0.2.138 for macOS, Windows, and Linux.
+The current signed product release is 0.2.139 for macOS, Windows, and Linux.
 
-For macOS (Apple silicon), download [Tug 0.2.138 DMG](https://github.com/barneywohl/tug/releases/download/v0.2.138/TheHuggingBay-0.2.138-arm64.dmg). Its published SHA-256 is `8fa290e30a74488f17c25981e0768e1a1e26f3962957a25cfb7300fced3e6ce5`.
+For macOS (Apple silicon), download [Tug 0.2.139 DMG](https://github.com/barneywohl/tug/releases/download/v0.2.139/TheHuggingBay-0.2.139-arm64.dmg). Its published SHA-256 is `26463d9dc8aaf1fd7105906ebce7f538110adefdbdf2ad57b1e86f27079dc1cf`.
 
-For Windows x64, download [Tug 0.2.138 installer](https://github.com/barneywohl/tug/releases/download/v0.2.138/The.Hugging.Bay_0.2.138_x64-setup.exe). Its published SHA-256 is `949d5f7c0cc1785521725fd882f08a3daf6b6672adb641e083cd96cfa1d44e03`.
+For Windows x64, download [Tug 0.2.139 installer](https://github.com/barneywohl/tug/releases/download/v0.2.139/The.Hugging.Bay_0.2.139_x64-setup.exe). Its published SHA-256 is `ccdd6f302e38ef5c2a0045bcff613f8847c0e4b424add8816b6411a014c6719e`.
 
 For Linux x64, install the pinned Tug product AppImage. The command verifies its published SHA-256 before installing. Start it afterward with `~/.local/bin/tug`.
 
@@ -37,8 +37,8 @@ For Linux x64, install the pinned Tug product AppImage. The command verifies its
   stage=$(mktemp "$bin_dir/.tug-install.XXXXXX")
   trap 'rm -f -- "$stage"' EXIT
   curl --proto '=https' --proto-redir '=https' -fsSL -o "$stage" \
-    'https://github.com/barneywohl/tug/releases/download/v0.2.138/The.Hugging.Bay_0.2.138_amd64.AppImage'
-  printf '%s  %s\n' '01bf5d3580a76af5284ba092e0db772917eb04aa0960385ce7bd4a5b8b6b0b38' "$stage" | sha256sum -c -
+    'https://github.com/barneywohl/tug/releases/download/v0.2.139/The.Hugging.Bay_0.2.139_amd64.AppImage'
+  printf '%s  %s\n' '057ac07119886f5471134e6f66e39841e6f0ab1fdce57357f210ac653698756a' "$stage" | sha256sum -c -
   chmod 755 "$stage"
   mv -f -- "$stage" "$bin_dir/tug"
 )
