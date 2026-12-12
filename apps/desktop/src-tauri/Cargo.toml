@@ -1,6 +1,6 @@
 [package]
 name = "hugging-bay-desktop"
-version = "0.2.136"
+version = "0.2.137"
 description = "The Hugging Bay desktop app"
 authors = ["The Hugging Bay"]
 edition = "2021"
