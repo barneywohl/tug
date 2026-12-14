@@ -1,4 +1,5 @@
-import { createContext, Fragment, memo, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useChecklistMemory } from './checklist-memory';
+import { createContext, Fragment, memo, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { FocusedDialog } from '../../a11y/FocusedDialog';
 import { createPortal } from 'react-dom';
 import { ReplyFormatting } from '../../w3/ReplyFormatting';
@@ -283,16 +284,62 @@ function InlineText({ text, renderText }: { text: string; renderText?: RenderTex
   return BLOCK_START.test(text) ? <Fragment>{renderText ? renderText(text) : text}</Fragment> : <span className="tv-inline"><ReplyFormatting text={text} renderText={renderText}/></span>;
 }
 
-export const TasksVisual = memo(function TasksVisual({ items, renderText }: { items: { done: boolean; text: string }[]; source: string; renderText?: RenderText }) {
-  const done = items.filter(i => i.done).length;
+// Outside a scoped, completed reply the checks live only in this component.
+export const TasksVisual = memo(function TasksVisual({ items, source, writing, renderText, index }: {
+  index: number;
+  items: { done: boolean; text: string }[]; source: string; writing: boolean; renderText?: RenderText;
+}) {
+  const listId = useId();
+  const firstTask = useRef<HTMLInputElement>(null);
+  const memory = useChecklistMemory(index);
+  const [checked, setChecked] = useState(() => memory?.read() ?? items.map(item => item.done));
+  function update(next: boolean[]) {
+    memory?.write(next.some((value,i) => value !== items[i].done) ? next : null);
+    setChecked(next);
+  }
+  const [note, setNote] = useState('');
+  const [copying, setCopying] = useState(false);
+  const done = checked.filter(Boolean).length;
+  const changed = items.some((item, i) => item.done !== checked[i]);
+  async function copy(remaining: boolean) {
+    if (copying) return;
+    const lines = source.split('\n').map((line, i) => line.replace(/\[[ xX]\]/, checked[i] ? '[x]' : '[ ]'));
+    setCopying(true);
+    try {
+      await copyText(lines.filter((_, i) => !remaining || !checked[i]).join('\n'));
+      setNote(remaining ? 'Remaining items copied' : 'Checklist copied');
+    } catch {
+      setNote('Could not copy. Check clipboard access and try again.');
+    } finally {
+      setCopying(false);
+    }
+  }
   return <div className="tv-tasks">
-    {items.length > 2 && <div className="tv-tasks-head"><span>{done} of {items.length} done</span><i className="tv-tasks-bar" aria-hidden="true"><b style={{ width: `${(done / items.length) * 100}%` }}/></i></div>}
-    <ul role="list" aria-label={`Checklist, ${done} of ${items.length} done`}>{items.map((it, i) => <li key={i} data-done={it.done || undefined}>
-      <span className="tv-box" aria-hidden="true">{it.done && <Icon name="check"/>}</span>
-      <span className="tv-task-text"><span className="tv-sr">{it.done ? 'Done: ' : 'To do: '}</span><InlineText text={it.text} renderText={renderText}/></span>
+    <div className="tv-tasks-head"><span aria-live="polite">{done} of {items.length} done</span>
+      <i className="tv-tasks-bar" aria-hidden="true"><b style={{ width: `${(done / items.length) * 100}%` }}/></i>
+    </div>
+    <ul role="list" aria-label={`Checklist, ${done} of ${items.length} done`}>{items.map((it, i) => <li key={i} data-done={checked[i] || undefined}>
+      <label className="tv-task-toggle">
+        <input ref={i === 0 ? firstTask : undefined} type="checkbox" checked={checked[i]} disabled={writing || copying} aria-labelledby={`${listId}-${i}`}
+          onChange={() => {
+            setNote('');
+            update(checked.map((value, index) => index === i ? !value : value));
+          }}/>
+      </label>
+      <span id={`${listId}-${i}`} className="tv-task-text"><InlineText text={it.text} renderText={renderText}/></span>
     </li>)}</ul>
+    {!writing && <div className="tv-task-actions">
+      <button type="button" className="tv-btn" aria-disabled={copying} onClick={() => void copy(false)}>Copy checklist</button>
+      {done > 0 && done < items.length && <button type="button" className="tv-btn" aria-disabled={copying} onClick={() => void copy(true)}>Copy remaining ({items.length - done})</button>}
+      {changed && <button type="button" className="tv-btn" disabled={copying} onClick={() => {
+        firstTask.current?.focus();
+        update(items.map(item => item.done));
+        setNote('');
+      }}>Reset</button>}
+      <span role="status">{note || (changed && (memory ? 'Checks last while this chat stays open. Copy to keep them.' : 'Checks stay in this view. Copy to keep them.'))}</span>
+    </div>}
   </div>;
-}, sameSource);
+});
 
 /* ---------- code ---------- */
 

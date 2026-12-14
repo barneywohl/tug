@@ -46,13 +46,13 @@ export const TugVisualReply = memo(function TugVisualReply({ text, partial = fal
   const segments = useMemo(() => hasVisuals(text) ? splitReply(text, { partial: writing }) : null, [text, writing]);
   if (!segments) return <ReplyFormatting text={text} partial={partial} renderText={rt}/>;
   const last = segments.length - 1;
-  return <Fragment>{segments.map((s, i) => <SegmentView key={`${i}:${s.kind}`} segment={s} partial={partial && i === last} writing={writing && i === last} renderText={rt}/>)}</Fragment>;
+  return <Fragment>{segments.map((s, i) => <SegmentView key={`${i}:${s.kind}`} index={i} segment={s} partial={partial && i === last} writing={writing && i === last} renderText={rt}/>)}</Fragment>;
 });
 
 const segmentKey = (s: Segment) => s.kind === 'markdown' ? s.text : s.kind === 'widget' ? `${s.open}:${s.source}` : s.kind === 'visual' ? `${s.visual}:${s.open}:${s.source}` : s.kind === 'code' ? `${s.language}:${s.open}:${s.title ?? ''}:${s.source}` : s.source;
 
 /** Earlier blocks do not re-render while the last one streams. */
-const SegmentView = memo(function SegmentView({ segment: s, partial, writing, renderText }: { segment: Segment; partial: boolean; writing: boolean; renderText?: Props['renderText'] }) {
+const SegmentView = memo(function SegmentView({ index, segment: s, partial, writing, renderText }: { index: number; segment: Segment; partial: boolean; writing: boolean; renderText?: Props['renderText'] }) {
   switch (s.kind) {
     case 'widget': return <pre>{s.source}</pre>;
     case 'markdown': return <ReplyFormatting text={s.text} partial={partial} renderText={renderText}/>;
@@ -61,7 +61,7 @@ const SegmentView = memo(function SegmentView({ segment: s, partial, writing, re
       if (!s.open && /^json5?$/i.test(s.language) && visualsEngineOn() && isChartJson(s.source)) return <EngineChart source={s.source} fromJson/>;
       return <CodeVisual language={s.language} source={s.source} title={s.title} open={s.open && writing}/>;
     case 'table': return <SortableTable source={s.source} renderText={renderText}/>;
-    case 'tasks': return <TasksVisual items={s.items} source={s.source} renderText={renderText}/>;
+    case 'tasks': return <TasksVisual index={index} key={s.source} writing={writing} items={s.items} source={s.source} renderText={renderText}/>;
     case 'visual':
       // Open while streaming: hold the space. Open at the end of a finished reply: the model forgot to close it, so draw what is there.
       if (s.open && writing) return <VisualPlaceholder kind={s.visual} source={s.source}/>;

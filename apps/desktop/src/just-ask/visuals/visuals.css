@@ -185,11 +185,16 @@ figure.tv-card { margin-inline: 0; }
 /* Checklists */
 .tv-tasks { margin: 10px 0; }
 .tv-tasks ul { list-style: none; margin: 0; padding: 0 !important; display: grid; gap: 6px; }
-.tv-tasks li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; margin: 0 !important; }
+.tv-tasks li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; align-items: start; margin: 0 !important; }
 .tv-tasks li::before, .tv-tasks li::marker { content: none; }
-.tv-box { width: 16px; height: 16px; margin-top: .22em; border-radius: 5px; border: 1.5px solid var(--line-strong); display: grid; place-items: center; color: var(--accent-ink, #000); }
-.tv-box svg { width: 12px; height: 12px; }
-.tv-tasks li[data-done] .tv-box { background: var(--accent); border-color: var(--accent); }
+.tv-task-toggle { display: grid; place-items: center; width: 28px; height: 26px; margin-left: -5px; cursor: pointer; }
+.tv-task-toggle input[type="checkbox"] { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.tv-task-toggle input:focus-visible { outline: 2px solid var(--brand-focus, #204bc6); outline-offset: 2px; }
+.tv-task-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin-top: 6px; color: var(--ink-2); font-size: 12px; }
+.tv-tasks .tv-task-text { overflow-wrap: anywhere; }
+.tv-tasks .tv-task-text code { white-space: pre-wrap; overflow-wrap: anywhere; }
+.tv-task-actions .tv-btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.tv-task-actions .tv-btn[aria-disabled="true"] { cursor: wait; opacity: .7; }
 .tv-tasks li[data-done] .tv-task-text { color: var(--ink-2); }
 .tv-tasks-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .tv-tasks-bar { flex: 0 1 120px; height: 4px; border-radius: 2px; background: var(--tv-code-line); overflow: hidden; }
