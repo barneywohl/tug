@@ -1,9 +1,13 @@
 import type { Program } from './bridge';
 import { qualifiedTextChatModel } from './qualified-text-chat';
 
+export function modelFilePresent(model: { sizeBytes?: number | null }): boolean {
+  return model.sizeBytes === undefined || (model.sizeBytes !== null && model.sizeBytes > 0);
+}
+
 /** Older caches may omit native evidence; a lone safetensors file is not a runtime. */
-export function isLibraryChatCandidate(model: { path: string; name?: string; chatCandidate?: boolean }): boolean {
-  return !nonChatModel({ task: '', ...model }) && (model.chatCandidate ?? /\.gguf$/i.test(model.path));
+export function isLibraryChatCandidate(model: { path: string; name?: string; chatCandidate?: boolean; sizeBytes?: number | null }): boolean {
+  return modelFilePresent(model) && !nonChatModel({ task: '', ...model }) && (model.chatCandidate ?? /\.gguf$/i.test(model.path));
 }
 
 export type NonChatModel = { kind: 'embedding' | 'vision' | 'other'; title: string; purpose: string; limitation: string };

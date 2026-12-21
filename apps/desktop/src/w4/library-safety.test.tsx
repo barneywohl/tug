@@ -87,3 +87,10 @@ it('Delete forever leaves another running model alone and retains the deleted en
 
 it('A-stop-delete: deleting the model Tug uses clears the saved Tug local model',async()=>{localStorage.setItem('hb:tug:local-model',JSON.stringify({modelId:'m',name:'Synthetic model'}));await setup([{kind:'model',item:{id:'m',name:'Synthetic model',path:'/synthetic/model.gguf'},deletedAt:''}]);vi.spyOn(api,'libraryDeleteForever').mockResolvedValue({models:[],answers:[],deleted:[],usedBytes:0,totalBytes:100,availableBytes:90,machineBytes:16e9,bytesOnDisk:true}as any);fireEvent.click(screen.getByRole('button',{name:/^Delete forever$/}));confirm('Delete forever');await act(()=>Promise.resolve());await act(()=>Promise.resolve());expect(localStorage.getItem('hb:tug:local-model')).toBeNull();});
 it('A-stop-delete: deleting another model keeps the saved Tug local model',async()=>{localStorage.setItem('hb:tug:local-model',JSON.stringify({modelId:'keep',name:'Kept'}));await setup([{kind:'model',item:{id:'m',name:'Synthetic model',path:'/synthetic/model.gguf'},deletedAt:''}]);vi.spyOn(api,'libraryDeleteForever').mockResolvedValue({models:[],answers:[],deleted:[],usedBytes:0,totalBytes:100,availableBytes:90,machineBytes:16e9,bytesOnDisk:true}as any);fireEvent.click(screen.getByRole('button',{name:/^Delete forever$/}));confirm('Delete forever');await act(()=>Promise.resolve());await act(()=>Promise.resolve());expect(localStorage.getItem('hb:tug:local-model')).toContain('keep');localStorage.removeItem('hb:tug:local-model');});
+
+it.each([null, 0])('offers recovery instead of Chat for an unavailable model (%s bytes)', async sizeBytes => {
+  await setup([], [{ ...running, appManaged: true, sizeBytes, chatCandidate: true }]);
+  expect(screen.getByText(/file is unavailable or empty/i)).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Chat' })).toBeNull();
+  expect(screen.getByRole('button', { name: 'Browse models' })).toBeTruthy();
+});

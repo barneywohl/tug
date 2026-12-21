@@ -22,7 +22,7 @@ import { W4 } from "../lib/locks-w3w4";
 import { FileLabels } from "../lib/LabelLines";
 import { importCheckLine } from "../lib/importCheck";
 import { splitReasoning } from "../w3/reasoning";
-import { isLibraryChatCandidate, nonChatModel } from "../lib/chat-model";
+import { isLibraryChatCandidate, modelFilePresent, nonChatModel } from "../lib/chat-model";
 import { SIMPLE_COPY, modelStatus } from "../lib/simple-app";
 import { useJobs } from "../w2/DownloadsSurface";
 import { useSavedModels, toggleSavedModel } from '../lib/saved-models';
@@ -513,7 +513,9 @@ function ModelRowView({
   onReviewFileCheck?: () => void;
 }) {
   const ref = useRef<HTMLInputElement>(null);
-  const unreadableImport = !m.appManaged && m.sizeBytes === null;
+  const present = modelFilePresent(m);
+  const chat = isLibraryChatCandidate(m);
+  const status = modelStatus(m, { running });
   useEffect(() => {
     if (renaming) ref.current?.focus();
   }, [renaming]);
@@ -547,10 +549,10 @@ function ModelRowView({
             {/* Frame desktop-da11: the running row names itself (the switcher's `● Running now`). */}
             {running && !simple ? <span className="running-badge"> · ● Running now</span> : null}
           </h3>
-          {simple ? <StatusLine status={unreadableImport && !running ? {word:"Needs you",detail:"The original file is unavailable or can’t be measured. Reconnect its drive or choose the file again before running.",tone:"ask"} : modelStatus(m, { running })} /> : null}
+          {simple ? <StatusLine status={status} /> : null}
           <p className="m model-storage-scope">{m.appManaged ? "Saved in the app’s models folder" : "Stored in its original folder · added by reference"}</p>
-          {m.sizeBytes === null ? (
-            <p className="m" role={unreadableImport ? "status" : undefined}>{unreadableImport ? "The original file is unavailable or can’t be measured. Reconnect its drive or choose the file again before running." : W4.SIZE_UNKNOWN}</p>
+          {!present || m.sizeBytes === null ? (
+            !simple && !running && <p className="m" role="status">{status.detail}</p>
           ) : (
             <p className="m">{W4.ROW_META(formatBytes(m.sizeBytes), formatDate(m.addedAt))}</p>
           )}
@@ -559,9 +561,9 @@ function ModelRowView({
           {/* Imports: the honest check state + the SHA-256 computed on this Mac. */}
           {!simple && importCheckLine(m) ? <p className="m import-check">{importCheckLine(m)}</p> : null}
           {!m.appManaged && m.sha256 ? <p className="m mono import-sha">{W4.IMPORT_SHA(m.sha256)}</p> : null}
-          {!isLibraryChatCandidate(m) ? <p className="m" role="status">{nonChatModel({task: '', ...m})?.limitation ?? 'No compatible chat setup is registered for this file. Find its model in Discover to see supported tools.'}</p> : null}
+          {present && !chat ? <p className="m" role="status">{nonChatModel({task: '', ...m})?.limitation ?? 'No compatible chat setup is registered for this file. Find its model in Discover to see supported tools.'}</p> : null}
           <div className="actions">
-            {isLibraryChatCandidate(m) ? <button className="btn-sm" onClick={onChat}>
+            {chat ? <button className="btn-sm" onClick={onChat}>
               {W4.ROW_CHAT}
             </button> : <button className="btn-sm" onClick={onBrowse}>Browse models</button>}
             {running && onStop ? <button className="btn-sm" disabled={stopping} onClick={onStop}>

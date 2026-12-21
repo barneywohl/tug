@@ -4,6 +4,7 @@ import type { Job, DlState } from "./bridge";
 import type { MeasuredModel } from "./api";
 import { formatBytes } from "./api";
 import { plainDownloadError } from "./downloadErrors";
+import { modelFilePresent } from "./chat-model";
 import { W4 } from "./locks-w3w4";
 
 let override: boolean | null = null;
@@ -175,6 +176,11 @@ export function modelStatus(
   opts: { running?: boolean; machineLabel?: string } = {},
 ): Status {
   if (opts.running) return { word: "Working", detail: "Running now.", tone: "busy" };
+  if (!modelFilePresent(m)) return {
+    word: "Needs you", tone: "ask",
+    detail: m.appManaged ? "The file is unavailable or empty. Reconnect its drive or download it again."
+      : "The original file is unavailable or can’t be measured. Reconnect its drive or choose the file again before running.",
+  };
   if (m.fit.class === "tooBig") {
     const have = Math.round(m.fit.machineBytes / 1e9);
     const detail = m.fit.needsBytes ? `Needs about ${Math.ceil(m.fit.needsBytes / 1e9)} GB. This device has ${have} GB.` : "It needs more memory than this device has.";
