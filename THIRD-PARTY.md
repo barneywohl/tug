@@ -6,4 +6,6 @@ The vendored llama-cpp-2 wrapper includes its upstream MIT and Apache-2.0 licens
 
 The vendored Tauri 2.11.6 crate includes upstream MIT and Apache-2.0 license texts in `vendor/tauri-2.11.6` and a small path initialization patch for subframes.
 
+The vendored Tauri updater 2.12.0 includes upstream MIT and Apache-2.0 license texts in `vendor/tauri-plugin-updater-2.12.0`. The macOS patch stages the update on the same volume and uses an atomic replacement. If replacement is unavailable, the app directs you to the installer.
+
 Downloaded models and optional runtimes have their own license terms. The desktop package carries no model weights or preinstalled MLX distribution.

@@ -1,6 +1,6 @@
 [package]
 name = "hugging-bay-desktop"
-version = "0.2.149"
+version = "0.2.150"
 description = "The Hugging Bay desktop app"
 authors = ["The Hugging Bay"]
 edition = "2021"
@@ -36,7 +36,7 @@ tauri-plugin-global-shortcut = "=2.2.1"
 # NOT granted to the webview (capabilities/default.json has no updater:*):
 # it runs only through the journaled `update_install` command, and only when
 # src/release-flags.json `signedUpdater` is true.
-tauri-plugin-updater = "~2.12.0"
+tauri-plugin-updater = "=2.12.0"
 # Only armed local updater qualification uses an extra, process-local CA. Match
 # the updater's client version without adding a TLS bypass or changing trust.
 serde = { version = "1", features = ["derive"] }
@@ -114,3 +114,6 @@ strip = true
 llama-cpp-2 = { path = "../../../vendor/llama-cpp-2" }
 # WebView2 also runs this initialization script in subframes without a Tauri bridge.
 tauri = { path = "../../../vendor/tauri-2.11.6" }
+
+# Atomic same-volume replacement on macOS.
+tauri-plugin-updater = { path = "../../../vendor/tauri-plugin-updater-2.12.0" }

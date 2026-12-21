@@ -6,7 +6,7 @@ export function InstallUpdate({ version, installed = false, onInstalled, focusRe
   const [state, setState] = useState<"ready" | "installing" | "installed">(installed ? "installed" : "ready");
   const [deferred, setDeferred] = useState(false);
   const [progress, setProgress] = useState<number | null>(null);
-  const [error, setError] = useState<"install" | "restart" | null>(null);
+  const [error, setError] = useState<"install" | "restart" | "mac_update_installer" | null>(null);
   const restartRef = useRef<HTMLButtonElement>(null);
   const justInstalled = useRef(focusRestart);
   useEffect(() => { if (state === "installed" && justInstalled.current) restartRef.current?.focus(); }, [state]);
@@ -25,7 +25,10 @@ export function InstallUpdate({ version, installed = false, onInstalled, focusRe
       if (result.kind === "installed") { justInstalled.current = true; setState("installed"); onInstalled?.(result.version); }
       else if (result.kind === "deferred") { setState("ready"); setDeferred(true); }
       else { setState("ready"); setError("install"); }
-    } catch { setState("ready"); setError("install"); }
+    } catch (reason) {
+      setState("ready");
+      setError(reason === "mac_update_installer" ? reason : "install");
+    }
   };
   return <div>
     {state === "installed" ? <div role="group" aria-labelledby="update-installed-line">
@@ -41,6 +44,8 @@ export function InstallUpdate({ version, installed = false, onInstalled, focusRe
       {state === "installing" ? <p role="status">{progress === null ? "Downloading and verifying the update…" : `Downloading update… ${progress}%`}</p> : null}
     </>}
     {deferred && <p role="status">Your work is still running. Install the update when you’re ready.</p>}
-    {error ? <p role="alert">{error === "restart" ? "The update is installed, but Hugging Bay couldn’t restart. Try restarting again." : "Couldn’t finish the update. Try again or download it from our website."}</p> : null}
+    {error ? <p role="alert">{error === "mac_update_installer"
+      ? "Your current app is still installed. Download the Mac installer from our website and move the app to Applications."
+      : error === "restart" ? "The update is installed, but Hugging Bay couldn’t restart. Try restarting again." : "Couldn’t finish the update. Try again or download it from our website."}</p> : null}
   </div>;
 }

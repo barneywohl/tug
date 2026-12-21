@@ -932,10 +932,28 @@ pub async fn update_install(app: AppHandle, state: State<'_, AppState>) -> Resul
     // app-owned work must be stopped and the session saved before that call.
     #[cfg(target_os = "windows")]
     crate::shutdown_app(&app)?;
-    update.install(bytes).map_err(|e| e.to_string())?;
+    update.install(bytes).map_err(|e| {
+        #[cfg(target_os = "macos")]
+        if let tauri_plugin_updater::Error::Io(io) = &e {
+            if let Some(handoff) = mac_installer_handoff(io) {
+                return handoff.to_owned();
+            }
+        }
+        e.to_string()
+    })?;
     *INSTALLED_UPDATE.lock().map_err(|_| "Update installed, but its status could not be saved.".to_string())? = Some(update.version.clone());
     gate.commit();
     Ok(UpdateInstallOutcome::Installed { version: update.version.clone() })
+}
+
+#[cfg(target_os = "macos")]
+fn mac_installer_handoff(error: &std::io::Error) -> Option<&'static str> {
+    // EPERM, EACCES, EXDEV, EROFS, ENOTSUP and EOPNOTSUPP on Darwin.
+    if matches!(error.raw_os_error(), Some(1 | 13 | 18 | 30 | 45 | 102)) {
+        Some("mac_update_installer")
+    } else {
+        None
+    }
 }
 
 /// Restart into the installed update — only when the person taps it; refuses
